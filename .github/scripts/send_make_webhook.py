@@ -19,7 +19,7 @@ Make.com 시나리오(Custom Webhook -> Facebook Pages / LinkedIn)에서 바로 
 
 이벤트 구분(--event):
   - brief_published (기본값): admin '텔레그램 발송' 버튼 → Make.com이 페이스북·링크드인에 게시
-  - brief_uploaded          : 새 브리프 파일이 저장소에 올라옴 → Make.com이 텔레그램 검토 알림만 발송
+  - brief_uploaded          : GitHub 저장소에 새 브리프 파일 추가 → Make.com이 텔레그램 알림만 발송
 """
 
 from __future__ import annotations
