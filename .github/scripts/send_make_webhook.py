@@ -16,6 +16,10 @@ Make.com 시나리오(Custom Webhook -> Facebook Pages / LinkedIn)에서 바로 
   2) 실제 Webhook 전송:
      MAKE_WEBHOOK_URL="https://hook.eu2.make.com/..." \
        python3 .github/scripts/send_make_webhook.py --wait-for-live AEC_Brief_03.html
+
+이벤트 구분(--event):
+  - brief_published (기본값): admin '텔레그램 발송' 버튼 → Make.com이 페이스북·링크드인에 게시
+  - brief_uploaded          : 새 브리프 파일이 저장소에 올라옴 → Make.com이 텔레그램 검토 알림만 발송
 """
 
 from __future__ import annotations
@@ -120,13 +124,14 @@ def build_webhook_payload(
     meta: tg.BriefMeta,
     repo_root: Path,
     thumb_url: str,
+    event: str = "brief_published",
 ) -> dict:
     fb_msg, li_msg, hashtags = build_sns_messages(meta)
     three_lines_text = "\n".join(
         f"{idx}. {item}" for idx, item in enumerate(meta.three_lines[:3], start=1)
     )
     return {
-        "event": "brief_published",
+        "event": event,
         "filename": meta.filepath.name,
         "edition_key": meta.edition_key,
         "brand": meta.brand,
@@ -191,6 +196,12 @@ def main() -> int:
         help="GitHub Pages / brief.yangkoon.com 배포가 HTTP 200으로 열릴 때까지 대기",
     )
     parser.add_argument(
+        "--event",
+        default="brief_published",
+        choices=["brief_published", "brief_uploaded"],
+        help="Make.com 시나리오 라우팅용 이벤트 이름 (기본: brief_published)",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Webhook을 호출하지 않고 전송 예정 JSON 페이로드만 출력",
@@ -214,7 +225,9 @@ def main() -> int:
             no_photo=True,
         )
         thumb_url = resolve_thumb_url(path, repo_root)
-        payload = build_webhook_payload(meta, repo_root=repo_root, thumb_url=thumb_url)
+        payload = build_webhook_payload(
+            meta, repo_root=repo_root, thumb_url=thumb_url, event=args.event
+        )
 
         if args.dry_run:
             print("=" * 68)
