@@ -94,6 +94,20 @@ jobs:
           PY
           fi
 
+      # 미리보기 PNG(iPad·모바일·OG)와 해시 캐시를 실행 간에 보존해 바뀐 호만 다시 렌더링합니다.
+      - name: Restore preview render cache
+        if: steps.guard.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            portal/assets/previews
+            portal/assets/mobile
+            portal/assets/og
+            portal/assets/.render-cache.json
+          key: portal-render-${{ github.run_id }}
+          restore-keys: |
+            portal-render-
+
       - name: 1/3 Sync issues from GitHub & rebuild index
         if: steps.guard.outputs.ready == 'true'
         working-directory: portal
