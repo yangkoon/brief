@@ -1,0 +1,146 @@
+name: Portal Deploy (brief.yangkoon.com)
+
+# yangkoon/brief 에 브리프 HTML(*_Brief_*.html)이 push 되면
+# 포털 소스(yangkoon/brief-webpage)를 받아 deploy.sh 와 같은 3단계를 리눅스에서 실행해
+# Cloudflare Pages(yangkoon-brief 프로젝트, brief 브랜치 = brief.yangkoon.com)에 배포합니다.
+#
+# 필요한 저장소 시크릿 (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   : Cloudflare API 토큰 (권한: Account › Cloudflare Pages › Edit)
+#   CLOUDFLARE_ACCOUNT_ID  : Cloudflare 계정 ID
+#   PORTAL_REPO_TOKEN      : (brief-webpage 가 비공개 저장소일 때만) 그 저장소 읽기 권한이 있는 PAT
+#                            없으면 GH_SECRET_PAT 를 대신 씁니다.
+# Cloudflare 시크릿이 없으면 배포 단계를 건너뛰고 안내만 남깁니다(실패 처리하지 않음).
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*_Brief_*.html'
+  workflow_dispatch:
+    inputs:
+      force_render:
+        description: '모든 호의 미리보기 이미지(iPad·모바일·OG)를 다시 렌더링'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portal-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy-portal:
+    name: Sync issues & deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PROJECT_NAME: yangkoon-brief
+      BRANCH_NAME: brief
+      PORTAL_REPO: yangkoon/brief-webpage
+    steps:
+      - name: Check Cloudflare secrets
+        id: guard
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 시크릿이 없어 포털 자동 배포를 건너뜁니다. 시크릿을 추가하면 다음 push부터 자동 배포됩니다."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout portal source (yangkoon/brief-webpage)
+        if: steps.guard.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PORTAL_REPO }}
+          token: ${{ secrets.PORTAL_REPO_TOKEN || secrets.GH_SECRET_PAT || github.token }}
+          path: portal
+
+      - name: Install Korean fonts for preview rendering
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          fc-cache -f >/dev/null
+
+      - name: Let sync_issues.py find Linux Chrome
+        if: steps.guard.outputs.ready == 'true'
+        working-directory: portal
+        run: |
+          REAL="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          echo "Chrome: ${REAL:-<none>}"
+          if [ -n "$REAL" ]; then
+            # CI 러너에서는 샌드박스 없이 실행해야 headless 캡처가 안정적이라 래퍼를 둡니다.
+            CHROME="$RUNNER_TEMP/chrome-nosandbox"
+            printf '#!/usr/bin/env bash\nexec "%s" --no-sandbox "$@"\n' "$REAL" > "$CHROME"
+            chmod +x "$CHROME"
+            CHROME="$CHROME" python3 - <<'PY'
+          import os, pathlib
+          p = pathlib.Path("scripts/sync_issues.py")
+          s = p.read_text(encoding="utf-8")
+          marker = "CHROME_CANDIDATES = ["
+          chrome = os.environ["CHROME"]
+          if marker in s and chrome not in s:
+              s = s.replace(marker, marker + f'\n    "{chrome}",', 1)
+              p.write_text(s, encoding="utf-8")
+              print(f"Added {chrome} to CHROME_CANDIDATES")
+          PY
+          fi
+
+      - name: 1/3 Sync issues from GitHub & rebuild index
+        if: steps.guard.outputs.ready == 'true'
+        working-directory: portal
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FORCE_RENDER: ${{ inputs.force_render }}
+        run: |
+          rm -rf dist && mkdir -p dist
+          EXTRA=""
+          if [ "$FORCE_RENDER" = "true" ]; then EXTRA="--force-render"; fi
+          # shellcheck disable=SC2086
+          python3 scripts/sync_issues.py --github-repo "${{ github.repository }}" --export-dir dist $EXTRA
+
+      - name: 2/3 Package portal files (same as deploy.sh)
+        if: steps.guard.outputs.ready == 'true'
+        working-directory: portal
+        run: |
+          [ -f dist/index.html ] || cp index.html dist/
+          cp admin.html dist/
+          [ -f robots.txt ] && cp robots.txt dist/ || true
+          [ -f dist/sitemap.xml ] || { [ -f sitemap.xml ] && cp sitemap.xml dist/; } || true
+          for vf in naver*.html google*.html; do
+            [ -f "$vf" ] && cp "$vf" dist/
+          done
+          cp -R assets dist/
+          cp -R data dist/
+          BUILD_VER="$(date +%s)"
+          sed -i \
+            -e "s|assets/styles.css|assets/styles.css?v=${BUILD_VER}|g" \
+            -e "s|data/issues-data.js|data/issues-data.js?v=${BUILD_VER}|g" \
+            -e "s|assets/app.js|assets/app.js?v=${BUILD_VER}|g" \
+            dist/index.html
+          sed -i -e "s|data/issues-data.js|data/issues-data.js?v=${BUILD_VER}|g" dist/admin.html
+          echo "Packaged files:"; ls dist | head -50
+
+      - name: Set up Node.js
+        if: steps.guard.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3/3 Deploy to Cloudflare Pages
+        if: steps.guard.outputs.ready == 'true'
+        working-directory: portal
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler pages deploy dist --project-name="$PROJECT_NAME" --branch="$BRANCH_NAME" --commit-dirty=true
+          echo "✅ 포털 배포 완료 (https://brief.yangkoon.com)" >> "$GITHUB_STEP_SUMMARY"
