@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEC Brief 제7호 · 건설기준 데이터화, 'BIM 자동 검토'의 출발선 | brief.yangkoon.com</title>
+<meta name="description" content="AEC Brief 제7호(2026.12.11). 국토교통부 건설기준 디지털화 완료(설계기준·표준시방서 1,214개 코드, 2027년 상반기 무료 공개), 아태 건설사 AI 도입 46%와 현장 데이터 격차, 국내 건설사 중동 점유율 11.7%, 건설현장 AI CCTV 성능시험, 범죄예방 설계 법제화 공청회, 밴쿠버 목조 외골격 '더 하이브'를 정리했습니다.">
+<meta property="og:title" content="AEC Brief 제7호 · 건설기준 데이터화, 'BIM 자동 검토'의 출발선">
+<meta property="og:description" content="AEC Brief 제7호(2026.12.11). 국토교통부 건설기준 디지털화 완료(설계기준·표준시방서 1,214개 코드, 2027년 상반기 무료 공개), 아태 건설사 AI 도입 46%와 현장 데이터 격차, 국내 건설사 중동 점유율 11.7%, 건설현장 AI CCTV 성능시험, 범죄예방 설계 법제화 공청회, 밴쿠버 목조 외골격 '더 하이브'를 정리했습니다.">
+<meta property="og:image" content="https://yangkoon.github.io/brief/thumbs/AEC_Brief_07.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yangkoon.github.io/brief/thumbs/AEC_Brief_07.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --paper: #e5e5ea;
+  --sheet: #f5f5f7;
+  --card: #ffffff;
+  --paper-deep: #e2e2e7;
+  --ink: #1d1d1f;
+  --ink-soft: #424245;
+  --mute: #6e6e73;
+  --rule: #1d1d1f;
+  --hair: #d1d1d6;
+  --accent: #a3262a;
+  --accent-soft: rgba(163, 38, 42, 0.11);
+  --desk: #23426b;
+  --desk-deep: #18304f;
+  --desk-ink: #f4f7fb;
+  --desk-mute: #b8c9df;
+  --desk-hair: rgba(255, 255, 255, 0.18);
+  --cover-bg: #171614;
+  --cover-ink: #f5f1e8;
+  --cover-mute: #b7afa0;
+  --cover-bar: #d85a4a;
+  --badge-ok-bg: #e2efe5;
+  --badge-ok-fg: #1d5c33;
+  --badge-prog-bg: #e3ebf6;
+  --badge-prog-fg: #1e4577;
+  --badge-issue-bg: #f8e4e4;
+  --badge-issue-fg: #9a2428;
+  --badge-plan-bg: #f3ecd9;
+  --badge-plan-fg: #725413;
+  --shadow: 0 1px 0 rgba(28, 27, 24, 0.06);
+  --serif: 'Newsreader', 'Pretendard Variable', Georgia, serif;
+  --head: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141311;
+    --sheet: #1b1a17;
+    --card: #22211d;
+    --paper-deep: #24221e;
+    --ink: #ede8dd;
+    --ink-soft: #c9c2b4;
+    --mute: #9a9284;
+    --rule: #dcd4c5;
+    --hair: #38342d;
+    --accent: #e0615c;
+    --accent-soft: rgba(224, 97, 92, 0.16);
+    --desk: #193152;
+    --desk-deep: #11233b;
+    --desk-ink: #f1f5fb;
+    --desk-mute: #adc2dc;
+    --desk-hair: rgba(255, 255, 255, 0.16);
+    --cover-bg: #0c0b0a;
+    --cover-ink: #f4f0e6;
+    --cover-mute: #a9a192;
+    --cover-bar: #e66c5d;
+    --badge-ok-bg: #1b3624;
+    --badge-ok-fg: #8dd6a4;
+    --badge-prog-bg: #1b2d45;
+    --badge-prog-fg: #96bef2;
+    --badge-issue-bg: #3e1e1f;
+    --badge-issue-fg: #f39b99;
+    --badge-plan-bg: #3a3019;
+    --badge-plan-fg: #e7c97e;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #141311;
+  --sheet: #1b1a17;
+  --card: #22211d;
+  --paper-deep: #24221e;
+  --ink: #ede8dd;
+  --ink-soft: #c9c2b4;
+  --mute: #9a9284;
+  --rule: #dcd4c5;
+  --hair: #38342d;
+  --accent: #e0615c;
+  --accent-soft: rgba(224, 97, 92, 0.16);
+  --desk: #193152;
+  --desk-deep: #11233b;
+  --desk-ink: #f1f5fb;
+  --desk-mute: #adc2dc;
+  --desk-hair: rgba(255, 255, 255, 0.16);
+  --cover-bg: #0c0b0a;
+  --cover-ink: #f4f0e6;
+  --cover-mute: #a9a192;
+  --cover-bar: #e66c5d;
+  --badge-ok-bg: #1b3624;
+  --badge-ok-fg: #8dd6a4;
+  --badge-prog-bg: #1b2d45;
+  --badge-prog-fg: #96bef2;
+  --badge-issue-bg: #3e1e1f;
+  --badge-issue-fg: #f39b99;
+  --badge-plan-bg: #3a3019;
+  --badge-plan-fg: #e7c97e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+button { font-family: var(--sans); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+
+/* 1. Sticky Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hair);
+  box-shadow: var(--shadow);
+}
+.topbar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.topbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  margin-right: 4px;
+}
+.topbar-brand strong { font-family: var(--serif); font-weight: 900; font-size: 18px; letter-spacing: -0.03em; }
+.topbar-brand span { font-family: var(--sans); font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; }
+.topbar-controls { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.zoom-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  overflow: hidden;
+  background: transparent;
+}
+.zoom-btn, .zoom-val {
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 8px;
+  line-height: 1;
+}
+.zoom-btn { font-size: 14px; padding: 0 9px; }
+.zoom-val {
+  min-width: 44px;
+  border-left: 1px solid var(--hair);
+  border-right: 1px solid var(--hair);
+  color: var(--ink-soft);
+}
+.zoom-btn:hover:not(:disabled), .zoom-val:hover { background: var(--paper-deep); color: var(--ink); }
+.zoom-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+  background: transparent;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 4px 11px 4px 6px;
+  white-space: nowrap;
+}
+.theme-switch:hover { border-color: var(--ink); }
+.switch-track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--hair);
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+.theme-switch[aria-checked="true"] .switch-track { background: var(--accent); }
+.theme-switch[aria-checked="true"] .switch-thumb { transform: translateX(16px); }
+.jump-nav { border-top: 1px solid var(--hair); background: var(--sheet); }
+.jump-nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.jump-nav .wrap::-webkit-scrollbar { display: none; }
+.jump-nav a { font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
+.jump-nav a:hover { color: var(--accent); }
+.jump-nav a.desk-link { color: var(--desk); font-weight: 700; }
+.jump-nav a.site-link { margin-left: auto; font-weight: 700; color: var(--ink); }
+.jump-nav a.site-link:hover { color: var(--accent); }
+:root[data-theme="dark"] .jump-nav a.desk-link { color: #8cb4e8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .jump-nav a.desk-link { color: #8cb4e8; }
+}
+
+.sheet {
+  background: var(--sheet);
+  border-left: 1px solid var(--hair);
+  border-right: 1px solid var(--hair);
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 0 36px 48px;
+}
+
+/* 2. Masthead */
+.masthead {
+  display: block;
+  text-align: center;
+  padding: 28px 0 20px;
+}
+.mast-center { text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.mast-kicker { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: 0.24em; color: var(--mute); margin-bottom: 6px; }
+.mast-title { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.05; letter-spacing: -0.04em; }
+.brand-accent { color: var(--accent); }
+.mast-desc { margin: 10px auto 0; max-width: 520px; font-family: var(--sans); font-size: 13px; color: var(--ink-soft); }
+
+/* 3. Edition Strip */
+.edition-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 3px double var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  padding: 8px 2px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.edition-bar strong { color: var(--ink); font-weight: 700; }
+
+/* 4. Cover Panel */
+.cover-panel {
+  margin: 22px 0 26px;
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  border: 1px solid var(--rule);
+}
+.cover-kicker { font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--cover-bar); margin-bottom: 8px; }
+.cover-big { font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; margin: 0 0 12px; }
+.cover-big small { font-size: 0.42em; font-weight: 700; margin-left: 4px; color: var(--cover-mute); }
+.cover-lead { margin: 0; font-family: var(--sans); font-size: 14px; line-height: 1.65; color: var(--cover-mute); }
+.cover-lead b { color: var(--cover-ink); font-weight: 600; }
+.cover-chart { border-left: 1px solid rgba(255,255,255,0.14); padding-left: 28px; font-family: var(--sans); }
+.cover-chart-title { font-size: 12.5px; font-weight: 700; margin: 0 0 14px; color: var(--cover-ink); }
+.cbar-row { margin-bottom: 12px; }
+.cbar-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; color: var(--cover-mute); }
+.cbar-head b { color: var(--cover-ink); }
+.cbar-track { height: 12px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.cbar-fill { height: 100%; background: var(--cover-bar); }
+.cbar-fill.alt { background: #d4a657; }
+.cbar-fill.sub { background: #7f8c9a; }
+.chart-note { margin-top: 10px; font-family: var(--sans); font-size: 11px; color: var(--mute); }
+.cover-panel .chart-note { color: var(--cover-mute); opacity: 0.85; }
+
+/* Sections */
+.sec { padding-top: 28px; margin-top: 28px; border-top: 2px solid var(--rule); }
+.sec-first { padding-top: 0; margin-top: 0; border-top: none; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--hair);
+}
+.sec-tag { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+.sec-title { margin: 0; font-family: var(--head); font-weight: 800; font-size: 23px; letter-spacing: -0.025em; }
+.sec-meta { font-family: var(--sans); font-size: 12px; color: var(--mute); }
+
+/* 5. Lead Story */
+.lead-kicker { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 6px; }
+.lead-title { margin: 0 0 12px; font-family: var(--head); font-weight: 800; font-size: clamp(26px, 3.1vw, 36px); line-height: 1.28; letter-spacing: -0.03em; }
+.lead-deck { margin: 0 0 18px; font-family: var(--sans); font-size: 15.5px; line-height: 1.6; color: var(--ink-soft); border-left: 3px solid var(--accent); padding-left: 14px; }
+.lead-cols { column-count: 2; column-gap: 32px; column-rule: 1px solid var(--hair); font-size: 15px; line-height: 1.82; }
+.lead-cols p { margin: 0 0 14px; }
+.dropcap::first-letter { float: left; font-family: var(--head); font-weight: 800; font-size: 48px; line-height: 0.9; padding: 4px 10px 2px 0; color: var(--accent); }
+.expand-box { margin-top: 14px; border-top: 1px dashed var(--hair); padding-top: 14px; }
+.expand-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+.expand-btn:hover { background: var(--ink); color: var(--paper); }
+.expand-btn.read-done::after { content: ' · 읽음'; color: var(--accent); font-weight: 700; }
+.expand-btn:hover.read-done::after { color: var(--paper); }
+.expand-body { display: none; margin-top: 16px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--hair); font-size: 14.5px; line-height: 1.8; }
+.expand-body.open { display: block; }
+.expand-body p { margin: 0 0 12px; }
+.expand-body p:last-child { margin-bottom: 0; }
+.source-line { margin-top: 10px; font-family: var(--sans); font-size: 12px; color: var(--mute); }
+
+/* 6. 3-Line & Numbers */
+.brief-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.box-card { background: var(--paper); border: 1px solid var(--hair); padding: 18px 20px; }
+.box-title { margin: 0 0 12px; font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
+.three-lines { margin: 0; padding: 0; list-style: none; }
+.three-lines li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 14.5px; line-height: 1.65; }
+.three-lines li:last-child { border-bottom: none; padding-bottom: 0; }
+.three-lines .idx { font-family: var(--serif); font-weight: 900; font-size: 18px; color: var(--accent); line-height: 1.3; }
+.num-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.num-card { background: var(--sheet); border: 1px solid var(--hair); border-top: 2.5px solid var(--accent); padding: 14px 16px; font-family: var(--sans); display: flex; flex-direction: column; justify-content: space-between; }
+.num-val { font-family: var(--serif); font-weight: 800; font-size: 32px; line-height: 1.08; letter-spacing: -0.03em; color: var(--accent); white-space: nowrap; }
+.num-lbl { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+.num-sub { font-size: 11.5px; color: var(--mute); margin-top: 4px; line-height: 1.45; }
+
+/* 7. Major Stories 2x2 */
+.major-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.story-card { background: var(--sheet); border: 1px solid var(--hair); border-top: 2.5px solid var(--rule); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.story-tag { font-family: var(--sans); font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.story-card h3 { margin: 0 0 8px; font-family: var(--head); font-weight: 800; font-size: 18.5px; line-height: 1.38; letter-spacing: -0.02em; }
+.story-summary { margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+.story-more { display: none; margin: 10px 0 12px; padding-top: 10px; border-top: 1px dashed var(--hair); font-size: 13.5px; line-height: 1.75; }
+.story-more.open { display: block; }
+.story-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font-family: var(--sans); font-size: 11.5px; color: var(--mute); }
+.small-toggle { border: 1px solid var(--hair); background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 600; padding: 4px 10px; cursor: pointer; }
+.small-toggle:hover { border-color: var(--ink); }
+.small-toggle.read-done { border-color: var(--accent); color: var(--accent); }
+
+/* 8. Special Desk Banner */
+.ax-banner {
+  margin-top: 26px;
+  background: var(--desk);
+  color: var(--desk-ink);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border: 1px solid var(--desk-deep);
+}
+.ax-banner-kicker { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--desk-mute); }
+.ax-banner-title { margin: 3px 0 0; font-family: var(--head); font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+.ax-banner a { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--desk-ink); border: 1px solid var(--desk-ink); padding: 8px 16px; text-decoration: none; white-space: nowrap; }
+.ax-banner a:hover { background: var(--desk-ink); color: var(--desk-deep); }
+
+/* Two-Column Section Layout */
+.two-col { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.analysis h3 { margin: 0 0 10px; font-family: var(--head); font-weight: 800; font-size: 20px; line-height: 1.38; letter-spacing: -0.02em; }
+.analysis p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.8; }
+
+.chart-box { background: var(--paper); border: 1px solid var(--hair); padding: 16px 18px; font-family: var(--sans); }
+.chart-box h4 { margin: 0 0 12px; font-size: 13.5px; font-weight: 700; }
+.bar-item { margin-bottom: 11px; }
+.bar-item:last-of-type { margin-bottom: 0; }
+.bar-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; margin-bottom: 4px; }
+.bar-track { height: 10px; background: var(--paper-deep); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); }
+.bar-fill.navy { background: var(--desk); }
+.bar-fill.ink { background: var(--ink-soft); }
+
+.tbl-wrap { overflow-x: auto; margin-top: 18px; }
+table.news-tbl { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 13px; }
+table.news-tbl th, table.news-tbl td { padding: 10px 10px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+table.news-tbl th { border-top: 1.5px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 11.5px; font-weight: 700; color: var(--mute); white-space: nowrap; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.b-ok { background: var(--badge-ok-bg); color: var(--badge-ok-fg); }
+.b-prog { background: var(--badge-prog-bg); color: var(--badge-prog-fg); }
+.b-issue { background: var(--badge-issue-bg); color: var(--badge-issue-fg); }
+.b-plan { background: var(--badge-plan-bg); color: var(--badge-plan-fg); }
+
+.brief-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.brief-list li { padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 14px; line-height: 1.65; }
+.brief-list li:last-child { border-bottom: none; }
+.src-tag { font-family: var(--sans); font-size: 11.5px; color: var(--mute); margin-left: 4px; white-space: nowrap; }
+
+.timeline { margin-top: 18px; padding-left: 16px; border-left: 2px solid var(--accent); font-family: var(--sans); }
+.tl-item { position: relative; padding: 0 0 12px 14px; font-size: 13.5px; line-height: 1.55; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before { content: ''; position: absolute; left: -22px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.tl-date { font-weight: 700; color: var(--accent); margin-right: 6px; }
+
+/* Navy Graph Paper Desk */
+.ax-desk {
+  margin-top: 32px;
+  background-color: var(--desk);
+  background-image:
+    linear-gradient(var(--desk-hair) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-hair) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--desk-ink);
+  padding: 30px 28px;
+  border: 1px solid var(--desk-deep);
+}
+.ax-desk a { color: #d5e6ff; text-decoration-color: rgba(213, 230, 255, 0.45); }
+.ax-desk a:hover { color: #ffffff; }
+.ax-head { border-bottom: 1px solid var(--desk-hair); padding-bottom: 14px; margin-bottom: 20px; }
+.ax-kicker { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #9ec3f5; }
+.ax-head h2 { margin: 6px 0 6px; font-family: var(--head); font-weight: 800; font-size: 25px; line-height: 1.28; letter-spacing: -0.025em; }
+.ax-head p { margin: 0; font-family: var(--sans); font-size: 14px; color: var(--desk-mute); }
+.ax-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; }
+.ax-panel { background: rgba(16, 33, 56, 0.72); border: 1px solid var(--desk-hair); padding: 18px 20px; }
+.ax-panel h3 { margin: 0 0 10px; font-family: var(--head); font-weight: 700; font-size: 18.5px; color: #fff; letter-spacing: -0.02em; }
+.ax-panel p { margin: 0 0 11px; font-size: 14px; line-height: 1.78; color: #e6eef8; }
+.ax-panel p:last-child { margin-bottom: 0; }
+.ax-check { margin: 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 13px; }
+.ax-check li { padding: 8px 0; border-bottom: 1px solid var(--desk-hair); line-height: 1.55; color: #e6eef8; }
+.ax-check li:last-child { border-bottom: none; }
+.ax-check b { color: #9ec3f5; }
+.ax-reports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.ax-list {
+  margin: 18px 0 0;
+  padding: 16px 20px;
+  list-style: none;
+  background: rgba(16, 33, 56, 0.72);
+  border: 1px solid var(--desk-hair);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ax-list li { padding-left: 12px; border-left: 2px solid #9ec3f5; }
+
+/* Opinion & Glossary */
+.op-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.op-card { background: var(--paper); border: 1px solid var(--hair); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+.op-card h3 { margin: 0 0 8px; font-family: var(--head); font-weight: 700; font-size: 16.5px; line-height: 1.4; letter-spacing: -0.02em; }
+.op-q { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--ink); font-weight: 500; }
+.op-cmt { margin: 0 0 12px; padding: 8px 10px; background: var(--sheet); border-left: 2.5px solid var(--desk); font-size: 12.5px; line-height: 1.58; color: var(--ink-soft); }
+.op-cmt b { color: var(--desk); font-weight: 700; }
+:root[data-theme="dark"] .op-cmt b { color: #9ec3f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .op-cmt b { color: #9ec3f5; } }
+.op-by { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--mute); border-top: 1px solid var(--hair); padding-top: 8px; }
+.op-link { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.op-link:hover { text-decoration: underline; }
+.catalyst-box { margin-top: 16px; padding: 14px 16px; background: var(--paper); border-left: 3.5px solid var(--desk); font-size: 13.5px; line-height: 1.68; color: var(--ink-soft); }
+.catalyst-box strong { color: var(--desk); font-weight: 700; margin-right: 6px; }
+:root[data-theme="dark"] .catalyst-box strong { color: #9ec3f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .catalyst-box strong { color: #9ec3f5; } }
+.colophon-legal { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 11.5px; line-height: 1.65; color: var(--mute); }
+.glossary-box { margin-top: 18px; background: var(--paper); border: 1.5px solid var(--rule); padding: 16px 20px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: center; }
+.glossary-term { font-family: var(--serif); font-weight: 900; font-size: 18.5px; color: var(--accent); line-height: 1.25; }
+.glossary-term small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--mute); margin-bottom: 4px; }
+
+.cal-btn { display: inline-block; font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 3px 9px; border: 1px solid var(--rule); text-decoration: none; white-space: nowrap; }
+.cal-btn:hover { background: var(--ink); color: var(--paper); }
+
+.box-card, .num-card, .story-card, .chart-box, .op-card, .glossary-box, .catalyst-box, .expand-body { background: var(--card); }
+.colophon { margin-top: 36px; padding-top: 18px; border-top: 3px double var(--rule); font-family: var(--sans); font-size: 12px; color: var(--mute); line-height: 1.7; }
+.colophon strong { color: var(--ink); }
+
+@media (max-width: 960px) {
+  .sheet { padding: 0 20px 36px; border-left: none; border-right: none; }
+  .cover-panel { grid-template-columns: 1fr; padding: 22px 20px; }
+  .cover-chart { border-left: none; border-top: 1px solid rgba(255,255,255,0.14); padding-left: 0; padding-top: 18px; }
+  .lead-cols { column-count: 1; }
+  .brief-grid, .major-grid, .two-col, .ax-grid, .ax-reports, .ax-list, .op-grid, .glossary-box { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 14px; }
+  .num-grid { grid-template-columns: 1fr; }
+  .topbar-controls { margin-left: 0; }
+}
+
+/* Sister-edition promo banner (masthead right) */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.ed-promo {
+  --promo: #1d4ed8;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  max-width: 220px;
+  padding: 12px 15px 11px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-top: 3px solid var(--promo);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ed-promo--aec { --promo: #a3262a; }
+.ed-promo--hub { --promo: #23426b; justify-self: start; }
+.ed-promo--hub .ed-promo-title { font-size: 17px; line-height: 26.4px; letter-spacing: -0.02em; }
+:root[data-theme="dark"] .ed-promo--ai { --promo: #60a5fa; }
+:root[data-theme="dark"] .ed-promo--aec { --promo: #e0615c; }
+:root[data-theme="dark"] .ed-promo--hub { --promo: #8cb4e8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ed-promo--ai { --promo: #60a5fa; }
+  :root:not([data-theme="light"]) .ed-promo--aec { --promo: #e0615c; }
+  :root:not([data-theme="light"]) .ed-promo--hub { --promo: #8cb4e8; }
+}
+.ed-promo:hover {
+  color: var(--ink);
+  border-color: var(--promo);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+.ed-promo-kicker { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--mute); }
+.ed-promo-title { font-family: var(--serif); font-weight: 900; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; }
+.ed-promo-mark { color: var(--promo); }
+.ed-promo-desc { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.ed-promo-cta {
+  margin-top: 6px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--hair);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--promo);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ed-promo-cta .arr { transition: transform 0.15s ease; }
+.ed-promo:hover .ed-promo-cta .arr { transform: translateX(4px); }
+@media (max-width: 960px) {
+  .masthead { grid-template-columns: 1fr; gap: 16px; }
+  .mast-side { display: none; }
+  .ed-promo { justify-self: center; max-width: 340px; }
+}
+</style>
+<script>window.goatcounter={path:function(p){return p.replace(/\.html$/,'');}};</script><script data-goatcounter="https://yangkoon.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-row">
+      <a class="topbar-brand" href="#top">
+        <strong><span class="brand-accent">AEC</span> Brief</strong>
+        <span>제7호</span>
+      </a>
+      <div class="topbar-controls">
+        <div class="zoom-ctrl" role="group" aria-label="화면 확대/축소">
+          <button class="zoom-btn" id="zoomOut" type="button" title="화면 축소">−</button>
+          <button class="zoom-val num" id="zoomReset" type="button" title="기본 크기(100%)로 복원">100%</button>
+          <button class="zoom-btn" id="zoomIn" type="button" title="화면 확대">+</button>
+        </div>
+        <button class="theme-switch" id="themeBtn" type="button" role="switch" aria-checked="true" aria-label="화면 테마 전환">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="jump-nav" aria-label="면별 바로가기">
+    <div class="wrap">
+      <a href="#front">1면 톱</a>
+      <a href="#policy">2면 도시·정책</a>
+      <a href="#arch">3면 건축·설계</a>
+      <a href="#tech">4면 건설기술</a>
+      <a href="#smart" class="desk-link">5면 스마트건설·AX</a>
+      <a href="#opinion">6면 비평·오피니언</a>
+      <a href="#schedule">7면 일정</a>
+      <a href="https://brief.yangkoon.com" target="_blank" rel="noopener" class="site-link">brief.yangkoon.com</a>
+    </div>
+  </nav>
+</header>
+
+<main class="sheet" id="top">
+
+  <section class="masthead" aria-label="제호">
+    <a class="ed-promo ed-promo--hub" href="https://brief.yangkoon.com" target="_blank" rel="noopener" aria-label="Brief 아카이브 허브 (brief.yangkoon.com)">
+      <span class="ed-promo-kicker">ARCHIVE · HUB</span>
+      <span class="ed-promo-title"><span class="ed-promo-mark">brief</span>.yangkoon.com</span>
+      <span class="ed-promo-desc">지난호 보기</span>
+    </a>
+    <div class="mast-center">
+      <div class="mast-kicker">건축+건설 News Weekly</div>
+      <h1 class="mast-title"><span class="brand-accent">AEC</span> Brief</h1>
+      <p class="mast-desc">최신 건축·스마트건설 동향을 신문 지면으로 엮습니다</p>
+    </div>
+    <a class="ed-promo ed-promo--ai" href="https://yangkoon.github.io/brief/AI+_Brief_07.html" target="_blank" rel="noopener" aria-label="다른 에디션 AI+ Brief 제7호 읽기 (yangkoon.github.io/brief/AI+_Brief_07.html)">
+      <span class="ed-promo-kicker">함께 읽기</span>
+      <span class="ed-promo-title"><span class="ed-promo-mark">AI+</span> Brief</span>
+      <span class="ed-promo-desc">AI·ICT 동향</span>
+    </a>
+  </section>
+
+  <div class="edition-bar">
+    <div><strong>제7호 · 2026.12.11(금)</strong></div>
+    <div><strong>Editor :</strong> AEC &amp; AX Tech Catalyst 양승규(<a href="https://yangkoon.com" target="_blank" rel="noopener">yangkoon.com</a>)</div>
+  </div>
+
+  <section class="cover-panel" aria-label="표지 지표">
+    <div>
+      <div class="cover-kicker">이번 호를 상징하는 숫자 · 데이터로 바꾼 국가 건설기준 코드 수</div>
+      <div class="cover-big num">1,214<small>개</small></div>
+      <p class="cover-lead">
+        국토교통부가 2022년부터 5년간 진행한 건설기준 디지털화에서 설계기준(KDS) <b>523개</b>와 표준시방서(KCS) <b>691개</b>를 컴퓨터가 읽는 데이터로 바꿨습니다.
+        교량·건축·도로·철도·터널·공동구·설비 7개 분야이며, <b>2027년 상반기</b> 시범운영과 보완을 거쳐 무료로 공개합니다.
+        <span class="src-tag" style="color:var(--cover-mute);"><a href="https://www.koscaj.com/news/articleView.html?idxno=327896" target="_blank" rel="noopener" style="color:var(--cover-mute);">대한전문건설신문 12.09 ↗</a> · <a href="https://www.etoday.co.kr/news/view/2658415" target="_blank" rel="noopener" style="color:var(--cover-mute);">이투데이 12.09 ↗</a></span>
+      </p>
+    </div>
+    <div class="cover-chart">
+      <div style="border:1px solid rgba(255,255,255,0.18);background:#f8f6f0;overflow:hidden;cursor:zoom-in;" onclick="document.getElementById('infographicLightbox').style.display='flex'" role="button" tabindex="0" aria-label="인포그래픽 크게 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('infographicLightbox').style.display='flex';}">
+        <img src="https://yangkoon.github.io/brief/thumbs/AEC_Brief_07_infographic.jpg" alt="AEC Brief 제7호 30초 인포그래픽 요약" style="display:block;width:100%;height:auto;">
+      </div>
+    </div>
+  </section>
+  <div id="infographicLightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.88);align-items:center;justify-content:center;padding:64px;box-sizing:border-box;cursor:zoom-out;" onclick="this.style.display='none'" role="dialog" aria-modal="true" aria-label="인포그래픽 확대 보기">
+    <img src="https://yangkoon.github.io/brief/thumbs/AEC_Brief_07_infographic.jpg" alt="AEC Brief 제7호 30초 인포그래픽 확대" style="max-width:calc(100vw - 128px);max-height:calc(100vh - 128px);width:auto;height:auto;object-fit:contain;box-shadow:0 12px 48px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.18);">
+  </div>
+  <script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.getElementById('infographicLightbox');if(lb)lb.style.display='none';}});</script>
+
+
+  <!-- 1면 톱 -->
+  <section class="sec sec-first" id="front">
+    <div class="lead-kicker">1면 톱 · 건설기준 디지털화 · BIM 자동 검토</div>
+    <h2 class="lead-title">건설기준 데이터화, 'BIM 자동 검토'의 출발선</h2>
+    <p class="lead-deck">
+      문서로만 있던 설계기준과 표준시방서가 소프트웨어가 읽는 데이터가 됐다. 기둥 하나를 설계하면 콘크리트 강도와 철근 굵기·개수가 기준에 맞는지 프로그램이 확인하는 구조다.
+    </p>
+    <div class="lead-cols">
+      <p class="dropcap">
+        국토교통부는 2022년부터 5년간 추진한 건설기준 디지털화 사업을 마무리했다고 12월 9일 밝혔다. 설계기준(KDS) 523개와 표준시방서(KCS) 691개, 모두 1,214개 코드가 대상이고 교량·건축·도로·철도·터널·공동구·설비 7개 분야다. 기준은 네 가지 형태로 바뀌었다. 부재의 검토 항목과 기준을 잇는 기준맵, BIM에서 쓰도록 구조화한 라이브러리, 조항을 컴퓨터가 판정할 수 있는 단위로 쪼갠 룰유닛, 그리고 조항 사이의 관계망이다(<a href="https://www.koscaj.com/news/articleView.html?idxno=327896" target="_blank" rel="noopener">대한전문건설신문 12.09</a>).
+      </p>
+      <p>
+        예를 들어 건축물 기둥을 설계하면, 실내인지 해안인지 같은 설치 환경에 따라 적용할 기준을 찾고 콘크리트 강도와 철근 굵기·개수가 적정한지 소프트웨어가 검토한다. 시공 단계에서는 도면의 철근 배치와 단면적을 기준과 대조할 수 있다(<a href="https://www.etoday.co.kr/news/view/2658415" target="_blank" rel="noopener">이투데이 12.09</a> · <a href="https://www.seoulfn.com/news/articleView.html?idxno=645335" target="_blank" rel="noopener">서울파이낸스 12.09</a>). 2027년 상반기까지 시범운영과 보완을 거쳐 건설기준 관리시스템에서 누구나 검색·내려받기를 할 수 있게 하고, 응용프로그램 인터페이스(API)도 무료로 열 계획이다. 2단계는 하천·하수도·댐 분야다. 10일 서울 양재 aT센터에서 한국건설기술연구원과 연 성과발표회에는 한국도로공사·국가철도공단·LH와 설계·시공사, 소프트웨어 개발사 관계자 약 150명이 참석했다(<a href="https://www.news1.kr/realestate/general/6379911" target="_blank" rel="noopener">뉴스1 12.09</a>).
+      </p>
+    </div>
+
+    <div class="catalyst-box">
+      <strong>Editor's Note</strong>
+      지금까지는 설계자가 기준서를 찾아 읽고 도면과 하나씩 맞춰 보는 일을 직접 했습니다. 1,214개 코드가 기준맵과 룰유닛이 되면 그 대조를 소프트웨어가 맡을 수 있습니다. 다만 자동 검토는 BIM 모델 안에 콘크리트 강도, 철근 규격, 설치 환경 같은 속성이 빠짐없이 들어 있어야 돌아갑니다. 국내 설계 대가와 인허가 제출물은 여전히 2D 도면 중심이어서, 중소 설계사무소는 모델에 이런 속성을 따로 입력할 이유가 적습니다. 결국 무료로 풀린 데이터를 먼저 쓰는 쪽은 모델링 인력을 갖춘 대형 설계사와, 이 데이터를 넣어 검토 프로그램을 파는 소프트웨어 개발사가 될 가능성이 큽니다.
+    </div>
+
+    <div class="expand-box">
+      <button class="expand-btn" type="button" data-read-id="aec-lead" aria-expanded="false">지면 펼쳐 전문 읽기</button>
+      <span class="source-line"> · 관련 출처 1건 (국토연구원 12.09)</span>
+      <div class="expand-body" id="aec-lead">
+        <p>
+          <strong>공공데이터를 AI가 읽게 하자는 논의:</strong> 국토연구원과 한국교통연구원은 12월 9일 공동 세미나에서 'K-AI 시티'와 미래 모빌리티를 다뤘다. 공공데이터를 AI가 쓸 수 있는 형태로 바꾸고, 국가·권역 AI 데이터센터와 도시지능센터를 잇는 다층 인프라를 만들자는 제안이 나왔다(<a href="https://www.krihs.re.kr/board.es?mid=a10607000000&amp;bid=0008&amp;act=view&amp;list_no=398865" target="_blank" rel="noopener">국토연구원 12.09</a>).
+        </p>
+      </div>
+    </div>
+
+    <div class="brief-grid">
+      <div class="box-card">
+        <div class="box-title">
+          <span>이번 호 3줄 요약</span>
+          <span style="color:var(--mute);font-weight:500;">SUMMARY</span>
+        </div>
+        <ol class="three-lines" id="threeLines">
+          <li><span class="idx num">1</span><span>건설기준 1,214개 코드가 데이터로 바뀌어, 2027년 상반기 시범운영 뒤 무료로 공개됩니다.</span></li>
+          <li><span class="idx num">2</span><span>아태 건설사의 AI 도입은 46%로 늘었지만, 종이 문서에 주로 기대는 곳도 약 4분의 1입니다.</span></li>
+          <li><span class="idx num">3</span><span>국내 건설사의 중동 점유율이 29.2%에서 11.7%로 내려가, 계약 방식을 바꾸자는 분석이 나왔습니다.</span></li>
+        </ol>
+      </div>
+
+      <div class="box-card">
+        <div class="box-title">
+          <span>이번 호 핵심 숫자</span>
+          <span style="color:var(--mute);font-weight:500;">KEY METRICS</span>
+        </div>
+        <div class="num-grid">
+          <div class="num-card">
+            <div class="num-val num">46%</div>
+            <div class="num-lbl">아태 건설사 AI·머신러닝 도입률</div>
+            <div class="num-sub">6개국 954개사 조사, 2023년판 약 4분의 1 (<a href="https://www.deloitte.com/au/en/services/economics/perspectives/state-digital-adoption-construction-industry.html" target="_blank" rel="noopener">Deloitte ↗</a>)</div>
+          </div>
+          <div class="num-card">
+            <div class="num-val num">11.7%</div>
+            <div class="num-lbl">국내 건설사 중동 시장점유율(2026)</div>
+            <div class="num-sub">2013년 29.2%로 1위 (<a href="https://www.cerik.re.kr/board/press/778" target="_blank" rel="noopener">건설산업연구원 12.08 ↗</a>)</div>
+          </div>
+          <div class="num-card">
+            <div class="num-val num">68.2%</div>
+            <div class="num-lbl">정비사업 평균 공사비 5년 상승률</div>
+            <div class="num-sub">3.3㎡당 484만 원 → 808만 원 (<a href="https://www.aik.or.kr/board/?_0000_method=view&amp;ncode=a001&amp;num=3358&amp;page=1" target="_blank" rel="noopener">대한건축학회 12.04 ↗</a>)</div>
+          </div>
+          <div class="num-card">
+            <div class="num-val num">51.3%</div>
+            <div class="num-lbl">강진 병영 주요 업종 추정 매출 증가</div>
+            <div class="num-sub">2022년 대비 2025년, 빈집 20여 채 재생 (<a href="https://www.sentv.co.kr/article/view/sentv202612100179" target="_blank" rel="noopener">서울경제TV 12.10 ↗</a>)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="major-grid">
+      <article class="story-card">
+        <div>
+          <div class="story-tag">해외건설 · 중동</div>
+          <h3>중동 점유율 11.7%, '고정가 일괄도급'에서 위험 분담형으로</h3>
+          <p class="story-summary">한국건설산업연구원은 ENR 기준 국내 건설사의 중동 점유율이 2013년 1위(29.2%)에서 2026년 3위(11.7%)로 내려가 중국·인도에 밀렸다고 분석했다. 걸프 분쟁 여파로 올해 1~10월 수주도 약 60억 달러에 그쳤다.</p>
+          <div class="story-more" id="aec-m1">
+            이는 최근 6년 연평균의 절반에 못 미친다. 반면 걸프협력회의(GCC) 지역에는 2조 500억 달러 규모의 프로젝트가 있고 건축·전력·AI 데이터센터·민관협력(PPP) 시장이 커지고 있다. 연구원은 일괄 고정가 도급 대신 현지화, 위험을 나누는 EPCM 같은 계약, 컨소시엄형 PPP로 사업 방식을 바꿔야 한다고 제안했다(<a href="https://www.cerik.re.kr/board/press/778" target="_blank" rel="noopener">건설산업연구원 12.08</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://www.cerik.re.kr/board/press/778" target="_blank" rel="noopener">건설산업연구원</a> 12.08</span>
+          <button class="small-toggle" type="button" data-read-id="aec-m1" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div>
+          <div class="story-tag">주택 공급 · 착공</div>
+          <h3>수도권 착공 22만~23만호 전망, 미달분은 내년으로</h3>
+          <p class="story-summary">정부는 올해 수도권 주택 착공을 22만~23만호로 내다봤다. 당초 목표 26만 8,000호에 못 미치며, 연내 착공하지 못한 물량은 내년으로 넘긴다.</p>
+          <div class="story-more" id="aec-m2">
+            11월 넷째 주까지 착공은 13만 5,000호다. 국토교통부는 착공이 연말에 몰리는 경향이 있다고 설명했다(<a href="https://www.ajunews.com/view/20261210155246714" target="_blank" rel="noopener">아주경제 12.10</a>). 대통령은 9일 서울 영등포 쪽방촌 공공정비사업 현장에서 주민이 임시 거처로 먼저 옮긴 뒤 개발이 끝나면 다시 들어오는 방식을 모범 사례로 들었다(<a href="https://www.khan.co.kr/article/202612092108005/" target="_blank" rel="noopener">경향신문 12.09</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://www.ajunews.com/view/20261210155246714" target="_blank" rel="noopener">아주경제</a> 12.10 · <a href="https://www.khan.co.kr/article/202612092108005/" target="_blank" rel="noopener">경향신문</a> 12.09</span>
+          <button class="small-toggle" type="button" data-read-id="aec-m2" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div>
+          <div class="story-tag">에너지 인프라 · 해외 협력</div>
+          <h3>현대건설, 터너·호흐티프와 북미·유럽 원전 협력</h3>
+          <p class="story-summary">현대건설이 8일(현지시간) 미국 뉴욕 터너 본사에서 터너, 독일 호흐티프와 원자력 사업 협력 양해각서(MOU)를 맺었다. 두 회사는 ENR 글로벌 1위인 ACS그룹 계열이다.</p>
+          <div class="story-more" id="aec-m3">
+            북미·유럽의 원전과 에너지 인프라 사업에서 현대건설의 원전 시공 경험과 두 회사의 현지 엔지니어링·복합건설 역량을 합친다는 내용이다.(<a href="https://www.hdec.kr/kr/newsroom/news_view.aspx?NewsSeq=1626&amp;NewsType=latest&amp;NewsListType=news_list" target="_blank" rel="noopener">현대건설 12.09</a>). 베트남 하띤성 붕앙 LNG 저장기지(20만㎥ 탱크 2기와 항만시설, 약 1조 2,000억 원) 입찰에는 한국 2개, 중국 4개 컨소시엄이 기술제안서를 냈고 내년 1월께 사업자가 정해진다(<a href="https://www.insidevina.com/news/articleView.html?idxno=44710" target="_blank" rel="noopener">인사이드비나 12.09</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://www.hdec.kr/kr/newsroom/news_view.aspx?NewsSeq=1626&amp;NewsType=latest&amp;NewsListType=news_list" target="_blank" rel="noopener">현대건설</a> 12.09 · <a href="https://www.insidevina.com/news/articleView.html?idxno=44710" target="_blank" rel="noopener">인사이드비나</a> 12.09</span>
+          <button class="small-toggle" type="button" data-read-id="aec-m3" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div>
+          <div class="story-tag">건설안전 · AI CCTV</div>
+          <h3>건설현장 AI CCTV, 성능시험에 '공사장' 항목 신설</h3>
+          <p class="story-summary">서울시와 한국인터넷진흥원(KISA), 국토안전관리원이 12월 7일 건설안전 지능형 CCTV 협약을 맺었다. 공급사마다 달랐던 AI 영상 감지 성능을 같은 기준으로 시험하겠다는 것이다.</p>
+          <div class="story-more" id="aec-m4">
+            서울시와 국토안전관리원은 사고 사례와 통계를 바탕으로 학습데이터 촬영 상황을 기획하고 필수 탐지 항목과 평가 기준을 정한다. KISA는 학습데이터를 만들고 성능평가와 기술지원을 맡는다. KISA의 기존 시험은 일반 분야 10종, 안전 분야 6종인데, 안전 분야 아래에 건설·공사장 환경을 새로 넣는다. 앞으로 현장에 지능형 CCTV를 들일 때 시험을 통과한 제품을 우선 쓴다(<a href="https://byline.network/2026/12/7-533/" target="_blank" rel="noopener">바이라인네트워크 12.07</a> · <a href="https://biz.heraldcorp.com/article/10961726" target="_blank" rel="noopener">헤럴드경제 12.08</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://byline.network/2026/12/7-533/" target="_blank" rel="noopener">바이라인네트워크</a> 12.07 · <a href="https://biz.heraldcorp.com/article/10961726" target="_blank" rel="noopener">헤럴드경제</a> 12.08</span>
+          <button class="small-toggle" type="button" data-read-id="aec-m4" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="ax-banner">
+      <div>
+        <div class="ax-banner-kicker">이번 주 남색 데스크 특집 · 스마트건설·BIM·AX</div>
+        <div class="ax-banner-title">아태 건설 AI 46%, 병목은 '현장 라스트마일'</div>
+      </div>
+      <a href="#smart">스마트건설 특집 바로가기 →</a>
+    </div>
+  </section>
+
+  <!-- 2면 도시·정책 -->
+  <section class="sec" id="policy">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">2면 · 건축·도시 정책</div>
+        <h2 class="sec-title">범죄예방 설계 10여 년, '사후 관리'까지 법으로</h2>
+      </div>
+      <div class="sec-meta">건축공간연구원 · 국토교통부 · 국회 · 강진군</div>
+    </div>
+
+    <div class="two-col">
+      <div class="analysis">
+        <h3>진단·개선·유지관리를 한 법에, 건축기준과는 충돌 우려</h3>
+        <p>
+          12월 8일 국회의원회관에서 '범죄예방 환경조성 법·제도 개선 국회 공청회'가 열렸다. 건축공간연구원(AURI)과 한국셉테드학회, 건축성능원, 연세대 도시공학과 BK21 FOUR 교육연구단이 주관했다. AURI 김은희 연구위원은 '범죄예방 환경조성 입법안의 쟁점과 제안'을 발표했다. 2014년 건축법에 범죄예방 설계 규정이 들어온 뒤 10여 년이 지났지만 현장의 실행력은 약했다는 지적과 함께, 범죄위험 진단부터 공간 개선, 사후 유지관리까지 법률에 담자는 논의가 이어졌다(<a href="https://www.auri.re.kr/board.es?mid=a10401040000&amp;bid=0014&amp;act=view&amp;list_no=7761" target="_blank" rel="noopener">AURI·파이낸셜투데이 12.08</a>). 기관별 역할을 명시하고 단계별로 연계하자는 제안과 함께, 최근 발의된 법안이 건축법과 건축기준 고시와 부딪힐 수 있다는 우려도 나왔다(<a href="https://www.ancnews.kr/news/articleView.html?idxno=21534" target="_blank" rel="noopener">건축사신문 12.09</a>).
+        </p>
+        <p>
+          인구가 줄어드는 지역에서는 빈집을 다시 쓰는 사례가 성과를 냈다. 전남 강진군 '병영 마을호텔'은 12월 9일 행정안전부 인구감소 대응 우수사례 경진대회에서 장관상을 받았다. 병영면 빈집 20여 채를 매입하거나 소유주와 무상사용 계약을 맺어 숙박시설과 청년 창업공간으로 고쳤고, 농림축산식품부 빈집재생지원사업(3년간 21억 원)과 지방소멸대응기금, 도시재생사업을 함께 썼다. 운영은 주민과 귀촌 청년 43명이 참여한 사회적협동조합이 맡는다. 기사는 AURI의 생활인구 연구자료를 인용했다(<a href="https://www.sentv.co.kr/article/view/sentv202612100179" target="_blank" rel="noopener">서울경제TV 12.10</a>).
+        </p>
+      </div>
+
+      <div class="chart-box">
+        <h4>강진 병영 마을호텔 추진 뒤 변화</h4>
+        <ul class="brief-list" style="margin-top:0;">
+          <li><b class="num">+20.8%</b> 외지인 방문객</li>
+          <li><b class="num">+71.4%</b> 병영면 소재지 일원 신규 창업</li>
+          <li><b class="num">+51.3%</b> 주요 업종 추정 매출(2022년 대비 2025년)</li>
+          <li><b class="num">1,600여 명</b> 2024년부터 올해 11월까지 견학(130개 기관·단체)</li>
+        </ul>
+        <div class="chart-note">지표마다 기준 시점과 범위가 달라 막대로 비교하지 않음 · 출처: <a href="https://www.sentv.co.kr/article/view/sentv202612100179" target="_blank" rel="noopener">서울경제TV(12.10)</a></div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="news-tbl">
+        <thead>
+          <tr>
+            <th>정책·법령</th>
+            <th>상태</th>
+            <th>핵심 내용</th>
+            <th>출처</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>제5차 철도산업발전 기본계획</strong></td>
+            <td><span class="badge b-ok">확정</span></td>
+            <td>2026~2030년, 5×5 고속철도망, AI·로봇 기술 접목, 해외 철도시장 경쟁력</td>
+            <td><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977576" target="_blank" rel="noopener">정책브리핑 12.09</a></td>
+          </tr>
+          <tr>
+            <td><strong>범죄예방 환경조성 입법안</strong></td>
+            <td><span class="badge b-prog">진행·논의</span></td>
+            <td>12.8 국회 공청회, 진단·개선·사후관리 법제화와 건축기준 충돌 쟁점</td>
+            <td><a href="https://www.ancnews.kr/news/articleView.html?idxno=21534" target="_blank" rel="noopener">건축사신문 12.09</a></td>
+          </tr>
+          <tr>
+            <td><strong>녹색건축물 조성 지원법 시행규칙</strong></td>
+            <td><span class="badge b-prog">진행·논의</span></td>
+            <td>공공 그린리모델링 의무화 후속, 입법예고 의견 2027.1.13까지</td>
+            <td><a href="https://www.kira.or.kr/jsp/main/01/09.jsp" target="_blank" rel="noopener">대한건축사협회</a></td>
+          </tr>
+          <tr>
+            <td><strong>건설기준 디지털화 공개</strong></td>
+            <td><span class="badge b-plan">계획</span></td>
+            <td>2027년 상반기 시범운영 뒤 무료 공개·API, 2단계 하천·하수도·댐</td>
+            <td><a href="https://www.koscaj.com/news/articleView.html?idxno=327896" target="_blank" rel="noopener">대한전문건설신문 12.09</a></td>
+          </tr>
+          <tr>
+            <td><strong>지적통합증명부</strong></td>
+            <td><span class="badge b-plan">계획</span></td>
+            <td>2027년 3월 지적도·토지대장 통합 발급, 방문 동시발급 수수료 건당 500원</td>
+            <td><a href="https://www.ancnews.kr/news/articleView.html?idxno=21536" target="_blank" rel="noopener">건축사신문 12.09</a></td>
+          </tr>
+          <tr>
+            <td><strong>정비사업 공사비 분쟁 조정</strong></td>
+            <td><span class="badge b-plan">계획</span></td>
+            <td>국토부 중재위원회 신설 추진, 부동산원 2027년 증액 협상 컨설팅 도입</td>
+            <td><a href="https://www.aik.or.kr/board/?_0000_method=view&amp;ncode=a001&amp;num=3358&amp;page=1" target="_blank" rel="noopener">대한건축학회 12.04</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3면 건축·설계·공간 -->
+  <section class="sec" id="arch">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">3면 · 건축·설계·공간</div>
+        <h2 class="sec-title">밴쿠버 목조 외골격, 지진 뒤 '제자리 복귀'</h2>
+      </div>
+      <div class="sec-meta">Dezeen · ArchDaily · e-architect · SPACE · 건축문화</div>
+    </div>
+
+    <div class="two-col">
+      <div class="analysis">
+        <h3>바깥에서 버티는 목구조, 흙과 짚으로 9m</h3>
+        <p>
+          캐나다 건축사무소 다이얼로그(Dialog)가 밴쿠버 동부의 좁고 경사진 대지에 10층 오피스 '더 하이브(The Hive)'를 완공했다. 벌집 무늬의 글루램(집성목) 가새를 건물 바깥에 둘러 지진 하중을 외피가 받게 했고, 그 덕에 안쪽 사무 공간은 기둥 간섭 없이 트였다. 접합부에는 지진 뒤 건물이 스스로 중심으로 돌아오는 Tectonus 댐퍼를 썼다. 비가 잦은 기후를 고려해 바깥 글루램은 알루미늄 복합패널로 덮고 발코니 아래만 목재를 드러냈다. Dezeen은 목조 내진 구조로는 북미에서 가장 높은 건물이라고 소개했다(<a href="https://www.dezeen.com/2026/12/09/dialog-the-hive-vancouver-mass-timber-exoskeleton/" target="_blank" rel="noopener">Dezeen 12.09</a>).
+        </p>
+        <p>
+          재료의 한계를 넓힌 작업은 이란에서도 나왔다. 에스파학의 문화시설 '아도비 볼트'(129㎡)는 현장에서 파낸 흙과 짚만 섞어 시멘트·석회·석고 같은 안정제 없이 쌓은 흙벽돌 볼트다. 경간 9m, 높이 약 7.13m로 이런 방식으로는 알려진 가장 큰 사례로 보고됐다(<a href="https://www.archdaily.com/1189929/adobe-vault-esfahk-mud-center" target="_blank" rel="noopener">ArchDaily 12.09</a>). 서울에서는 조경 스튜디오 사이트닷(SiteDot)이 고친 잠실한강공원 수영장 일대 '원더풀 랜드'가 해외 매체에 소개됐다. 콘크리트 제방과 단일 용도 시설을 층층의 지형과 식재로 바꿔 거의 없던 녹지를 약 50%로 늘렸고, 리노베이션 뒤 여름 방문객이 54% 넘게 늘었다(<a href="https://www.e-architect.com/korea/jamsil-hangang-park-seoul-south-korea" target="_blank" rel="noopener">e-architect 12.09</a>).
+        </p>
+      </div>
+
+      <div class="chart-box">
+        <h4>이달의 주목 작품 · 출간 · 행사 소식</h4>
+        <ul class="brief-list" style="margin-top:0;">
+          <li><b>엘리나 자밀 아키텍트, 쿠알라룸푸르 데투라 파크</b>: 1998년 조성된 17층 공공임대단지 옆 2,440㎡ 공원, 부족했던 바깥 공용공간을 지형과 동선으로 회복 <span class="src-tag"><a href="https://www.archdaily.com/1189983/detura-park-taman-kejiranan-ppr-desa-tun-razak-eleena-jamil-architect" target="_blank" rel="noopener">ArchDaily 12.09 ↗</a></span></li>
+          <li><b>SPACE 709호 리포트, 블록 리서치 그룹</b>: 형태로 콘크리트 사용량을 줄이는 ETH 취리히 필립 블록 팀의 구조 실험, '중간주택의 탐색'도 함께 수록 <span class="src-tag"><a href="https://vmspace.com/archive/spc_view_sub.html?base_numbering=NzA5&amp;page=1" target="_blank" rel="noopener">SPACE 709호 ↗</a></span></li>
+          <li><b>에그플랜트 팩토리 + 앱트건축, 클럽하우스 VT</b>: 제주 애월 귤밭의 기존 3개 동을 숙소·라운지로 고치고 경량 철골·목조 증축동을 더한 리트리트 <span class="src-tag"><a href="http://www.archilab.kr/shop/detail.php?pno=204DA255AEA2CD4A75ACE6018FAD6B4D&amp;cno1=1048" target="_blank" rel="noopener">건축문화 547호 ↗</a></span></li>
+          <li><b>2026 젊은건축가상 단행본·특강</b>: 공공예산 지원 없이 이어간 올해 상, 수상자 작업을 텀블벅으로 기록·공유 <span class="src-tag"><a href="https://www.kai2002.org/" target="_blank" rel="noopener">새건축사협의회 12.09 ↗</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4면 건설기술·R&D -->
+  <section class="sec" id="tech">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">4면 · 건설기술·R&amp;D</div>
+        <h2 class="sec-title">정비사업 공사비 68% 상승, 검증엔 'AI 시스템'</h2>
+      </div>
+      <div class="sec-meta">대한건축학회 · KICT 국가건설기준센터 · Construction Dive · Construction Briefing</div>
+    </div>
+
+    <div class="two-col">
+      <div class="analysis">
+        <h3>75일 걸리던 검증 단축, 로봇은 '신뢰'부터</h3>
+        <p>
+          대한건축학회 건축다시세우기포럼이 11월 27일 연 정비사업 정책세미나 후기에 따르면, 최근 5년간 정비사업 평균 공사비는 3.3㎡당 484만 원에서 808만 원으로 68.2% 올랐다. 학회와 국회, 국토교통부, 건설사, 한국부동산원이 모여 계약 투명성과 분쟁 해법을 논의했다. 한국부동산원은 2027년부터 수도권 중심으로 공사비 증액 협상을 줄이는 컨설팅을 도입하고, AI 기반 업무시스템으로 최대 75일 걸리던 검증 기간을 줄이겠다고 밝혔다. 국토부는 중재위원회 신설을 추진 중이다(<a href="https://www.aik.or.kr/board/?_0000_method=view&amp;ncode=a001&amp;num=3358&amp;page=1" target="_blank" rel="noopener">대한건축학회 12.04</a>).
+        </p>
+        <p>
+          미국 DPR Construction의 현장·로보틱스 혁신 리더는 기술을 들이기 전에 현장 작업자와 신뢰를 쌓는 일이 먼저라고 말했다. 지금 이 회사의 자율 기술은 주로 현장 먹매김(레이아웃)과 현황 스캔(reality capture)에 쓰이고, 자율 중장비는 아직 가치를 검증하는 단계다. 2027년에는 공장과 사전조립 시설에서 로봇을 쓸 사례를 찾을 계획이다(<a href="https://www.constructiondive.com/news/dpr-robotics-lead-build-trust-muscle-tech-ai-hype/876843/" target="_blank" rel="noopener">Construction Dive 12.09</a>). 계측 분야에서는 헥사곤이 산사태·눈사태·토석류를 실시간 감시하고 경보하는 스위스 자회사 Geopraevent를 현지 측량·엔지니어링 그룹 GeoTerra에 넘기기로 했다. 거래는 올해 4분기 말 마무리된다(<a href="https://www.constructionbriefing.com/news/hexagon-sells-natural-hazard-monitoring-business/8138689.article" target="_blank" rel="noopener">Construction Briefing 12.08</a>).
+        </p>
+      </div>
+
+      <div>
+        <div class="chart-box">
+          <h4>정비사업 평균 공사비 (3.3㎡당, 만 원)</h4>
+          <div class="bar-item">
+            <div class="bar-meta"><span>5년 전</span><b class="num">484</b></div>
+            <div class="bar-track"><div class="bar-fill ink" style="width:53.8%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-meta"><span>최근</span><b class="num">808</b></div>
+            <div class="bar-track"><div class="bar-fill" style="width:89.8%"></div></div>
+          </div>
+          <div class="chart-note">막대는 0~900만 원 눈금 · 상승률 68.2% · 출처: <a href="https://www.aik.or.kr/board/?_0000_method=view&amp;ncode=a001&amp;num=3358&amp;page=1" target="_blank" rel="noopener">대한건축학회 건축다시세우기포럼(12.04)</a></div>
+        </div>
+
+        <div class="timeline" aria-label="이번 주 AEC 주요 일지">
+          <div class="tl-item"><span class="tl-date num">12.07</span>서울시·KISA·국토안전관리원 AI CCTV 협약</div>
+          <div class="tl-item"><span class="tl-date num">12.08</span>범죄예방 환경조성 국회 공청회 · 건설산업연구원 중동 보고서 · 현대건설 원전 MOU(현지)</div>
+          <div class="tl-item"><span class="tl-date num">12.09</span>건설기준 디지털화 완료 발표 · 철도산업발전 기본계획 확정 · 강진 마을호텔 장관상</div>
+          <div class="tl-item"><span class="tl-date num">12.10</span>건설기준 디지털화 성과발표회(양재 aT센터)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5면 스마트건설·BIM·AX 특집 (남색 모눈 데스크) -->
+  <section class="ax-desk" id="smart">
+    <div class="ax-head">
+      <div class="ax-kicker">SPECIAL DESK · 스마트건설·BIM·현장 AX</div>
+      <h2>아태 건설 AI 46%, 병목은 '현장 라스트마일'</h2>
+      <p>이번 주 주제: 본사에서 늘어난 디지털 도구가 현장 작업자 손에 닿기까지의 거리.</p>
+    </div>
+
+    <div class="ax-grid">
+      <div class="ax-panel">
+        <h3>깊이 읽기 · 본사의 AI, 현장의 종이</h3>
+        <p>
+          딜로이트 액세스 이코노믹스가 오토데스크와 함께 낸 「건설산업 디지털 도입 현황 2026」은 싱가포르·호주·인도·홍콩·일본·베트남 6개 시장의 건설·엔지니어링 기업 954곳을 조사했다. AI·머신러닝을 쓰는 기업은 46%로, 2023년판의 약 4분의 1에서 크게 늘었다. 데이터 분석은 56%, 클라우드 건설관리는 50%가 쓴다. 그런데 현장 팀 대부분이 실시간 프로젝트 데이터에 접근한다고 답한 기업은 절반이 안 되고, 주로 종이 기반 시스템에 기대는 기업도 약 4분의 1이다. 디지털 역량이 '앞선' 기업은 16%였고, 보고서는 인력·역량 영역을 가장 약한 부분으로 꼽았다(<a href="https://www.deloitte.com/au/en/services/economics/perspectives/state-digital-adoption-construction-industry.html" target="_blank" rel="noopener">Deloitte</a> · <a href="https://getconstructioncloud.autodesk.com/deloitte-state-of-digital-adoption-in-construction-report-2026" target="_blank" rel="noopener">Autodesk</a>).
+        </p>
+        <p>
+          이번 주 국내 발표 두 건도 같은 거리를 다룬다. 건설기준이 데이터가 되면 검토는 설계 사무실의 BIM 모델 안에서 이뤄지지만, 시공 단계의 철근 배치 대조는 현장에서 도면과 모델이 최신 상태일 때만 쓸모가 있다. AI CCTV 성능시험 역시 카메라가 무엇을 감지해야 하는지를 정할 뿐, 경보를 받은 현장 관리자가 무엇을 할지는 각 현장이 정해야 한다(<a href="https://www.koscaj.com/news/articleView.html?idxno=327896" target="_blank" rel="noopener">대한전문건설신문 12.09</a> · <a href="https://byline.network/2026/12/7-533/" target="_blank" rel="noopener">바이라인네트워크 12.07</a>).
+        </p>
+      </div>
+
+      <div class="ax-panel">
+        <h3>현장 AX 도입 점검표 5가지</h3>
+        <ul class="ax-check">
+          <li><b>01 모델 속성:</b> BIM 모델에 강도·철근 규격·설치 환경이 들어 있어 자동 검토가 돌아가는가(건설기준 디지털화)</li>
+          <li><b>02 현장 접근:</b> 작업자와 감리원이 휴대기기로 최신 도면과 모델을 바로 볼 수 있는가(디지털 도입 현황)</li>
+          <li><b>03 종이 병행:</b> 종이 일지와 디지털 기록이 함께 돌 때 어느 쪽을 기준으로 할지 정했는가</li>
+          <li><b>04 오탐 처리:</b> AI CCTV 경보를 누가 확인하고 몇 분 안에 대응할지 정했는가(KISA 성능시험)</li>
+          <li><b>05 작업자 신뢰:</b> 로봇·자율장비 투입 전에 작업팀이 시험 운용에 참여했는가(DPR)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ax-reports">
+      <div class="ax-panel">
+        <h3>보고서 요약 ① · 건설산업 디지털 도입 현황 2026</h3>
+        <p>
+          디지털 역량이 '발전 중'에서 '앞선' 단계로 올라가면, 매출 1억 달러 기업 기준으로 연간 매출 1억 1,100만 달러, 이익 2,400만 달러가 늘어나는 것과 연관된다고 분석했다.
+          <span class="src-tag" style="color:var(--desk-mute);"><a href="https://www.deloitte.com/au/en/services/economics/perspectives/state-digital-adoption-construction-industry.html" target="_blank" rel="noopener">Deloitte</a></span>
+        </p>
+      </div>
+      <div class="ax-panel">
+        <h3>보고서 요약 ② · KIEP 미국 데이터센터 인프라 현황</h3>
+        <p>
+          미국의 에너지 인프라 인허가 가속법과 빅테크의 전기요금 부담 보호 서약을 분석하고, 국내 'AI 데이터센터 로드맵'에 통합 인허가 절차와 전력망 비용 분담, 에너지 효율(PUE) 기준을 제언했다.
+          <span class="src-tag" style="color:var(--desk-mute);"><a href="https://www.kiep.go.kr/galleryDownload.es?bid=0005&amp;list_no=12734&amp;seq=1" target="_blank" rel="noopener">대외경제정책연구원 12.09</a></span>
+        </p>
+      </div>
+    </div>
+
+    <ul class="ax-list">
+      <li><strong>건설기준 데이터 무료 API:</strong> 2027년 상반기 건설기준 관리시스템에서 검색·내려받기와 API 제공 예정 (<a href="https://www.koscaj.com/news/articleView.html?idxno=327896" target="_blank" rel="noopener">대한전문건설신문 12.09</a>)</li>
+      <li><strong>철도에 AI·로봇 접목:</strong> 제5차 철도산업발전 기본계획(2026~2030) 확정, 차량 수급 개선 과제 포함 (<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977576" target="_blank" rel="noopener">정책브리핑 12.09</a>)</li>
+      <li><strong>'K-AI 시티' 공동 세미나:</strong> 국토연구원·한국교통연구원, 도시계획과 자율주행 인프라를 AI 데이터로 연계 (<a href="https://www.krihs.re.kr/board.es?mid=a10607000000&amp;bid=0008&amp;act=view&amp;list_no=398865" target="_blank" rel="noopener">국토연구원 12.09</a>)</li>
+      <li><strong>AIK 웨비나 'AI 증강 BIM':</strong> 대한건축학회 건축교육위원회, 12월 30일 온라인 (<a href="https://www.aik.or.kr/board/?_0000_method=view&amp;ncode=a001&amp;num=3360&amp;page=1" target="_blank" rel="noopener">대한건축학회 12.10</a>)</li>
+      <li><strong>공사비 검증에 AI:</strong> 한국부동산원, AI 기반 업무시스템으로 최대 75일 걸리던 검증 기간 단축 추진 (<a href="https://www.aik.or.kr/board/?_0000_method=view&amp;ncode=a001&amp;num=3358&amp;page=1" target="_blank" rel="noopener">대한건축학회 12.04</a>)</li>
+    </ul>
+  </section>
+
+  <!-- 6면 비평·오피니언 -->
+  <section class="sec" id="opinion">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">6면 · 비평·오피니언</div>
+        <h2 class="sec-title">Editor's View &amp; 시사용어</h2>
+      </div>
+      <div class="sec-meta">핵심 화두 + 발행인 코멘트 + 원문 링크</div>
+    </div>
+
+    <div class="op-grid">
+      <article class="op-card">
+        <div>
+          <h3>교량·도로 등 7개 분야 건설기준 디지털화 완료…내년 상반기 공개</h3>
+          <p class="op-q">무료로 공개된 기준 데이터는 언제 설계사무소 책상에 닿는가?</p>
+          <p class="op-cmt"><b>Editor's View:</b> 무료 공개는 2027년 상반기 시범운영을 마친 뒤의 일입니다. 설계사무소가 실제 검토에 쓰려면 소프트웨어 개발사가 이 데이터를 제품에 넣는 기간이 한 번 더 필요합니다.</p>
+        </div>
+        <div class="op-by">
+          <span>건설기준 디지털화 · 뉴스1 12.09</span>
+          <a class="op-link" href="https://www.news1.kr/realestate/general/6379911" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <div>
+          <h3>State of Digital Adoption in the Construction Industry 2026</h3>
+          <p class="op-q">AI를 들인 기업이 늘면 현장 공정도 빨라지는가?</p>
+          <p class="op-cmt"><b>Editor's View:</b> AI를 쓰는 기업은 46%인데 현장 팀이 실시간 데이터를 보는 기업은 절반이 안 됩니다. 본사에서 분석한 결과가 현장 작업자에게까지 닿지 않으면 공정은 달라지지 않습니다.</p>
+        </div>
+        <div class="op-by">
+          <span>아태 디지털 도입 조사 · Deloitte</span>
+          <a class="op-link" href="https://www.deloitte.com/au/en/services/economics/perspectives/state-digital-adoption-construction-industry.html" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <div>
+          <h3>중동 건설시장 구조 변화… 국내 건설기업, '수주 확대' 넘어 사업수행 전략 전환해야</h3>
+          <p class="op-q">위험을 나누는 계약으로 바꾸면 누가 손해를 보는가?</p>
+          <p class="op-cmt"><b>Editor's View:</b> 위험 분담형 계약은 원가가 넘칠 때 부담을 발주처와 나누지만 기대 수익도 줄입니다. 그동안 고정가 일괄도급에 맞춰 짠 대형사의 견적·공정관리 조직부터 바뀌어야 합니다.</p>
+        </div>
+        <div class="op-by">
+          <span>중동 시장 보고서 · 건설산업연구원 12.08</span>
+          <a class="op-link" href="https://www.cerik.re.kr/board/press/778" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <div>
+          <h3>KISA, 건설 현장 AI CCTV 성능평가 기준 마련한다</h3>
+          <p class="op-q">시험을 통과한 카메라를 우선 쓰면 누가 유리해지는가?</p>
+          <p class="op-cmt"><b>Editor's View:</b> 시험 통과 제품을 우선 쓰면 인증을 먼저 받은 공급사가 공공 현장을 먼저 차지합니다. 오탐 경보를 누가 먼저 확인할지 정하지 않으면 현장 관리자의 확인 업무만 늘어납니다.</p>
+        </div>
+        <div class="op-by">
+          <span>AI CCTV 성능평가 · 바이라인네트워크 12.07</span>
+          <a class="op-link" href="https://byline.network/2026/12/7-533/" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <div>
+          <h3>범죄예방 환경조성, 건축법 연계·현장 적용 강화 필요성 대두</h3>
+          <p class="op-q">준공 뒤 범죄예방 시설은 누가 관리하는가?</p>
+          <p class="op-cmt"><b>Editor's View:</b> 범죄예방 기준은 설계 심의 단계에서 확인하고 끝나는 경우가 많습니다. 준공 뒤 조명과 시야 관리 의무를 법에 담으면 건물주와 지자체에 새 유지관리 비용이 생깁니다.</p>
+        </div>
+        <div class="op-by">
+          <span>CPTED 국회 공청회 · 건축사신문 12.09</span>
+          <a class="op-link" href="https://www.ancnews.kr/news/articleView.html?idxno=21534" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <div>
+          <h3>Dialog wraps Vancouver building in mass-timber exoskeleton</h3>
+          <p class="op-q">지진 뒤 돌아오는 목구조를 국내에서도 지을 수 있는가?</p>
+          <p class="op-cmt"><b>Editor's View:</b> 손상을 접합부 댐퍼에 모으는 방식은 지진 뒤 고쳐야 할 범위를 줄입니다. 국내에서 같은 구조를 쓰려면 이런 댐퍼 접합부의 성능을 인정받을 시험 근거부터 갖춰야 합니다.</p>
+        </div>
+        <div class="op-by">
+          <span>더 하이브 · Dezeen 12.09</span>
+          <a class="op-link" href="https://www.dezeen.com/2026/12/09/dialog-the-hive-vancouver-mass-timber-exoskeleton/" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="glossary-box">
+      <div class="glossary-term">
+        <small>AEC 시사용어 · 디지털 건설기준</small>
+        Rule Unit<br><span style="font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink-soft);">(룰유닛)</span>
+      </div>
+      <div style="font-size:14px;line-height:1.7;">
+        설계기준이나 시방서의 조항을 <strong>컴퓨터가 참·거짓으로 판정할 수 있는 단위</strong>로 쪼갠 것입니다. "피복 두께는 얼마 이상" 같은 문장을 조건과 값으로 바꿔 두면, BIM 모델의 속성값과 바로 비교할 수 있습니다. 이번 건설기준 디지털화에서는 기준맵·라이브러리·관계망과 함께 네 가지 데이터 형태 중 하나로 만들어졌습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 7면 일정 -->
+  <section class="sec" id="schedule">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">7면 · 다가오는 일정</div>
+        <h2 class="sec-title">12월~3월, 기관 확인 일정</h2>
+      </div>
+      <div class="sec-meta">캘린더 버튼으로 일정 저장</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="news-tbl">
+        <thead>
+          <tr>
+            <th>일정</th>
+            <th>행사명</th>
+            <th>장소·주관</th>
+            <th>캘린더</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">12.12 (토)까지</td>
+            <td><a href="https://www.kia.or.kr/m/news/notice.php?ptype=view&amp;idx=20898&amp;page=1&amp;code=notice" target="_blank" rel="noopener"><strong>《이탈리아 건축디자인의 다양한 표정》 전시</strong></a></td>
+            <td>대학로 아르코미술관 공간열림 · 주한 이탈리아 문화원</td>
+            <td><a class="cal-btn" data-cal="20261212/20261213|이탈리아 건축디자인의 다양한 표정 전시 마지막 날|아르코미술관 공간열림|무료 관람">구글 캘린더</a></td>
+          </tr>
+          <tr>
+            <td class="num">12.15 (화) 14:00</td>
+            <td><a href="https://www.auri.re.kr/board.es?mid=a10401020000&amp;bid=0012&amp;act=view&amp;list_no=7767" target="_blank" rel="noopener"><strong>2026 서울 도시공간정책 국제컨퍼런스 'Walkable Seoul'</strong></a></td>
+            <td>서울시청 본관 8층 다목적홀 · 서울시</td>
+            <td><a class="cal-btn" data-cal="20261215T140000/20261215T170000|2026 서울 도시공간정책 국제컨퍼런스|서울시청 본관 8층 다목적홀|보행도시 서울, 생활·여가·활력가로">구글 캘린더</a></td>
+          </tr>
+          <tr>
+            <td class="num">12.16 (수) 09:30</td>
+            <td><a href="https://www.auri.re.kr/board.es?mid=a10401020000&amp;bid=0012&amp;act=view&amp;list_no=7765" target="_blank" rel="noopener"><strong>2027 전망대회 (AI시대, 2027년 미래전망)</strong></a></td>
+            <td>한국프레스센터 20층 · 경제·인문사회연구회·문화체육관광부</td>
+            <td><a class="cal-btn" data-cal="20261216T093000/20261216T163000|2027 전망대회|한국프레스센터 20층 프레스클럽|KTV 유튜브 생중계">구글 캘린더</a></td>
+          </tr>
+          <tr>
+            <td class="num">12.21 (월)</td>
+            <td><a href="https://www.auri.re.kr/gallery.es?mid=a10404000000&amp;bid=0002&amp;act=view&amp;list_no=2151" target="_blank" rel="noopener"><strong>'도시와 농촌의 중심지 관리' 공동세미나</strong></a></td>
+            <td>한국과학기술회관 1관 602호 · 건축공간연구원</td>
+            <td><a class="cal-btn" data-cal="20261221/20261222|도시와 농촌의 중심지 관리 공동세미나|한국과학기술회관 1관 602호|지구단위계획과 농촌특화지구계획">구글 캘린더</a></td>
+          </tr>
+          <tr>
+            <td class="num">12.30 (수)</td>
+            <td><a href="https://www.aik.or.kr/board/?_0000_method=view&amp;ncode=a001&amp;num=3360&amp;page=1" target="_blank" rel="noopener"><strong>AIK 웨비나 'AI 증강 BIM'</strong></a></td>
+            <td>온라인 · 대한건축학회 건축교육위원회</td>
+            <td><a class="cal-btn" data-cal="20261230/20261231|AIK 웨비나 AI 증강 BIM|온라인|대한건축학회 건축교육위원회">구글 캘린더</a></td>
+          </tr>
+          <tr>
+            <td class="num">2027.01.13 (수)까지</td>
+            <td><a href="https://www.kira.or.kr/jsp/main/01/09.jsp" target="_blank" rel="noopener"><strong>녹색건축물 조성 지원법 시행규칙 개정안 의견 제출</strong></a></td>
+            <td>국토교통부 입법예고</td>
+            <td><a class="cal-btn" data-cal="20270113/20270114|녹색건축물 조성 지원법 시행규칙 의견 제출 마감|국토교통부|공공 그린리모델링 의무화 후속">구글 캘린더</a></td>
+          </tr>
+          <tr>
+            <td class="num">2027.03</td>
+            <td><a href="https://www.ancnews.kr/news/articleView.html?idxno=21536" target="_blank" rel="noopener"><strong>지적통합증명부 발급 시작</strong></a></td>
+            <td>국토교통부 · 전국 지자체</td>
+            <td><a class="cal-btn" data-cal="20270301/20270302|지적통합증명부 발급 시작(3월 중)|전국|지적도·토지대장 통합, 방문 동시발급 건당 500원">구글 캘린더</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div><strong>AEC Brief 제7호</strong> | 2026.12.11(금)</div>
+    <div><strong>Editor :</strong> AEC &amp; AX Tech Catalyst 양승규(<a href="https://yangkoon.com" target="_blank" rel="noopener">yangkoon.com</a>)</div>
+    <div class="colophon-legal">
+      본 Brief는 비영리 정보 공유를 목적으로 공개된 자료의 핵심 사실을 재구성해 큐레이션했으며, 모든 원문의 저작권은 각 출처에 있습니다. 권리자의 수정·삭제 요청 시 즉시 반영합니다. (문의: <a href="mailto:me@yangkoon.com">me@yangkoon.com</a>)
+    </div>
+  </footer>
+
+</main>
+
+
+
+
+<script>
+(function () {
+  var STORAGE_READ = 'weekly_aec_issue07_read';
+  var STORAGE_THEME = 'weekly_aec_theme';
+  var STORAGE_ZOOM = 'weekly_aec_zoom';
+
+  var sheetEl = document.querySelector('main.sheet');
+  var zoomOutBtn = document.getElementById('zoomOut');
+  var zoomInBtn = document.getElementById('zoomIn');
+  var zoomResetBtn = document.getElementById('zoomReset');
+  var zoomLevel = 100;
+  function applyZoom(z) {
+    zoomLevel = Math.max(80, Math.min(140, Math.round(z / 10) * 10));
+    if (sheetEl) sheetEl.style.zoom = (zoomLevel / 100);
+    if (zoomResetBtn) zoomResetBtn.textContent = zoomLevel + '%';
+    if (zoomOutBtn) zoomOutBtn.disabled = zoomLevel <= 80;
+    if (zoomInBtn) zoomInBtn.disabled = zoomLevel >= 140;
+  }
+  try {
+    var savedZoom = parseInt(localStorage.getItem(STORAGE_ZOOM), 10);
+    applyZoom(!isNaN(savedZoom) ? savedZoom : 100);
+  } catch (e) { applyZoom(100); }
+  function saveZoom(z) {
+    applyZoom(z);
+    try { localStorage.setItem(STORAGE_ZOOM, String(zoomLevel)); } catch (e) {}
+  }
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { saveZoom(zoomLevel - 10); });
+  if (zoomInBtn) zoomInBtn.addEventListener('click', function () { saveZoom(zoomLevel + 10); });
+  if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () { saveZoom(100); });
+
+  var themeBtn = document.getElementById('themeBtn');
+  var themeLabel = document.getElementById('themeLabel');
+  function applyTheme(t) {
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') &&
+       window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    themeLabel.textContent = isDark ? 'Dark Mode' : 'White Mode';
+  }
+  try { applyTheme(localStorage.getItem(STORAGE_THEME) || 'dark'); } catch (e) { applyTheme('dark'); }
+  themeBtn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+  });
+
+  var readBtns = document.querySelectorAll('[data-read-id]');
+  var readSet = {};
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_READ) || '[]');
+    if (Array.isArray(saved)) saved.forEach(function (id) { readSet[id] = true; });
+  } catch (e) {}
+  readBtns.forEach(function (btn) {
+    var id = btn.getAttribute('data-read-id');
+    if (readSet[id]) btn.classList.add('read-done');
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(id);
+      if (!target) return;
+      var open = target.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = (id === 'aec-lead') ? (open ? '전문 접기' : '지면 펼쳐 전문 읽기') : (open ? '접기' : '펼쳐 읽기');
+      if (open && !readSet[id]) {
+        readSet[id] = true;
+        btn.classList.add('read-done');
+        try { localStorage.setItem(STORAGE_READ, JSON.stringify(Object.keys(readSet))); } catch (e) {}
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-cal]').forEach(function (a) {
+    var parts = (a.getAttribute('data-cal') || '').split('|');
+    if (parts.length < 2) return;
+    a.setAttribute('href', 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&dates=' + encodeURIComponent(parts[0]) +
+      '&text=' + encodeURIComponent(parts[1]) +
+      (parts[2] ? '&location=' + encodeURIComponent(parts[2]) : '') +
+      (parts[3] ? '&details=' + encodeURIComponent(parts[3]) : ''));
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
