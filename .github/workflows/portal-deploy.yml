@@ -1,6 +1,6 @@
 name: Portal Deploy (brief.yangkoon.com)
 
-# yangkoon/brief 에 브리프 HTML(*_Brief_*.html)이 push 되면
+# yangkoon/brief 에 브리프 HTML(_briefs/*_Brief_*.html)이 push 되면
 # 포털 소스(yangkoon/brief-webpage)를 받아 deploy.sh 와 같은 3단계를 리눅스에서 실행해
 # Cloudflare Pages(yangkoon-brief 프로젝트, brief 브랜치 = brief.yangkoon.com)에 배포합니다.
 #
@@ -16,7 +16,8 @@ on:
     branches:
       - main
     paths:
-      - '*_Brief_*.html'
+      - '_briefs/*_Brief_*.html'
+      - '*_Brief_*.html'   # 예전 방식(루트)으로 올라와도 인식
       # 포털 코드(yangkoon/brief-webpage)만 바뀌었을 때 이 파일을 고쳐 push 하면 다시 배포됩니다.
       - '.github/portal-redeploy'
   workflow_dispatch:

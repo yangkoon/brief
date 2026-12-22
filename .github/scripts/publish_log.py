@@ -24,7 +24,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import subprocess
 import sys
 import time
@@ -34,6 +33,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from brief_paths import BRIEF_RE, find_briefs  # noqa: E402
+
 LOG_DIR = REPO_ROOT / "logs"
 LOG_FILE = LOG_DIR / "publish-log.jsonl"
 SUMMARY_FILE = LOG_DIR / "README.md"
@@ -51,7 +55,6 @@ CHANNEL_LABEL = {
 TRIGGER_LABEL = {"auto": "자동", "manual": "수동", "upload": "업로드", "baseline": "이전"}
 DONE_STATUSES = {"success", "baseline"}
 MAX_FAILURES = 3  # 같은 호·채널이 이만큼 실패하면 자동 재시도를 멈춥니다(수동 배포는 가능).
-BRIEF_RE = re.compile(r"^(AEC|AI\+)_Brief_(\d+)\.html$")
 
 
 # ---------------------------------------------------------------- 로그 읽기/쓰기
@@ -78,7 +81,7 @@ def append_events(new_events: list[dict]) -> None:
 
 
 def list_brief_files() -> list[str]:
-    files = [p.name for p in REPO_ROOT.glob("*_Brief_*.html") if BRIEF_RE.match(p.name)]
+    files = [p.name for p in find_briefs(REPO_ROOT) if BRIEF_RE.match(p.name)]
     return sorted(files, key=sort_key)
 
 
