@@ -9,7 +9,9 @@ name: Brief Auto Publish (자동 배포)
 # 비공개(검토중)로 돌려 둔 호는 건너뜁니다. 모든 결과는 logs/ 에 기록됩니다(요약표: logs/README.md).
 # 수동 배포는 예전처럼 brief.yangkoon.com/admin 의 버튼으로 할 수 있고, 그 결과도 같은 로그에 남습니다.
 #
-# 자동 배포를 잠시 멈추려면: GitHub → Actions → 이 워크플로 → ⋯ → Disable workflow
+# 자동 배포 켜기/끄기: brief.yangkoon.com/admin 상단의 '자동 배포' 스위치.
+#   꺼 두면 웹 등록 기록만 남기고 아무것도 보내지 않습니다(배포는 /admin 버튼으로 직접).
+#   스위치 상태를 확인하지 못한 경우에도 안전하게 보내지 않습니다.
 
 on:
   workflow_run:
@@ -76,6 +78,23 @@ jobs:
           echo "dry=$DRY" >> "$GITHUB_OUTPUT"
           echo "### 자동 배포 — 단계: $STAGE$([ "$DRY" = true ] && echo ' (점검만, 발송 안 함)')" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Check auto publish switch (/admin)
+        id: switch
+        env:
+          DRY: ${{ steps.stage.outputs.dry }}
+        run: |
+          STATE=$(python3 .github/scripts/publish_log.py switch)
+          SEND=false
+          case "$STATE" in
+            on) SEND=true; echo "- 자동 배포 스위치: **켜짐**" >> "$GITHUB_STEP_SUMMARY" ;;
+            off) echo "- 자동 배포 스위치: **꺼짐** — 자동으로 보내지 않습니다. /admin 버튼으로 직접 배포하세요." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "- 자동 배포 스위치를 확인하지 못해 이번에는 보내지 않습니다." >> "$GITHUB_STEP_SUMMARY" ;;
+          esac
+          # 점검(dry run)은 스위치와 관계없이 대상만 보여 줍니다.
+          if [ "$DRY" = "true" ]; then SEND=true; fi
+          echo "send=$SEND" >> "$GITHUB_OUTPUT"
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+
       # ---------------------------------------------------------------- 웹 등록 기록
       - name: Record web registration
         if: steps.stage.outputs.stage == 'register'
@@ -89,9 +108,26 @@ jobs:
             python3 .github/scripts/publish_log.py record --channel web --trigger auto --status success $FILES
           fi
 
+      # 스위치가 꺼져 있는 동안 차례가 지나간 호는 '건너뜀'으로 기록해, 나중에 스위치를 켜도
+      # 지난 호가 한꺼번에 자동 발송되지 않게 합니다. (이 호들은 /admin 버튼으로 직접 배포)
+      - name: Mark pending briefs as skipped while switch is off
+        if: always() && steps.switch.outputs.state == 'off' && steps.stage.outputs.dry != 'true'
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+        run: |
+          if [ "$STAGE" = "morning" ]; then CHANNELS="telegram sns kakao"; else CHANNELS="telegram"; fi
+          for c in $CHANNELS; do
+            FILES=$(python3 .github/scripts/publish_log.py pending --channel "$c" --require-live)
+            echo "- 건너뜀($c): ${FILES:-없음}" >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$FILES" ]; then
+              # shellcheck disable=SC2086
+              python3 .github/scripts/publish_log.py record --channel "$c" --trigger auto --status skipped --note "자동 배포 꺼짐" $FILES
+            fi
+          done
+
       # ---------------------------------------------------------------- 텔레그램 채널 (등록 직후 + 아침 보충)
       - name: Send Telegram channel posts
-        if: always() && steps.stage.outputs.stage != ''
+        if: always() && steps.stage.outputs.stage != '' && steps.switch.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -116,7 +152,7 @@ jobs:
 
       # ---------------------------------------------------------------- 페이스북·링크드인 (발행일 아침)
       - name: Send Facebook & LinkedIn posts (Make.com)
-        if: always() && steps.stage.outputs.stage == 'morning'
+        if: always() && steps.stage.outputs.stage == 'morning' && steps.switch.outputs.send == 'true'
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           MAKE_AEC_WEBHOOK_URL: ${{ secrets.MAKE_AEC_WEBHOOK_URL }}
@@ -139,7 +175,7 @@ jobs:
       # ---------------------------------------------------------------- 카카오톡 (발행일 아침)
       - name: Send KakaoTalk messages
         id: kakao
-        if: always() && steps.stage.outputs.stage == 'morning'
+        if: always() && steps.stage.outputs.stage == 'morning' && steps.switch.outputs.send == 'true'
         env:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}

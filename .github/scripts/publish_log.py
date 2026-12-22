@@ -10,6 +10,8 @@
       아직 배포되지 않은 브리프 파일명을 공백으로 구분해 출력합니다.
   publish_log.py record --channel sns --trigger auto --status success [--note ...] FILE...
       결과를 기록하고 커밋·푸시합니다. (--no-push 로 파일만 수정)
+  publish_log.py switch
+      /admin 상단 '자동 배포' 스위치 상태(on/off/unknown)를 출력합니다.
   publish_log.py render
       logs/README.md 요약표만 다시 만듭니다.
 
@@ -119,6 +121,14 @@ def is_done(events: list[dict], slug: str, channel: str) -> bool:
     return False
 
 
+def is_held(events: list[dict], slug: str, channel: str) -> bool:
+    """자동 배포가 꺼져 있을 때 차례가 지나간 호·채널 — 나중에 켜도 자동으로는 보내지 않습니다."""
+    return any(
+        ev.get("issue") == slug and ev.get("channel") == channel and ev.get("status") == "skipped"
+        for ev in events
+    )
+
+
 def failure_count(events: list[dict], slug: str, channel: str) -> int:
     return sum(
         1
@@ -156,6 +166,22 @@ def fetch_visibility() -> tuple[dict, bool] | None:
     except Exception as exc:
         print(f"[visibility] 공개 상태를 확인하지 못했습니다: {exc}", file=sys.stderr)
         return None
+
+
+def fetch_autopublish_enabled() -> bool | None:
+    """/admin 상단 '자동 배포' 스위치 상태. 확인하지 못하면 None."""
+    # 포털 배포 직후에는 새 버전이 퍼지는 데 잠깐 걸릴 수 있어 몇 번 다시 확인합니다.
+    for attempt in range(4):
+        if attempt:
+            time.sleep(15)
+        try:
+            with _http(f"{HUB_URL}/api/autopublish") as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if isinstance(data, dict) and "enabled" in data:
+                return data.get("enabled") is not False
+        except Exception as exc:
+            print(f"[switch] 자동 배포 스위치를 확인하지 못했습니다({attempt + 1}회차): {exc}", file=sys.stderr)
+    return None
 
 
 # ---------------------------------------------------------------- 요약표
@@ -255,7 +281,7 @@ def cmd_pending(args: argparse.Namespace) -> int:
     candidates = []
     for f in list_brief_files():
         slug = slug_of(f)
-        if is_done(events, slug, args.channel):
+        if is_done(events, slug, args.channel) or is_held(events, slug, args.channel):
             continue
         if failure_count(events, slug, args.channel) >= MAX_FAILURES:
             print(f"[pending] {f}: {args.channel} 자동 배포가 {MAX_FAILURES}번 실패해 건너뜁니다(수동 배포 필요).", file=sys.stderr)
@@ -339,6 +365,13 @@ def cmd_record(args: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_switch(_: argparse.Namespace) -> int:
+    """자동 배포 스위치 상태를 on / off / unknown 으로 출력합니다."""
+    state = fetch_autopublish_enabled()
+    print("unknown" if state is None else ("on" if state else "off"))
+    return 0
+
+
 def cmd_render(_: argparse.Namespace) -> int:
     write_summary()
     print(f"[log] {SUMMARY_FILE.relative_to(REPO_ROOT)} 갱신")
@@ -365,6 +398,9 @@ def main() -> int:
     r.add_argument("--no-push", action="store_true")
     r.add_argument("files", nargs="*")
     r.set_defaults(func=cmd_record)
+
+    w = sub.add_parser("switch", help="/admin 자동 배포 스위치 상태 출력 (on/off/unknown)")
+    w.set_defaults(func=cmd_switch)
 
     s = sub.add_parser("render", help="요약표 다시 만들기")
     s.set_defaults(func=cmd_render)
