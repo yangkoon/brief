@@ -26,7 +26,6 @@
 from __future__ import annotations
 
 import argparse
-import glob
 import html
 import json
 import mimetypes
@@ -45,6 +44,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 HUB_URL = "https://brief.yangkoon.com"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from brief_paths import find_briefs, resolve_paths  # noqa: E402
+
 GH_PAGES_BASE = "https://yangkoon.github.io/brief"
 TELEGRAM_API_BASE = "https://api.telegram.org"
 
@@ -798,7 +803,7 @@ def find_latest_briefs(repo_root: Path, edition_filter: str = "all") -> list[Pat
 
     results: list[Path] = []
     for pattern in patterns:
-        matches = sorted(repo_root.glob(pattern))
+        matches = find_briefs(repo_root, pattern)
         if matches:
             results.append(matches[-1])
     return results
@@ -821,15 +826,11 @@ def resolve_input_files(raw_files: list[str], repo_root: Path) -> list[Path]:
         elif item == "latest-ai":
             target_paths.extend(find_latest_briefs(repo_root, "ai"))
         else:
-            matched = sorted(glob.glob(item))
+            matched = resolve_paths(item, repo_root)
             if matched:
-                target_paths.extend(Path(p) for p in matched)
+                target_paths.extend(matched)
             else:
-                p = Path(item)
-                if p.exists():
-                    target_paths.append(p)
-                else:
-                    print(f"[경고] 파일을 찾을 수 없어 건너뜁니다: {item}", file=sys.stderr)
+                print(f"[경고] 파일을 찾을 수 없어 건너뜁니다: {item}", file=sys.stderr)
     return target_paths
 
 

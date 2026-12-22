@@ -59,6 +59,6 @@ python3 .github/scripts/send_telegram_brief.py --dry-run AEC_Brief_02.html
 ```
 
 ### 자동 발송 규칙
-- **신규 호 발행**: `main` 브랜치에 새 `AEC_Brief_XX.html` 파일이 **신규 추가(`Add`)** 되면 웹 페이지 배포 완료(HTTP 200)를 확인한 직후 자동 발송됩니다.
+- **신규 호 발행**: `main` 브랜치의 `_briefs/` 폴더에 새 `AEC_Brief_XX.html` 파일이 **신규 추가(`Add`)** 되면 웹 페이지 배포 완료(HTTP 200)를 확인한 직후 자동 발송됩니다.
 - **오타 수정 시 중복 방지**: 이미 발행된 HTML을 수정(`Modify`)해 푸시할 때는 채널에 중복 발송되지 않습니다.
 - **수정본 강제 재발송**: 커밋 메시지에 `[발송]` 또는 `[telegram]`을 포함해 푸시하면 수정된 호도 다시 발송됩니다.

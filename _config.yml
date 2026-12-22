@@ -1,0 +1,10 @@
+# GitHub Pages(yangkoon.github.io/brief) 빌드 설정
+#
+# 브리프 HTML은 _briefs/ 폴더에서 관리하고, 웹 주소는 예전 그대로 둡니다.
+#   저장 위치: _briefs/AEC_Brief_12.html
+#   웹 주소  : https://yangkoon.github.io/brief/AEC_Brief_12.html
+# 폴더 이름의 밑줄(_)은 Jekyll 컬렉션 규칙이므로 바꾸면 이미 공유된 링크가 끊깁니다.
+collections:
+  briefs:
+    output: true
+    permalink: /:path
