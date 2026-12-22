@@ -17,6 +17,8 @@ on:
       - main
     paths:
       - '*_Brief_*.html'
+      # 포털 코드(yangkoon/brief-webpage)만 바뀌었을 때 이 파일을 고쳐 push 하면 다시 배포됩니다.
+      - '.github/portal-redeploy'
   workflow_dispatch:
     inputs:
       force_render:
