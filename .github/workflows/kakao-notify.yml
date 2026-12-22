@@ -115,6 +115,25 @@ jobs:
           fi
           python3 .github/scripts/send_kakao_brief.py --wait-for-live "${INPUT_FILE:-latest}"
 
+      # 등록·배포 로그(logs/publish-log.jsonl): 업로드 직후 알림은 kakao-upload, /admin 수동 발송은 kakao 로 기록
+      - name: Record result to publish log
+        if: always() && (steps.send_push.conclusion == 'success' || steps.send_push.conclusion == 'failure' || github.event_name == 'workflow_dispatch')
+        env:
+          EVENT: ${{ github.event_name }}
+          TARGET_FILES: ${{ steps.detect.outputs.files }}
+          INPUT_FILE: ${{ inputs.target_file }}
+          PUSH_RESULT: ${{ steps.send_push.conclusion }}
+          MANUAL_RESULT: ${{ steps.send_manual.conclusion }}
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            if [ "$PUSH_RESULT" = "success" ]; then ST=success; else ST=failure; fi
+            # shellcheck disable=SC2086
+            python3 .github/scripts/publish_log.py record --channel kakao-upload --trigger upload --status "$ST" $TARGET_FILES || true
+          else
+            if [ "$MANUAL_RESULT" = "success" ]; then ST=success; else ST=failure; fi
+            python3 .github/scripts/publish_log.py record --channel kakao --trigger manual --status "$ST" "${INPUT_FILE:-latest}" || true
+          fi
+
       - name: Periodic Refresh Token Keep-Alive
         id: send_schedule
         if: github.event_name == 'schedule'

@@ -1,0 +1,176 @@
+name: Brief Auto Publish (자동 배포)
+
+# 새 호가 brief.yangkoon.com 에 등록되면 사람이 /admin 버튼을 누르지 않아도 배포가 나가게 합니다.
+#
+#   1) 웹 등록 직후  : Portal Deploy 가 성공하면 → 웹 등록 기록 + 텔레그램 채널 발송
+#   2) 발행일 06:54 : 페이스북·링크드인(Make.com) + 카카오톡 발송 (+ 못 나간 텔레그램 보충)
+#
+# 무엇을 보낼지는 logs/publish-log.jsonl 로 판단합니다. 이미 성공 기록이 있는 호·채널은 다시 보내지 않고,
+# 비공개(검토중)로 돌려 둔 호는 건너뜁니다. 모든 결과는 logs/ 에 기록됩니다(요약표: logs/README.md).
+# 수동 배포는 예전처럼 brief.yangkoon.com/admin 의 버튼으로 할 수 있고, 그 결과도 같은 로그에 남습니다.
+#
+# 자동 배포를 잠시 멈추려면: GitHub → Actions → 이 워크플로 → ⋯ → Disable workflow
+
+on:
+  workflow_run:
+    workflows: ["Portal Deploy (brief.yangkoon.com)"]
+    types: [completed]
+
+  # 매일 06:54 KST (= 21:54 UTC 전날). GitHub 사정으로 몇 분 늦게 시작될 수 있습니다.
+  schedule:
+    - cron: '54 21 * * *'
+
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: '실행할 단계 (register: 웹 등록 기록+텔레그램 / morning: 페이스북·링크드인+카카오톡)'
+        required: true
+        default: 'morning'
+        type: choice
+        options:
+          - register
+          - morning
+      dry_run:
+        description: '실제로 보내지 않고 대기 중인 호만 확인'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+# 두 실행이 같은 호를 겹쳐 보내지 않도록 한 번에 하나씩만 실행합니다.
+concurrency:
+  group: brief-auto-publish
+  cancel-in-progress: false
+
+jobs:
+  auto-publish:
+    name: Auto publish pending briefs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    env:
+      MAX_PER_RUN: '4'
+    steps:
+      - name: Checkout repository (latest main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decide stage
+        id: stage
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_STAGE: ${{ inputs.stage }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+        run: |
+          case "$EVENT" in
+            schedule) STAGE=morning ;;
+            workflow_run) STAGE=register ;;
+            *) STAGE="${INPUT_STAGE:-morning}" ;;
+          esac
+          DRY=false
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$INPUT_DRY" != "false" ]; then DRY=true; fi
+          echo "stage=$STAGE" >> "$GITHUB_OUTPUT"
+          echo "dry=$DRY" >> "$GITHUB_OUTPUT"
+          echo "### 자동 배포 — 단계: $STAGE$([ "$DRY" = true ] && echo ' (점검만, 발송 안 함)')" >> "$GITHUB_STEP_SUMMARY"
+
+      # ---------------------------------------------------------------- 웹 등록 기록
+      - name: Record web registration
+        if: steps.stage.outputs.stage == 'register'
+        env:
+          DRY: ${{ steps.stage.outputs.dry }}
+        run: |
+          FILES=$(python3 .github/scripts/publish_log.py pending --channel web --require-live --max "$MAX_PER_RUN")
+          echo "- 웹 등록 기록 대상: ${FILES:-없음}" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$FILES" ] && [ "$DRY" != "true" ]; then
+            # shellcheck disable=SC2086
+            python3 .github/scripts/publish_log.py record --channel web --trigger auto --status success $FILES
+          fi
+
+      # ---------------------------------------------------------------- 텔레그램 채널 (등록 직후 + 아침 보충)
+      - name: Send Telegram channel posts
+        if: always() && steps.stage.outputs.stage != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AEC_TELEGRAM_BOT_TOKEN: ${{ secrets.AEC_TELEGRAM_BOT_TOKEN }}
+          AEC_TELEGRAM_CHAT_ID: ${{ secrets.AEC_TELEGRAM_CHAT_ID }}
+          AI_TELEGRAM_BOT_TOKEN: ${{ secrets.AI_TELEGRAM_BOT_TOKEN }}
+          AI_TELEGRAM_CHAT_ID: ${{ secrets.AI_TELEGRAM_CHAT_ID }}
+          DRY: ${{ steps.stage.outputs.dry }}
+        run: |
+          FILES=$(python3 .github/scripts/publish_log.py pending --channel telegram --require-live --require-public --max "$MAX_PER_RUN")
+          echo "- 텔레그램 발송 대상: ${FILES:-없음}" >> "$GITHUB_STEP_SUMMARY"
+          FAILED=0
+          for f in $FILES; do
+            if [ "$DRY" = "true" ]; then
+              python3 .github/scripts/send_telegram_brief.py --dry-run "$f"
+              continue
+            fi
+            if python3 .github/scripts/send_telegram_brief.py --wait-for-live "$f"; then ST=success; else ST=failure; FAILED=1; fi
+            python3 .github/scripts/publish_log.py record --channel telegram --trigger auto --status "$ST" "$f"
+          done
+          exit $FAILED
+
+      # ---------------------------------------------------------------- 페이스북·링크드인 (발행일 아침)
+      - name: Send Facebook & LinkedIn posts (Make.com)
+        if: always() && steps.stage.outputs.stage == 'morning'
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          MAKE_AEC_WEBHOOK_URL: ${{ secrets.MAKE_AEC_WEBHOOK_URL }}
+          MAKE_AI_WEBHOOK_URL: ${{ secrets.MAKE_AI_WEBHOOK_URL }}
+          DRY: ${{ steps.stage.outputs.dry }}
+        run: |
+          FILES=$(python3 .github/scripts/publish_log.py pending --channel sns --require-live --require-public --max "$MAX_PER_RUN")
+          echo "- 페이스북·링크드인 배포 대상: ${FILES:-없음}" >> "$GITHUB_STEP_SUMMARY"
+          FAILED=0
+          for f in $FILES; do
+            if [ "$DRY" = "true" ]; then
+              python3 .github/scripts/send_make_webhook.py --dry-run "$f"
+              continue
+            fi
+            if python3 .github/scripts/send_make_webhook.py --wait-for-live "$f"; then ST=success; else ST=failure; FAILED=1; fi
+            python3 .github/scripts/publish_log.py record --channel sns --trigger auto --status "$ST" "$f"
+          done
+          exit $FAILED
+
+      # ---------------------------------------------------------------- 카카오톡 (발행일 아침)
+      - name: Send KakaoTalk messages
+        id: kakao
+        if: always() && steps.stage.outputs.stage == 'morning'
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          GH_SECRET_PAT: ${{ secrets.GH_SECRET_PAT }}
+          DRY: ${{ steps.stage.outputs.dry }}
+        run: |
+          FILES=$(python3 .github/scripts/publish_log.py pending --channel kakao --require-live --require-public --max "$MAX_PER_RUN")
+          echo "- 카카오톡 발송 대상: ${FILES:-없음}" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$FILES" ]; then exit 0; fi
+          if [ "$DRY" = "true" ]; then
+            # shellcheck disable=SC2086
+            python3 .github/scripts/send_kakao_brief.py --dry-run $FILES
+            exit 0
+          fi
+          # 토큰 갱신이 한 번만 일어나도록 대기 중인 호를 한 번에 보냅니다.
+          # shellcheck disable=SC2086
+          if python3 .github/scripts/send_kakao_brief.py --wait-for-live $FILES; then ST=success; else ST=failure; fi
+          # shellcheck disable=SC2086
+          python3 .github/scripts/publish_log.py record --channel kakao --trigger auto --status "$ST" $FILES
+          [ "$ST" = "success" ]
+
+      - name: Auto-update KAKAO_REFRESH_TOKEN secret when rotated
+        if: always() && steps.kakao.outputs.token_rotated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
+          NEW_TOKEN: ${{ steps.kakao.outputs.new_refresh_token }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::카카오 Refresh Token이 갱신됐지만 GH_SECRET_PAT 가 없어 시크릿을 자동으로 바꾸지 못했습니다."
+            exit 0
+          fi
+          gh secret set KAKAO_REFRESH_TOKEN --body "$NEW_TOKEN" -R "${{ github.repository }}"
+          echo "✅ GitHub Secret(KAKAO_REFRESH_TOKEN) 자동 갱신 완료"

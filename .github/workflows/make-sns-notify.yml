@@ -17,7 +17,7 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write   # logs/publish-log.jsonl 기록용
 
 jobs:
   notify-make-sns:
@@ -40,3 +40,12 @@ jobs:
           else
             python3 .github/scripts/send_make_webhook.py --wait-for-live "${INPUT_FILE:-latest-aec}"
           fi
+
+      - name: Record result to publish log
+        if: always() && !inputs.dry_run
+        env:
+          INPUT_FILE: ${{ inputs.target_file }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then ST=success; else ST=failure; fi
+          python3 .github/scripts/publish_log.py record --channel sns --trigger manual --status "$ST" "${INPUT_FILE:-latest-aec}" || true

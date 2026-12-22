@@ -22,7 +22,7 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write   # logs/publish-log.jsonl 기록용
 
 jobs:
   notify-telegram:
@@ -49,6 +49,17 @@ jobs:
           fi
           python3 .github/scripts/send_telegram_brief.py --wait-for-live "${EDIT_FLAG[@]}" "${INPUT_FILE:-latest-aec}"
 
+      - name: Record result to publish log
+        if: always()
+        env:
+          INPUT_FILE: ${{ inputs.target_file }}
+          EDIT_MSG_ID: ${{ inputs.edit_message_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then ST=success; else ST=failure; fi
+          if [ -n "$EDIT_MSG_ID" ] && [ "$ST" = "success" ]; then ST=edited; fi
+          python3 .github/scripts/publish_log.py record --channel telegram --trigger manual --status "$ST" "${INPUT_FILE:-latest-aec}" || true
+
   notify-make-sns:
     name: Trigger Make.com (Facebook & LinkedIn)
     needs: notify-telegram
@@ -66,3 +77,12 @@ jobs:
           INPUT_FILE: ${{ inputs.target_file }}
         run: |
           python3 .github/scripts/send_make_webhook.py --wait-for-live "${INPUT_FILE:-latest-aec}"
+
+      - name: Record result to publish log
+        if: always()
+        env:
+          INPUT_FILE: ${{ inputs.target_file }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then ST=success; else ST=failure; fi
+          python3 .github/scripts/publish_log.py record --channel sns --trigger manual --status "$ST" "${INPUT_FILE:-latest-aec}" || true
