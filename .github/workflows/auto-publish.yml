@@ -2,8 +2,9 @@ name: Brief Auto Publish (자동 배포)
 
 # 새 호가 brief.yangkoon.com 에 등록되면 사람이 /admin 버튼을 누르지 않아도 배포가 나가게 합니다.
 #
-#   1) 웹 등록 직후  : Portal Deploy 가 성공하면 → 웹 등록 기록 + 텔레그램 채널 발송
-#   2) 발행일 06:54 : 페이스북·링크드인(Make.com) + 카카오톡 발송 (+ 못 나간 텔레그램 보충)
+#   1) 웹 등록 직후  : Portal Deploy 가 성공하면 → 웹 등록 기록만 남깁니다.
+#                      (발행인 확인용 텔레그램 알림은 upload-notify.yml 이 업로드 즉시 따로 보냅니다)
+#   2) 발행일 06:54 : 구독자용 배포 — 텔레그램 채널(AEC·AI+) + 페이스북·링크드인(Make.com) + 카카오톡
 #
 # 무엇을 보낼지는 logs/publish-log.jsonl 로 판단합니다. 이미 성공 기록이 있는 호·채널은 다시 보내지 않고,
 # 비공개(검토중)로 돌려 둔 호는 건너뜁니다. 모든 결과는 logs/ 에 기록됩니다(요약표: logs/README.md).
@@ -25,7 +26,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: '실행할 단계 (register: 웹 등록 기록+텔레그램 / morning: 페이스북·링크드인+카카오톡)'
+        description: '실행할 단계 (register: 웹 등록 기록 / morning: 텔레그램 채널+페이스북·링크드인+카카오톡)'
         required: true
         default: 'morning'
         type: choice
@@ -115,7 +116,7 @@ jobs:
         env:
           STAGE: ${{ steps.stage.outputs.stage }}
         run: |
-          if [ "$STAGE" = "morning" ]; then CHANNELS="telegram sns kakao"; else CHANNELS="telegram"; fi
+          if [ "$STAGE" = "morning" ]; then CHANNELS="telegram sns kakao"; else CHANNELS=""; fi
           for c in $CHANNELS; do
             FILES=$(python3 .github/scripts/publish_log.py pending --channel "$c" --require-live)
             echo "- 건너뜀($c): ${FILES:-없음}" >> "$GITHUB_STEP_SUMMARY"
@@ -125,9 +126,9 @@ jobs:
             fi
           done
 
-      # ---------------------------------------------------------------- 텔레그램 채널 (등록 직후 + 아침 보충)
+      # ---------------------------------------------------------------- 텔레그램 채널 (구독자용, 발행일 아침)
       - name: Send Telegram channel posts
-        if: always() && steps.stage.outputs.stage != '' && steps.switch.outputs.send == 'true'
+        if: always() && steps.stage.outputs.stage == 'morning' && steps.switch.outputs.send == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

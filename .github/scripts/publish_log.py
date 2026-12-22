@@ -47,7 +47,7 @@ KST = timezone(timedelta(hours=9))
 CHANNELS = ["web", "telegram", "sns", "kakao", "kakao-upload"]
 CHANNEL_LABEL = {
     "web": "웹 등록",
-    "telegram": "텔레그램",
+    "telegram": "텔레그램 채널",
     "sns": "페이스북·링크드인",
     "kakao": "카카오톡",
     "kakao-upload": "카톡(업로드 알림)",
@@ -219,7 +219,7 @@ def render_summary(events: list[dict]) -> str:
         "자동으로 만들어지는 요약표입니다. 직접 고치지 마세요. 원본 기록은 [`publish-log.jsonl`](publish-log.jsonl)에 한 줄씩 쌓입니다.",
         "",
         "- 시각은 한국 시간(KST)이며, 채널별 **마지막 성공** 기록입니다. 괄호 안은 자동·수동 구분입니다.",
-        "- 웹 등록 직후 텔레그램 채널이 자동으로 나가고, 발행일 06:54에 페이스북·링크드인·카카오톡이 자동으로 나갑니다.",
+        "- 발행일 06:54에 구독자용 텔레그램 채널(AEC·AI+)·페이스북·링크드인·카카오톡이 자동으로 나갑니다. 발행인 확인용 텔레그램 알림은 업로드 즉시 따로 나갑니다.",
         "",
         "| 호 | " + " | ".join(CHANNEL_LABEL[c] for c in cols) + " |",
         "|---|" + "---|" * len(cols),
