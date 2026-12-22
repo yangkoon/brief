@@ -1,0 +1,17 @@
+name: tmp pages test
+on:
+  push:
+    branches: [tmp-pages-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with: {source: ./, destination: ./_site}
+      - run: |
+          ls _site; for f in _briefs/*.html; do cmp "$f" "_site/$(basename "$f")" || exit 1; done
+          test ! -e _site/_briefs && test -f _site/thumbs/AEC_Brief_12.png && echo ALLSAME $(ls _briefs/*.html | wc -l)
+      - run: |
