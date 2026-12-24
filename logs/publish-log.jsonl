@@ -33,3 +33,4 @@
 {"at": "2026-12-25T07:17:09+09:00", "issue": "AEC_Brief_13", "channel": "telegram", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51676821222"}
 {"at": "2026-12-25T07:17:13+09:00", "issue": "AI+_Brief_13", "channel": "telegram", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51676821222"}
 {"at": "2026-12-25T07:17:14+09:00", "issue": "AEC_Brief_13", "channel": "sns", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51676821222"}
+{"at": "2026-12-25T07:17:16+09:00", "issue": "AI+_Brief_13", "channel": "sns", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51676821222"}
