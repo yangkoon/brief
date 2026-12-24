@@ -28,3 +28,4 @@
 {"at": "2026-12-23T08:52:37+09:00", "issue": "AEC_Brief_10", "channel": "telegram", "trigger": "manual", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51202091931"}
 {"at": "2026-12-24T18:49:13+09:00", "issue": "AEC_Brief_13", "channel": "kakao-upload", "trigger": "upload", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51559066436"}
 {"at": "2026-12-24T18:50:11+09:00", "issue": "AEC_Brief_13", "channel": "web", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51559279716"}
+{"at": "2026-12-24T19:48:32+09:00", "issue": "AI+_Brief_13", "channel": "kakao-upload", "trigger": "upload", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51568886709"}
