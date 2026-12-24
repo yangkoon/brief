@@ -35,3 +35,10 @@
 | AEC_Brief_01 | 자동화 이전 | 자동화 이전 | 자동화 이전 | 자동화 이전 |
 | AI+_Brief_00 | 자동화 이전 | 자동화 이전 | 자동화 이전 | 자동화 이전 |
 | AEC_Brief_00 | 자동화 이전 | 자동화 이전 | 자동화 이전 | 자동화 이전 |
+
+## 최근 실패
+
+| 시각 | 호 | 채널 | 구분 | 실행 기록 |
+|---|---|---|---|---|
+| 12.25 07:17 | AI+_Brief_13 | 카카오톡 | 자동 | [열기](https://github.com/yangkoon/brief/actions/runs/51676821222) |
+| 12.25 07:17 | AEC_Brief_13 | 카카오톡 | 자동 | [열기](https://github.com/yangkoon/brief/actions/runs/51676821222) |
