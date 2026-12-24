@@ -26,3 +26,4 @@
 {"at": "2026-12-23T07:50:00+09:00", "issue": "AI+_Brief_12", "channel": "all", "trigger": "baseline", "status": "baseline", "note": "자동화 이전 발행분 (수동 배포)"}
 {"at": "2026-12-23T08:52:21+09:00", "issue": "AI+_Brief_11", "channel": "telegram", "trigger": "manual", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51201988407"}
 {"at": "2026-12-23T08:52:37+09:00", "issue": "AEC_Brief_10", "channel": "telegram", "trigger": "manual", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51202091931"}
+{"at": "2026-12-24T18:49:13+09:00", "issue": "AEC_Brief_13", "channel": "kakao-upload", "trigger": "upload", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/51559066436"}
