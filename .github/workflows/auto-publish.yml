@@ -19,7 +19,9 @@ on:
     workflows: ["Portal Deploy (brief.yangkoon.com)"]
     types: [completed]
 
-  # 매일 06:54 KST (= 21:54 UTC 전날). GitHub 사정으로 몇 분 늦게 시작될 수 있습니다.
+  # 예비용 예약. GitHub 예약은 몇 시간씩 늦을 수 있어, 실제 06:54 실행은 Make.com 시나리오
+  # 「Brief 자동 배포 깨우기 (매일 06:54)」가 brief.yangkoon.com/api/autopublish 를 불러 workflow_dispatch 로 깨웁니다.
+  # 이미 나간 호는 다시 보내지 않으므로 이 예약이 뒤늦게 돌아도 중복되지 않습니다.
   schedule:
     - cron: '54 21 * * *'
 
@@ -194,9 +196,12 @@ jobs:
           fi
           # 토큰 갱신이 한 번만 일어나도록 대기 중인 호를 한 번에 보냅니다.
           # shellcheck disable=SC2086
-          if python3 .github/scripts/send_kakao_brief.py --wait-for-live $FILES; then ST=success; else ST=failure; fi
+          if python3 .github/scripts/send_kakao_brief.py --wait-for-live $FILES 2>&1 | tee /tmp/kakao.log; then ST=success; else ST=failure; fi
+          # 실패하면 원인을 로그에서 바로 볼 수 있게 마지막 출력 한 줄을 함께 남깁니다.
+          NOTE=""
+          if [ "$ST" = "failure" ]; then NOTE=$(grep -v '^::' /tmp/kakao.log | tail -n 1 | cut -c1-200); fi
           # shellcheck disable=SC2086
-          python3 .github/scripts/publish_log.py record --channel kakao --trigger auto --status "$ST" $FILES
+          python3 .github/scripts/publish_log.py record --channel kakao --trigger auto --status "$ST" --note "$NOTE" $FILES
           [ "$ST" = "success" ]
 
       - name: Auto-update KAKAO_REFRESH_TOKEN secret when rotated
