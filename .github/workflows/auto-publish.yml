@@ -19,12 +19,9 @@ on:
     workflows: ["Portal Deploy (brief.yangkoon.com)"]
     types: [completed]
 
-  # 예비용 예약. GitHub 예약은 몇 시간씩 늦을 수 있어, 실제 06:54 실행은 Make.com 시나리오
-  # 「Brief 자동 배포 깨우기 (매일 06:54)」가 brief.yangkoon.com/api/autopublish 를 불러 workflow_dispatch 로 깨웁니다.
-  # 이미 나간 호는 다시 보내지 않으므로 이 예약이 뒤늦게 돌아도 중복되지 않습니다.
-  schedule:
-    - cron: '54 21 * * *'
-
+  # 매일 06:54 실행은 Make.com 시나리오 「Brief 자동 배포 깨우기 (매일 06:54)」가
+  # brief.yangkoon.com/api/autopublish 를 불러 workflow_dispatch 로 깨웁니다.
+  # GitHub 자체 예약(schedule)은 몇 시간씩 늦어 2026-12-25에 뺐습니다.
   workflow_dispatch:
     inputs:
       stage:
