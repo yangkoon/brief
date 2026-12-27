@@ -71,7 +71,22 @@ GitHub 저장소의 **`Settings` → `Secrets and variables` → `Actions` → `
 | `KAKAO_REST_API_KEY` | **필수** | 1단계에서 복사한 카카오 앱 **REST API 키** |
 | `KAKAO_REFRESH_TOKEN` | **필수** | 2단계에서 발급받은 **`refresh_token`** |
 | `KAKAO_CLIENT_SECRET` | 선택 | 카카오 콘솔 `[카카오 로그인] > [보안]`에서 Client Secret을 **사용함**으로 켠 경우에만 등록 |
-| `GH_SECRET_PAT` | 선택(권장) | 카카오 Refresh Token(유효기간 60일)을 만료 전 GitHub Secret에 **영구 자동 갱신**하기 위한 Fine-grained Personal Access Token (`yangkoon/brief` 저장소에 대해 `Secrets: Read and write` 권한만 부여) |
+| `GH_SECRET_PAT` | **필수** | 카카오가 새로 주는 Refresh Token을 저장하는 데 쓰는 GitHub Fine-grained personal access token. 저장소는 `yangkoon/brief`만, 권한은 `Secrets: Read and write`만 줍니다 |
+
+
+> **`GH_SECRET_PAT`가 꼭 필요한 이유**: Refresh Token(60일)의 남은 기간이 1개월 아래로 내려가면, 카카오는 다음 발송 때 새 토큰을 주고 이전 토큰을 못 쓰게 만듭니다. 새 토큰을 저장하지 못하면 그다음 발송부터 모두 실패합니다(2026-12-27에 실제로 일어남). `GH_SECRET_PAT` 자체에도 만료일이 있으니 날짜를 적어 두세요.
+
+---
+
+## 토큰이 끊겼을 때 (KOE322)
+
+발송이 `KOE322`로 실패하면 아래 순서로 다시 연결합니다. 휴대폰 브라우저에서도 할 수 있습니다.
+
+1. `GH_SECRET_PAT`가 없거나 만료됐으면 [GitHub 토큰 만들기](https://github.com/settings/personal-access-tokens/new)에서 새로 만들어 위 3단계대로 등록합니다.
+2. [Kakao Developers 콘솔](https://developers.kakao.com/console/app)에서 앱의 **REST API 키**를 복사해, 2단계 방법 B의 1번 주소에 넣어 엽니다.
+3. 동의하면 `https://localhost:5000/oauth?code=...` 주소로 넘어가며 연결할 수 없다는 화면이 나옵니다. 정상입니다. **주소 전체**를 복사합니다.
+4. 저장소의 **Actions → KakaoTalk Token Reconnect → Run workflow**에 붙여 넣고 바로 실행합니다. code는 잠시 뒤 만료되고 한 번만 쓸 수 있습니다.
+5. 초록색으로 끝나면 `brief.yangkoon.com/admin`의 **카카오톡** 버튼으로 못 보낸 호를 보냅니다.
 
 ---
 

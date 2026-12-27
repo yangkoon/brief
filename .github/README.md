@@ -2,7 +2,7 @@
 
 건축·건설 소식을 담는 **AEC Brief**와 AI·ICT 소식을 담는 **AI+ Brief**의 원본 저장소입니다. 주 3회(월·수·금) 발행하며, 완성된 호는 [brief.yangkoon.com](https://brief.yangkoon.com)에서 볼 수 있습니다.
 
-이 문서는 2026-12-27 기준으로 실제로 돌아가는 흐름을 설명합니다.
+이 문서는 2026-12-28 기준으로 실제로 돌아가는 흐름을 설명합니다.
 
 ## 한눈에 보기
 
@@ -33,7 +33,7 @@ flowchart TD
 | push 직후 | 발행인 확인용 텔레그램 알림 | `upload-notify.yml` |
 | 웹 공개 직후 | 웹 등록 기록 | `auto-publish.yml` |
 | 매일 06:54 | 아직 안 나간 호를 텔레그램 채널·페이스북·링크드인·카카오톡으로 발송 | Make.com → `auto-publish.yml` |
-| 매월 1일·15일 10:00 | 카카오 토큰 연장 | `kakao-notify.yml` |
+| 매월 1일·15일 10:00 | 카카오 토큰 연장(`GH_SECRET_PAT`가 있어야 동작) | `kakao-notify.yml` |
 
 - 업로드 직후에는 카카오톡이 나가지 않습니다(2026-12-27에 뺌).
 - 06:54 발송은 Make.com이 시작합니다. GitHub 자체 예약은 몇 시간씩 늦어 2026-12-25에 뺐습니다. 카카오 토큰 연장만 GitHub 예약으로 돌며, 시작이 늦어질 수 있습니다.
@@ -53,6 +53,7 @@ flowchart TD
 
 - **웹 공개**: GitHub에서 파일을 받다가 일시 오류가 나면 파일마다 최대 5번까지 시도합니다. 그래도 실패하면 Actions의 **Portal Deploy**를 다시 실행합니다.
 - **카카오톡**: 서버에 연결하지 못하면 최대 4번까지 시도합니다. 연결된 뒤 끊긴 경우는 중복 발송을 막기 위해 다시 시도하지 않습니다.
+- **카카오톡이 `KOE322`로 실패**: 카카오 토큰이 끊긴 것입니다. [토큰이 끊겼을 때](KAKAO_SETUP.md#토큰이-끊겼을-때-koe322) 순서로 다시 연결해야 하며, 그 전에는 계속 실패합니다.
 - **06:54 발송**: 실패한 호는 다음 날 06:54에 다시 나갑니다. 같은 호가 같은 채널에서 3번 실패하면 멈추므로 직접 보내야 합니다.
 
 ## 직접 보내기
@@ -74,6 +75,7 @@ flowchart TD
 | `auto-publish.yml` | Brief Auto Publish (자동 배포) | 웹 공개 뒤(기록만), 매일 06:54 발송 |
 | `telegram-notify.yml` | Telegram Brief Notify | 관리자 화면의 SNS 배포, 수동 |
 | `make-sns-notify.yml` | Make.com SNS Notify (Facebook & LinkedIn) | 페이스북·링크드인만 따로 보낼 때 수동 |
+| `kakao-token.yml` | KakaoTalk Token Reconnect | 카카오 토큰이 끊겼을 때 수동(발송 없음) |
 
 > **Run workflow 주의**: `auto-publish.yml`은 기본값이 점검(`dry_run`)이라 보내지 않지만, `kakao-notify.yml`·`telegram-notify.yml`·`make-sns-notify.yml`은 기본값 그대로 실행하면 실제로 발송됩니다.
 

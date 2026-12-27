@@ -192,6 +192,8 @@ jobs:
             exit 0
           fi
           # 토큰 갱신이 한 번만 일어나도록 대기 중인 호를 한 번에 보냅니다.
+          # pipefail 이 없으면 발송이 실패해도 tee 의 성공으로 기록되므로 꼭 필요합니다.
+          set -o pipefail
           # shellcheck disable=SC2086
           if python3 .github/scripts/send_kakao_brief.py --wait-for-live $FILES 2>&1 | tee /tmp/kakao.log; then ST=success; else ST=failure; fi
           # 실패하면 원인을 로그에서 바로 볼 수 있게 마지막 출력 한 줄을 함께 남깁니다.
@@ -208,8 +210,8 @@ jobs:
           NEW_TOKEN: ${{ steps.kakao.outputs.new_refresh_token }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::notice::카카오 Refresh Token이 갱신됐지만 GH_SECRET_PAT 가 없어 시크릿을 자동으로 바꾸지 못했습니다."
-            exit 0
+            echo "::error::카카오가 새 토큰을 줬지만 GH_SECRET_PAT 시크릿이 없어 저장하지 못했습니다. 이전 토큰은 더 쓸 수 없으니 GH_SECRET_PAT 를 등록한 뒤 'KakaoTalk Token Reconnect' 워크플로로 다시 연결하세요(.github/KAKAO_SETUP.md)."
+            exit 1
           fi
           gh secret set KAKAO_REFRESH_TOKEN --body "$NEW_TOKEN" -R "${{ github.repository }}"
           echo "✅ GitHub Secret(KAKAO_REFRESH_TOKEN) 자동 갱신 완료"

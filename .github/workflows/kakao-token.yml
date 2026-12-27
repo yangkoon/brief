@@ -1,0 +1,57 @@
+name: KakaoTalk Token Reconnect
+
+# 카카오 토큰이 끊겼을 때(KOE322) 다시 연결합니다. 카카오톡은 보내지 않습니다.
+# 하는 일: 카카오 동의 뒤 받은 code 를 새 토큰으로 바꿔 KAKAO_REFRESH_TOKEN 시크릿에 저장
+# 준비물: GH_SECRET_PAT 시크릿 (이 저장소의 Secrets: Read and write 권한만 가진 토큰)
+# 순서는 .github/KAKAO_SETUP.md 의 '토큰이 끊겼을 때'를 보세요.
+#
+# 이 저장소는 실행 기록이 공개됩니다. code 와 토큰은 env 나 echo 로 내보내지 마세요.
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: '카카오 동의 뒤 열린 주소 전체 (https://localhost:5000/oauth?code=...)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  reconnect:
+    name: Reissue and save Kakao token
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # code 는 한 번만 쓸 수 있으므로, 저장할 수 있는지 먼저 확인합니다.
+      - name: Check that the new token can be saved
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::GH_SECRET_PAT 시크릿이 없습니다. 먼저 등록하세요(.github/KAKAO_SETUP.md)."
+            exit 1
+          fi
+          if ! gh api "repos/${{ github.repository }}/actions/secrets/public-key" --silent; then
+            echo "::error::GH_SECRET_PAT 로 이 저장소의 시크릿에 접근할 수 없습니다. 토큰의 저장소 선택과 Secrets 권한(Read and write)을 확인하세요."
+            exit 1
+          fi
+
+      - name: Exchange Kakao code for a new token
+        id: exchange
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+        run: python3 .github/scripts/send_kakao_brief.py --exchange-from-event
+
+      - name: Save new token
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
+          NEW_TOKEN: ${{ steps.exchange.outputs.new_refresh_token }}
+        run: |
+          gh secret set KAKAO_REFRESH_TOKEN --body "$NEW_TOKEN" -R "${{ github.repository }}"
+          echo "✅ 새 카카오 토큰을 저장했습니다. 이제 /admin 의 카카오톡 버튼으로 보낼 수 있습니다." >> "$GITHUB_STEP_SUMMARY"

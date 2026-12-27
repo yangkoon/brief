@@ -497,7 +497,31 @@ def refresh_access_token(
     }
     if client_secret:
         payload["client_secret"] = client_secret
-    return _post_form(KAKAO_TOKEN_URL, payload)
+    try:
+        return _post_form(KAKAO_TOKEN_URL, payload)
+    except RuntimeError as e:
+        if "KOE322" in str(e):
+            raise RuntimeError(
+                "카카오 토큰이 만료됐거나 새 토큰으로 바뀌어 쓸 수 없습니다(KOE322). "
+                "'KakaoTalk Token Reconnect' 워크플로로 다시 연결하세요(.github/KAKAO_SETUP.md)."
+            ) from None
+        raise
+
+
+def code_from_event() -> str:
+    """workflow_dispatch 입력(code)에서 카카오 인가 코드를 꺼냅니다. 주소 전체를 붙여 넣어도 됩니다.
+
+    저장소가 공개라 실행 기록도 공개되므로, 환경변수로 넘기지 않고 이벤트 파일에서 직접 읽습니다.
+    """
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    raw = str((event.get("inputs") or {}).get("code") or "").strip()
+    query = urllib.parse.parse_qs(urllib.parse.urlparse(raw).query)
+    code = query["code"][0] if query.get("code") else raw.removeprefix("code=").split("&")[0]
+    code = code.strip()
+    if not code or not re.fullmatch(r"[A-Za-z0-9_-]+", code):
+        raise RuntimeError("입력값에서 code 를 찾지 못했습니다. 카카오 동의 뒤 주소창의 주소 전체를 붙여 넣으세요.")
+    print(f"::add-mask::{code}")
+    return code
 
 
 def send_kakao_memo(access_token: str, template_obj: dict) -> dict:
@@ -566,6 +590,11 @@ def main() -> int:
         help="인가 코드(code)를 입력받아 최초 Refresh Token 발급",
     )
     parser.add_argument(
+        "--exchange-from-event",
+        action="store_true",
+        help="GitHub Actions 입력(code)으로 토큰을 다시 발급 (kakao-token.yml 전용)",
+    )
+    parser.add_argument(
         "--refresh-only",
         action="store_true",
         help="메시지 발송 없이 Refresh Token 갱신 여부만 점검",
@@ -618,6 +647,21 @@ def main() -> int:
         print(
             f"python3 .github/scripts/send_kakao_brief.py --client-id {args.client_id} --exchange-code <복사한_CODE>\n"
         )
+        return 0
+
+    # 토큰 다시 연결(kakao-token.yml): 새 토큰은 화면에 찍지 않고 다음 단계에만 넘깁니다.
+    if args.exchange_from_event:
+        token_data = exchange_auth_code(
+            client_id=args.client_id,
+            auth_code=code_from_event(),
+            redirect_uri=args.redirect_uri,
+            client_secret=args.client_secret or None,
+        )
+        new_token = token_data["refresh_token"]
+        print(f"::add-mask::{new_token}")
+        _write_github_output("new_refresh_token", new_token)
+        days = int(token_data.get("refresh_token_expires_in", 0)) // 86400
+        print(f"✅ 카카오 토큰 재발급 완료 (유효기간 약 {days}일)")
         return 0
 
     # 2. 인가 코드 -> Refresh Token 교환 모드
