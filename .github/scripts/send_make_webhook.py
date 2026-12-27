@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""텔레그램 브리프 배포 시 Make.com Custom Webhook으로 브리프 메타데이터를 전송하는 스크립트.
+"""Make.com Custom Webhook으로 브리프 메타데이터를 전송하는 스크립트.
+
+매일 06:54 자동 배포(auto-publish.yml), /admin 의 SNS 배포, 업로드 알림(upload-notify.yml)이 함께 씁니다.
 
 Make.com 시나리오(Custom Webhook -> Facebook Pages / LinkedIn)에서 바로 매핑해 사용할 수 있도록
 제목, 요약, 링크, 1면 썸네일 URL 및 SNS별 완성 본문(facebook_message, linkedin_message)을 JSON으로 전송합니다.
@@ -18,7 +20,7 @@ Make.com 시나리오(Custom Webhook -> Facebook Pages / LinkedIn)에서 바로 
        python3 .github/scripts/send_make_webhook.py --wait-for-live AEC_Brief_03.html
 
 이벤트 구분(--event):
-  - brief_published (기본값): admin '텔레그램 발송' 버튼 → Make.com이 페이스북·링크드인에 게시
+  - brief_published (기본값): 06:54 자동 배포 또는 /admin 'SNS 배포' 버튼 → Make.com이 페이스북·링크드인에 게시
   - brief_uploaded          : GitHub 저장소에 새 브리프 파일 추가 → Make.com이 텔레그램 알림만 발송
 """
 

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""새 브리프(AEC Brief / AI+ Brief) 발행 시 텔레그램 채널 자동 배포 스크립트.
+"""브리프(AEC Brief / AI+ Brief) 텔레그램 채널 발송 스크립트.
+
+매일 06:54 자동 배포(auto-publish.yml)와 수동 발송(telegram-notify.yml)이 함께 씁니다.
 
 외부 패키지 의존성 없이 Python 표준 라이브러리만 사용합니다.
 

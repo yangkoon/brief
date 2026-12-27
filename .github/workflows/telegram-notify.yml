@@ -1,8 +1,10 @@
 name: Telegram Brief Notify
 
 on:
-  # brief.yangkoon.com/admin 의 '텔레그램 발송' 버튼(또는 GitHub Actions 수동 실행)으로만 발송.
-  # git push 시 검토중(비공개) 호가 의도치 않게 자동 발송되지 않도록 push 트리거는 비활성화함.
+  # 수동 발송용: brief.yangkoon.com/admin 의 'SNS 배포' 버튼 또는 GitHub Actions 수동 실행.
+  # 텔레그램 채널로 보낸 뒤 페이스북·링크드인(notify-make-sns)까지 이어서 보냅니다.
+  # 평소의 자동 발송은 이 워크플로가 아니라 auto-publish.yml 이 매일 06:54에 합니다.
+  # git push 시 검토중(비공개) 호가 의도치 않게 발송되지 않도록 push 트리거는 두지 않습니다.
   workflow_dispatch:
     inputs:
       target_file:

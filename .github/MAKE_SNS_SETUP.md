@@ -1,10 +1,11 @@
-# 텔레그램 브리프 배포 시 Make.com을 통한 페이스북·링크드인 자동 등록 가이드
+# Make.com을 통한 페이스북·링크드인 자동 등록 가이드
 
-`Telegram Brief Notify` 워크플로(`brief.yangkoon.com/admin`의 **텔레그램 발송** 버튼 또는 GitHub Actions 수동 실행)로 새 브리프가 배포되면, 후속 작업(`notify-make-sns`)이 **Make.com Custom Webhook**으로 브리프 데이터(제목·요약·링크·1면 썸네일 URL·SNS 완성 문구)를 자동 전송합니다.
+브리프 데이터(제목·요약·링크·1면 썸네일 URL·SNS 완성 문구)를 **Make.com Custom Webhook**으로 보내면 Make.com이 페이스북과 링크드인에 올립니다. 평소에는 `auto-publish.yml`이 새 호를 올린 다음 **06:54**에 자동으로 보내고, 수동으로는 `brief.yangkoon.com/admin`의 **SNS 배포** 버튼(`Telegram Brief Notify` 뒤에 `notify-make-sns` 작업이 이어짐)으로 보냅니다. 전체 흐름은 [저장소 안내](README.md)에 있습니다.
 
 > **안전장치:**
 > - `edit_message_id`를 입력해 기존 텔레그램 메시지만 수정할 때는 SNS에 중복 등록되지 않습니다.
-> - `MAKE_WEBHOOK_URL` 시크릿이 아직 등록되지 않은 상태에서는 Make.com 단계만 조용히 건너뛰며, 기존 텔레그램 발송에는 영향을 주지 않습니다.
+> - `MAKE_WEBHOOK_URL` 시크릿이 아직 등록되지 않은 상태에서는 Make.com 단계만 건너뛰며, 텔레그램 발송에는 영향을 주지 않습니다.
+> - 업로드 직후의 발행인 확인용 텔레그램 알림도 같은 웹훅을 쓰지만 `event` 값이 `brief_uploaded`라 페이스북·링크드인에는 올라가지 않습니다. 게시용은 `brief_published`입니다.
 
 ---
 
@@ -42,7 +43,7 @@
 ## 3단계: Make.com 데이터 구조 인식 (테스트 전송 1회)
 
 1. Make.com 시나리오의 Webhook 모듈에서 **Determine data structure**가 대기 중인지 확인
-2. GitHub 저장소의 **Actions** → **Make.com SNS Notify (Facebook & LinkedIn)** → **Run workflow** 클릭 (`target_file`: `latest-aec`, `dry_run`: `false`)
+2. GitHub 저장소의 **Actions** → **Make.com SNS Notify (Facebook & LinkedIn)** → **Run workflow** 클릭 (`target_file`: `latest-aec`, `dry_run`: `false`). 시나리오가 켜져 있으면 실제로 게시되니 주의합니다.
 3. Make.com에 **Successfully determined** 메시지가 뜨면 데이터 구조 인식 완료!
 
 ### 전달되는 JSON 필드 목록
@@ -102,6 +103,7 @@ Webhook 모듈 뒤에 **Router**를 연결해 Facebook과 LinkedIn 브랜치로 
 
 ## 5단계: 운영 및 테스트 방법
 
-- **평소 운영**: `brief.yangkoon.com/admin`에서 **텔레그램 발송** 버튼을 누르거나 GitHub Actions에서 **Telegram Brief Notify**를 실행하면 텔레그램 발송 완료 직후 Make.com을 통해 Facebook과 LinkedIn에 자동 등록됩니다.
+- **평소 운영**: 새 호를 올린 다음 **06:54**에 `auto-publish.yml`이 텔레그램 채널·카카오톡과 함께 자동으로 보냅니다. 따로 누를 것은 없습니다.
+- **직접 보내기**: `brief.yangkoon.com/admin`의 **SNS 배포** 버튼을 누르면 텔레그램 채널 발송이 끝난 뒤 페이스북·링크드인까지 이어서 나갑니다.
 - **SNS만 건너뛰고 텔레그램만 발송**: GitHub Actions → **Telegram Brief Notify** → `skip_sns` 체크 후 실행
-- **텔레그램 없이 SNS만 테스트/재발송**: GitHub Actions → **Make.com SNS Notify (Facebook & LinkedIn)** 실행
+- **텔레그램 없이 SNS만 보내기**: GitHub Actions → **Make.com SNS Notify (Facebook & LinkedIn)** 실행 (`dry_run`을 체크하면 보내지 않고 내용만 확인)

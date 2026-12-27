@@ -2,7 +2,8 @@ name: Make.com SNS Notify (Facebook & LinkedIn)
 
 on:
   # 텔레그램 발송 없이 Make.com(페이스북/링크드인)만 단독 테스트하거나 수동 재발송할 때 사용합니다.
-  # 일반 운영 시에는 Telegram Brief Notify 워크플로 완료 후 자동으로 함께 실행됩니다.
+  # 평소의 자동 게시는 auto-publish.yml 이 매일 06:54에 합니다.
+  # /admin 의 'SNS 배포' 버튼은 Telegram Brief Notify 안의 notify-make-sns 작업이 처리하며, 이 워크플로는 돌지 않습니다.
   workflow_dispatch:
     inputs:
       target_file:
