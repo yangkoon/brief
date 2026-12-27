@@ -48,3 +48,4 @@
 {"at": "2026-12-28T06:54:24+09:00", "issue": "AI+_Brief_14", "channel": "sns", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/52177153910"}
 {"at": "2026-12-28T06:54:27+09:00", "issue": "AEC_Brief_14", "channel": "kakao", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/52177153910"}
 {"at": "2026-12-28T06:54:27+09:00", "issue": "AI+_Brief_14", "channel": "kakao", "trigger": "auto", "status": "success", "run": "https://github.com/yangkoon/brief/actions/runs/52177153910"}
+{"at": "2026-12-28T07:02:51+09:00", "issue": "AEC_Brief_14", "channel": "kakao", "trigger": "manual", "status": "failure", "run": "https://github.com/yangkoon/brief/actions/runs/52178152012"}

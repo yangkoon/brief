@@ -42,6 +42,7 @@
 
 | 시각 | 호 | 채널 | 구분 | 실행 기록 |
 |---|---|---|---|---|
+| 12.28 07:02 | AEC_Brief_14 | 카카오톡 | 수동 | [열기](https://github.com/yangkoon/brief/actions/runs/52178152012) |
 | 12.27 18:51 | AEC_Brief_14 | 카톡(업로드 알림) | 업로드 | [열기](https://github.com/yangkoon/brief/actions/runs/52090621627) |
 | 12.25 07:17 | AI+_Brief_13 | 카카오톡 | 자동 | [열기](https://github.com/yangkoon/brief/actions/runs/51676821222) |
 | 12.25 07:17 | AEC_Brief_13 | 카카오톡 | 자동 | [열기](https://github.com/yangkoon/brief/actions/runs/51676821222) |
