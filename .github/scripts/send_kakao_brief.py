@@ -446,12 +446,23 @@ def _post_form(url: str, data: dict[str, str], headers: dict[str, str] | None = 
         req_headers.update(headers)
 
     req = urllib.request.Request(url, data=encoded, headers=req_headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        err_body = e.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Kakao API HTTP {e.code} 오류: {err_body}") from e
+    attempts = 4
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"Kakao API HTTP {e.code} 오류: {err_body}") from e
+        except urllib.error.URLError as e:
+            # 카카오 서버에 연결조차 못 한 경우만 다시 시도합니다.
+            # (응답을 기다리다 끊긴 경우는 URLError 가 아니므로, 같은 메시지가 두 번 나가지 않습니다)
+            if attempt == attempts:
+                raise
+            wait = 10 * attempt
+            print(f"[kakao] 서버 연결 실패({attempt}/{attempts}회차): {e.reason} — {wait}s 후 재시도")
+            time.sleep(wait)
+    raise RuntimeError("unreachable")
 
 
 def exchange_auth_code(

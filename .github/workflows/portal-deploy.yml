@@ -130,6 +130,7 @@ jobs:
         run: |
           [ -f dist/index.html ] || cp index.html dist/
           cp admin.html dist/
+          [ -f 404.html ] && cp 404.html dist/ || true
           [ -f robots.txt ] && cp robots.txt dist/ || true
           [ -f dist/sitemap.xml ] || { [ -f sitemap.xml ] && cp sitemap.xml dist/; } || true
           for vf in naver*.html google*.html; do
