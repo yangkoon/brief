@@ -16,7 +16,7 @@
       logs/README.md 요약표만 다시 만듭니다.
 
 채널: web(웹 등록) · telegram(텔레그램 채널) · sns(페이스북·링크드인)
-      kakao(카카오톡 배포) · kakao-upload(업로드 직후 카카오톡 알림)
+      kakao(카카오톡 배포) · kakao-upload(업로드 직후 카카오톡 알림, 2026-12-27에 없앰 — 지난 기록용)
 """
 
 from __future__ import annotations

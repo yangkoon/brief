@@ -1,5 +1,9 @@
 name: KakaoTalk Brief Notify
 
+# 새 호가 올라오면 파일 정리와 미리보기 이미지 생성만 합니다. 카카오톡은 보내지 않습니다.
+# 카카오톡은 발행일 06:54에 auto-publish.yml 이 텔레그램·페이스북·링크드인과 함께 보냅니다.
+# 여기서 카카오톡이 나가는 경우는 수동 실행(/admin 버튼 또는 Run workflow)뿐입니다.
+
 on:
   push:
     branches:
@@ -25,7 +29,7 @@ permissions:
 
 jobs:
   notify-kakao:
-    name: Send Brief to KakaoTalk (나에게 보내기)
+    name: 새 호 정리·미리보기 이미지 / 카카오톡 수동 발송
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -47,8 +51,8 @@ jobs:
             BASE_REF="$BEFORE_SHA"
           fi
 
-          # 기본은 새로 추가된 호만 발송(폴더만 옮긴 파일은 새 호로 보지 않음).
-          # 단, 커밋 메시지에 [발송] 또는 [kakao]가 포함되면 수정본도 재발송 및 화면 재캡처.
+          # 기본은 새로 추가된 호만 화면을 캡처(폴더만 옮긴 파일은 새 호로 보지 않음).
+          # 단, 커밋 메시지에 [발송] 또는 [kakao]가 포함되면 수정본도 화면을 다시 캡처(카카오톡 발송은 안 함).
           if echo "$COMMIT_MSG" | grep -Eq '\[(발송|kakao|KAKAO)\]'; then
             FLAG="--include-modified"
             echo "force_thumbs=true" >> "$GITHUB_OUTPUT"
@@ -96,19 +100,6 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Send KakaoTalk message (Push)
-        id: send_push
-        if: github.event_name == 'push' && steps.detect.outputs.files != ''
-        env:
-          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
-          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
-          GH_SECRET_PAT: ${{ secrets.GH_SECRET_PAT }}
-          TARGET_FILES: ${{ steps.detect.outputs.files }}
-        run: |
-          # shellcheck disable=SC2086
-          python3 .github/scripts/send_kakao_brief.py --wait-for-live $TARGET_FILES
-
       - name: Render & Send KakaoTalk message (Manual Test / Dispatch)
         id: send_manual
         if: github.event_name == 'workflow_dispatch'
@@ -130,24 +121,15 @@ jobs:
           fi
           python3 .github/scripts/send_kakao_brief.py --wait-for-live "${INPUT_FILE:-latest}"
 
-      # 등록·배포 로그(logs/publish-log.jsonl): 업로드 직후 알림은 kakao-upload, /admin 수동 발송은 kakao 로 기록
+      # 등록·배포 로그(logs/publish-log.jsonl): /admin 수동 발송 결과를 kakao 로 기록
       - name: Record result to publish log
-        if: always() && (steps.send_push.conclusion == 'success' || steps.send_push.conclusion == 'failure' || github.event_name == 'workflow_dispatch')
+        if: always() && github.event_name == 'workflow_dispatch'
         env:
-          EVENT: ${{ github.event_name }}
-          TARGET_FILES: ${{ steps.detect.outputs.files }}
           INPUT_FILE: ${{ inputs.target_file }}
-          PUSH_RESULT: ${{ steps.send_push.conclusion }}
           MANUAL_RESULT: ${{ steps.send_manual.conclusion }}
         run: |
-          if [ "$EVENT" = "push" ]; then
-            if [ "$PUSH_RESULT" = "success" ]; then ST=success; else ST=failure; fi
-            # shellcheck disable=SC2086
-            python3 .github/scripts/publish_log.py record --channel kakao-upload --trigger upload --status "$ST" $TARGET_FILES || true
-          else
-            if [ "$MANUAL_RESULT" = "success" ]; then ST=success; else ST=failure; fi
-            python3 .github/scripts/publish_log.py record --channel kakao --trigger manual --status "$ST" "${INPUT_FILE:-latest}" || true
-          fi
+          if [ "$MANUAL_RESULT" = "success" ]; then ST=success; else ST=failure; fi
+          python3 .github/scripts/publish_log.py record --channel kakao --trigger manual --status "$ST" "${INPUT_FILE:-latest}" || true
 
       - name: Periodic Refresh Token Keep-Alive
         id: send_schedule
@@ -167,12 +149,11 @@ jobs:
       - name: Auto-update KAKAO_REFRESH_TOKEN secret when rotated
         if: >-
           always() &&
-          (steps.send_push.outputs.token_rotated == 'true' ||
-           steps.send_manual.outputs.token_rotated == 'true' ||
+          (steps.send_manual.outputs.token_rotated == 'true' ||
            steps.send_schedule.outputs.token_rotated == 'true')
         env:
           GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
-          NEW_TOKEN: ${{ steps.send_push.outputs.new_refresh_token || steps.send_manual.outputs.new_refresh_token || steps.send_schedule.outputs.new_refresh_token }}
+          NEW_TOKEN: ${{ steps.send_manual.outputs.new_refresh_token || steps.send_schedule.outputs.new_refresh_token }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::notice::카카오 Refresh Token이 갱신 시점(만료 30일 이내)에 도달했습니다. 영구 자동 갱신을 원하시면 GH_SECRET_PAT 시크릿을 추가하거나 수동으로 KAKAO_REFRESH_TOKEN을 갱신해 주세요."
