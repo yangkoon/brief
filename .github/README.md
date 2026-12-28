@@ -52,9 +52,12 @@ flowchart TD
 ## 실패하면
 
 - **웹 공개**: GitHub에서 파일을 받다가 일시 오류가 나면 파일마다 최대 5번까지 시도합니다. 그래도 실패하면 Actions의 **Portal Deploy**를 다시 실행합니다.
-- **카카오톡**: 서버에 연결하지 못하면 최대 4번까지 시도합니다. 연결된 뒤 끊긴 경우는 중복 발송을 막기 위해 다시 시도하지 않습니다.
+- **06:54 카카오톡**: 카카오 서버에 연결하지 못하면 같은 서버에서 4번까지 시도하고, 그래도 안 되면 다른 서버에서 다시 보냅니다. 서버는 최대 4대까지 바꾸며, 보통 몇 분 안에 끝납니다. 이때 카카오톡만 다시 보내고, 이미 나간 호와 다른 채널은 건드리지 않습니다.
+  - Actions에는 **Brief Auto Publish**가 한 번 더 실행된 것으로 보입니다. 서버를 바꿔 다시 시도하는 동안에는 실패로 표시하지 않고, 4대 모두 안 되면 실패로 표시합니다.
+  - 연결된 뒤 끊긴 경우는 이미 나갔을 수 있어 바로 다시 보내지 않습니다. 이때는 실패로 기록되고, 드물게 다음 날 06:54에 같은 호가 한 번 더 올 수 있습니다.
+- **카카오톡 버튼(수동)**: 같은 서버에서 4번까지만 시도합니다. 실패하면 버튼을 다시 누르면 됩니다.
 - **카카오톡이 `KOE322`로 실패**: 카카오 토큰이 끊긴 것입니다. [토큰이 끊겼을 때](KAKAO_SETUP.md#토큰이-끊겼을-때-koe322) 순서로 다시 연결해야 하며, 그 전에는 계속 실패합니다.
-- **06:54 발송**: 실패한 호는 다음 날 06:54에 다시 나갑니다. 같은 호가 같은 채널에서 3번 실패하면 멈추므로 직접 보내야 합니다.
+- **06:54 발송**: 끝내 실패한 호는 다음 날 06:54에 다시 나갑니다. 같은 호가 같은 채널에서 3번 실패하면 멈추므로 직접 보내야 합니다.
 
 ## 직접 보내기
 
@@ -72,7 +75,7 @@ flowchart TD
 | `portal-deploy.yml` | Portal Deploy (brief.yangkoon.com) | 브리프 push(수정본 포함), 수동 |
 | `kakao-notify.yml` | KakaoTalk Brief Notify | 브리프 push(발송 없음), 수동 발송, 1일·15일 토큰 연장 |
 | `upload-notify.yml` | Brief Upload Notify | 새 호 push |
-| `auto-publish.yml` | Brief Auto Publish (자동 배포) | 웹 공개 뒤(기록만), 매일 06:54 발송 |
+| `auto-publish.yml` | Brief Auto Publish (자동 배포) | 웹 공개 뒤(기록만), 매일 06:54 발송, 카카오 접속 실패 때 카카오톡만 재시도 |
 | `telegram-notify.yml` | Telegram Brief Notify | 관리자 화면의 SNS 배포, 수동 |
 | `make-sns-notify.yml` | Make.com SNS Notify (Facebook & LinkedIn) | 페이스북·링크드인만 따로 보낼 때 수동 |
 | `kakao-token.yml` | KakaoTalk Token Reconnect | 카카오 토큰이 끊겼을 때 수동(발송 없음) |

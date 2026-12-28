@@ -440,6 +440,15 @@ def build_kakao_template(
     }
 
 
+# 카카오 서버에 끝내 연결하지 못했을 때의 종료 코드. 메시지가 나가지 않은 것이 확실하므로
+# auto-publish.yml 이 이 코드를 보고 다른 서버(새 실행)에서 다시 보냅니다. 그 밖의 실패는 1입니다.
+EXIT_UNREACHABLE = 75
+
+
+class KakaoUnreachable(RuntimeError):
+    """카카오 서버에 연결조차 하지 못함(요청이 전달되지 않음)."""
+
+
 def _post_form(url: str, data: dict[str, str], headers: dict[str, str] | None = None) -> dict:
     encoded = urllib.parse.urlencode(data).encode("utf-8")
     req_headers = {
@@ -461,7 +470,7 @@ def _post_form(url: str, data: dict[str, str], headers: dict[str, str] | None = 
             # 카카오 서버에 연결조차 못 한 경우만 다시 시도합니다.
             # (응답을 기다리다 끊긴 경우는 URLError 가 아니므로, 같은 메시지가 두 번 나가지 않습니다)
             if attempt == attempts:
-                raise
+                raise KakaoUnreachable(f"카카오 서버에 연결하지 못했습니다({attempts}회 시도): {e.reason}") from None
             wait = 10 * attempt
             print(f"[kakao] 서버 연결 실패({attempt}/{attempts}회차): {e.reason} — {wait}s 후 재시도")
             time.sleep(wait)
@@ -538,6 +547,14 @@ def _write_github_output(key: str, value: str) -> None:
         return
     with open(gh_out, "a", encoding="utf-8") as f:
         f.write(f"{key}={value}\n")
+
+
+def _note_sent(filename: str) -> None:
+    """성공한 호를 바로 적어 둡니다. 뒤의 호가 실패해도 이미 나간 호를 다시 보내지 않게 합니다."""
+    sent_file = os.environ.get("KAKAO_SENT_FILE")
+    if sent_file:
+        with open(sent_file, "a", encoding="utf-8") as f:
+            f.write(filename + "\n")
 
 
 def find_latest_briefs(repo_root: Path) -> list[Path]:
@@ -788,7 +805,8 @@ def main() -> int:
         res = send_kakao_memo(access_token, tpl)
         result_code = res.get("result_code")
         if result_code == 0:
-            print(f"✅ 카카오톡 발송 성공: {path.name} -> {meta.page_url}")
+            print(f"✅ 카카오톡 발송 성공: {path.name} -> {meta.page_url}", flush=True)
+            _note_sent(path.name)
         else:
             print(f"⚠️ 카카오톡 응답 확인 필요 ({path.name}): {res}", file=sys.stderr)
             return 1
@@ -797,4 +815,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except KakaoUnreachable as exc:
+        print(f"[kakao] {exc}", file=sys.stderr)
+        sys.exit(EXIT_UNREACHABLE)

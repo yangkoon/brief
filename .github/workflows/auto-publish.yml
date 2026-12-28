@@ -6,6 +6,8 @@ name: Brief Auto Publish (자동 배포)
 #                      (발행인 확인용 텔레그램 알림은 upload-notify.yml 이 업로드 즉시 따로 보냅니다)
 #   2) 매일 06:54   : 아직 안 나간 호의 배포 — 텔레그램 채널(AEC·AI+) + 페이스북·링크드인(Make.com) + 카카오톡
 #
+#      카카오 서버에 연결하지 못하면 새 실행(stage=kakao)을 시작해 다른 서버에서 카카오톡만 다시 보냅니다(최대 4대).
+#
 # 무엇을 보낼지는 logs/publish-log.jsonl 로 판단합니다. 이미 성공 기록이 있는 호·채널은 다시 보내지 않고,
 # 비공개(검토중)로 돌려 둔 호는 건너뜁니다. 모든 결과는 logs/ 에 기록됩니다(요약표: logs/README.md).
 # 수동 배포는 예전처럼 brief.yangkoon.com/admin 의 버튼으로 할 수 있고, 그 결과도 같은 로그에 남습니다.
@@ -25,21 +27,29 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: '실행할 단계 (register: 웹 등록 기록 / morning: 텔레그램 채널+페이스북·링크드인+카카오톡)'
+        description: '실행할 단계 (register: 웹 등록 기록 / morning: 텔레그램 채널+페이스북·링크드인+카카오톡 / kakao: 카카오톡만)'
         required: true
         default: 'morning'
         type: choice
         options:
           - register
           - morning
+          - kakao
       dry_run:
         description: '실제로 보내지 않고 대기 중인 호만 확인'
         required: false
         default: true
         type: boolean
+      attempt:
+        description: '카카오톡 시도 횟수 (자동으로 채워짐 — 직접 바꾸지 마세요)'
+        required: false
+        default: '1'
+        type: choice
+        options: ['1', '2', '3', '4']
 
 permissions:
   contents: write
+  actions: write   # 카카오 접속 실패 때 새 실행을 시작하는 데 씁니다
 
 # 두 실행이 같은 호를 겹쳐 보내지 않도록 한 번에 하나씩만 실행합니다.
 concurrency:
@@ -54,6 +64,8 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     env:
       MAX_PER_RUN: '4'
+      ATTEMPT: ${{ inputs.attempt || '1' }}   # 카카오톡을 몇 번째 서버에서 보내는지
+      MAX_KAKAO_ATTEMPTS: '4'
     steps:
       - name: Checkout repository (latest main)
         uses: actions/checkout@v4
@@ -175,7 +187,7 @@ jobs:
       # ---------------------------------------------------------------- 카카오톡 (발행일 아침)
       - name: Send KakaoTalk messages
         id: kakao
-        if: always() && steps.stage.outputs.stage == 'morning' && steps.switch.outputs.send == 'true'
+        if: always() && (steps.stage.outputs.stage == 'morning' || steps.stage.outputs.stage == 'kakao') && steps.switch.outputs.send == 'true'
         env:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
@@ -192,18 +204,44 @@ jobs:
             exit 0
           fi
           # 토큰 갱신이 한 번만 일어나도록 대기 중인 호를 한 번에 보냅니다.
-          # pipefail 이 없으면 발송이 실패해도 tee 의 성공으로 기록되므로 꼭 필요합니다.
-          set -o pipefail
+          # 성공한 호는 하나씩 KAKAO_SENT_FILE 에 적혀, 중간에 실패해도 이미 나간 호는 성공으로 기록됩니다.
+          export KAKAO_SENT_FILE="$RUNNER_TEMP/kakao-sent.txt"
+          : > "$KAKAO_SENT_FILE"
+          set +e
           # shellcheck disable=SC2086
-          if python3 .github/scripts/send_kakao_brief.py --wait-for-live $FILES 2>&1 | tee /tmp/kakao.log; then ST=success; else ST=failure; fi
+          python3 .github/scripts/send_kakao_brief.py --wait-for-live $FILES 2>&1 | tee "$RUNNER_TEMP/kakao.log"
+          RC=${PIPESTATUS[0]}
+          set -e
+
+          SENT=""; LEFT=""
+          for f in $FILES; do
+            if grep -Fxq -- "$f" "$KAKAO_SENT_FILE"; then SENT="$SENT $f"; else LEFT="$LEFT $f"; fi
+          done
+          if [ -n "$SENT" ]; then
+            NOTE=""
+            if [ "$ATTEMPT" -gt 1 ]; then NOTE="카카오 접속 실패로 서버를 바꿔 ${ATTEMPT}번째에 발송"; fi
+            echo "- 카카오톡 발송 성공:$SENT" >> "$GITHUB_STEP_SUMMARY"
+            # 이 기록을 저장하지 못하면 여기서 멈춥니다(다시 시도하면 중복 발송이 되므로).
+            # shellcheck disable=SC2086
+            python3 .github/scripts/publish_log.py record --channel kakao --trigger auto --status success --note "$NOTE" $SENT
+          fi
+          if [ -z "$LEFT" ]; then exit "$RC"; fi
+
+          # 75 = 카카오 서버에 연결조차 못 함(메시지가 나가지 않음) → 아래 단계에서 다른 서버로 다시 시도합니다.
+          echo "left=$LEFT" >> "$GITHUB_OUTPUT"
+          if [ "$RC" = "75" ] && [ "$ATTEMPT" -lt "$MAX_KAKAO_ATTEMPTS" ]; then
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # 실패하면 원인을 로그에서 바로 볼 수 있게 마지막 출력 한 줄을 함께 남깁니다.
-          NOTE=""
-          if [ "$ST" = "failure" ]; then NOTE=$(grep -v '^::' /tmp/kakao.log | tail -n 1 | cut -c1-200); fi
+          NOTE=$(grep -v '^::' "$RUNNER_TEMP/kakao.log" | tail -n 1 | cut -c1-200)
+          echo "- 카카오톡 발송 **실패**(${ATTEMPT}번째 서버):$LEFT" >> "$GITHUB_STEP_SUMMARY"
           # shellcheck disable=SC2086
-          python3 .github/scripts/publish_log.py record --channel kakao --trigger auto --status "$ST" --note "$NOTE" $FILES
-          [ "$ST" = "success" ]
+          python3 .github/scripts/publish_log.py record --channel kakao --trigger auto --status failure --note "$NOTE" $LEFT
+          exit 1
 
       - name: Auto-update KAKAO_REFRESH_TOKEN secret when rotated
+        id: save_token
         if: always() && steps.kakao.outputs.token_rotated == 'true'
         env:
           GH_TOKEN: ${{ secrets.GH_SECRET_PAT }}
@@ -215,3 +253,30 @@ jobs:
           fi
           gh secret set KAKAO_REFRESH_TOKEN --body "$NEW_TOKEN" -R "${{ github.repository }}"
           echo "✅ GitHub Secret(KAKAO_REFRESH_TOKEN) 자동 갱신 완료"
+
+      # 카카오 접속 실패는 GitHub 이 배정한 서버에 따라 달라, 같은 서버에서 기다려도 풀리지 않을 때가 있습니다.
+      # 그래서 새 실행을 시작해 다른 서버에서 카카오톡만 다시 보냅니다.
+      # - 같은 실행의 다음 작업(job)이 아니라 새 실행이어야, 방금 저장한 새 토큰을 읽습니다(시크릿은 실행을 시작할 때 읽힘).
+      # - 새 실행은 최신 기록을 다시 확인하므로 이미 나간 호는 빠지고, 텔레그램·페이스북·링크드인 단계는 돌지 않습니다.
+      - name: Retry KakaoTalk on another runner
+        if: ${{ !cancelled() && steps.kakao.outputs.retry == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEFT: ${{ steps.kakao.outputs.left }}
+          TOKEN_SAVE: ${{ steps.save_token.outcome }}
+        run: |
+          NEXT=$((ATTEMPT + 1))
+          if [ "$TOKEN_SAVE" = "failure" ]; then
+            NOTE="카카오 새 토큰을 저장하지 못해 다시 시도하지 않음"
+          elif gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/auto-publish.yml/dispatches" \
+              -f ref="$GITHUB_REF_NAME" -f 'inputs[stage]=kakao' -f 'inputs[dry_run]=false' -f "inputs[attempt]=$NEXT"; then
+            echo "::warning::카카오 서버에 연결하지 못해 다른 서버에서 다시 보냅니다(${NEXT}/${MAX_KAKAO_ATTEMPTS}번째)."
+            echo "- 카카오 접속 실패 → 다른 서버에서 다시 시도(${NEXT}/${MAX_KAKAO_ATTEMPTS}번째):$LEFT" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          else
+            NOTE="카카오 접속 실패 뒤 다른 서버에서 다시 시도를 시작하지 못함"
+          fi
+          echo "::error::$NOTE"
+          # shellcheck disable=SC2086
+          python3 .github/scripts/publish_log.py record --channel kakao --trigger auto --status failure --note "$NOTE" $LEFT
+          exit 1
