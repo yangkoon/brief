@@ -50,3 +50,4 @@
 {"at": "2026-12-28T06:54:27+09:00", "issue": "AI+_Brief_14", "channel": "kakao", "trigger": "auto", "status": "skipped", "run": "https://github.com/yangkoon/brief/actions/runs/52177153910", "note": "정정: 성공으로 잘못 기록됨. 카카오 토큰 만료(KOE322)로 발송되지 않았으나 12.27 19:48 업로드 알림으로 이미 도착해 다시 보내지 않음"}
 {"at": "2026-12-28T07:02:51+09:00", "issue": "AEC_Brief_14", "channel": "kakao", "trigger": "manual", "status": "failure", "run": "https://github.com/yangkoon/brief/actions/runs/52178152012"}
 {"at": "2026-12-28T07:18:57+09:00", "issue": "AEC_Brief_14", "channel": "kakao", "trigger": "manual", "status": "failure", "run": "https://github.com/yangkoon/brief/actions/runs/52180122906"}
+{"at": "2026-12-28T11:39:36+09:00", "issue": "AEC_Brief_14", "channel": "kakao", "trigger": "manual", "status": "failure", "run": "https://github.com/yangkoon/brief/actions/runs/52210841044"}
