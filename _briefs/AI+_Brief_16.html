@@ -1,0 +1,1858 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI+ Brief 제16호 · 정부 GPU 3.3만 장, 프론티어AI에 '1.3만 장' | brief.yangkoon.com</title>
+<meta name="description" content="AI+ Brief 제16호. 2027년 정부 GPU 3.3만 장 배분과 4.645조 원 프론티어AI 사업, 구글 제미나이 4 코드 유출과 2026년 SW 취약점 10만 7천 건, 금융위 AI 에이전트 단계적 실증, 공정위 AI 서비스 경쟁 보고서, SK하이닉스 ASML DUV 9조 3,135억 원 계약, 알뜰폰 전파사용료 감면 90%, 크리에이터 사업체 60.7%의 생성형 AI 활용을 다룬 AX 현장.">
+<meta property="og:title" content="AI+ Brief 제16호 · 정부 GPU 3.3만 장, 프론티어AI에 &#x27;1.3만 장&#x27; | brief.yangkoon.com">
+<meta property="og:description" content="AI+ Brief 제16호. 2027년 정부 GPU 3.3만 장 배분과 4.645조 원 프론티어AI 사업, 구글 제미나이 4 코드 유출과 2026년 SW 취약점 10만 7천 건, 금융위 AI 에이전트 단계적 실증, 공정위 AI 서비스 경쟁 보고서, SK하이닉스 ASML DUV 9조 3,135억 원 계약, 알뜰폰 전파사용료 감면 90%, 크리에이터 사업체 60.7%의 생성형 AI 활용을 다룬 AX 현장.">
+<meta property="og:image" content="https://yangkoon.github.io/brief/thumbs/AIPlus_Brief_16.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yangkoon.github.io/brief/thumbs/AIPlus_Brief_16.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --paper: #e5e5ea;
+  --sheet: #f5f5f7;
+  --card: #ffffff;
+  --paper-deep: #e2e2e7;
+  --ink: #1d1d1f;
+  --ink-soft: #424245;
+  --mute: #6e6e73;
+  --rule: #1d1d1f;
+  --hair: #d1d1d6;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --desk: #23426b;
+  --desk-deep: #18304f;
+  --desk-ink: #f4f7fb;
+  --desk-mute: #b8c9df;
+  --desk-hair: rgba(255, 255, 255, 0.18);
+  --cover-bg: #171614;
+  --cover-ink: #f5f1e8;
+  --cover-mute: #b7afa0;
+  --cover-bar: #3b82f6;
+  --badge-ok-bg: #e2efe5;
+  --badge-ok-fg: #1d5c33;
+  --badge-prog-bg: #e3ebf6;
+  --badge-prog-fg: #1e4577;
+  --badge-issue-bg: #f8e4e4;
+  --badge-issue-fg: #9a2428;
+  --badge-plan-bg: #f3ecd9;
+  --badge-plan-fg: #725413;
+  --shadow: 0 1px 0 rgba(28, 27, 24, 0.06);
+  --serif: 'Newsreader', 'Pretendard Variable', Georgia, serif;
+  --head: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141311;
+    --sheet: #1b1a17;
+    --card: #22211d;
+    --paper-deep: #24221e;
+    --ink: #ede8dd;
+    --ink-soft: #c9c2b4;
+    --mute: #9a9284;
+    --rule: #dcd4c5;
+    --hair: #38342d;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96, 165, 250, 0.16);
+    --desk: #193152;
+    --desk-deep: #11233b;
+    --desk-ink: #f1f5fb;
+    --desk-mute: #adc2dc;
+    --desk-hair: rgba(255, 255, 255, 0.16);
+    --cover-bg: #0c0b0a;
+    --cover-ink: #f4f0e6;
+    --cover-mute: #a9a192;
+    --cover-bar: #60a5fa;
+    --badge-ok-bg: #1b3624;
+    --badge-ok-fg: #8dd6a4;
+    --badge-prog-bg: #1b2d45;
+    --badge-prog-fg: #96bef2;
+    --badge-issue-bg: #3e1e1f;
+    --badge-issue-fg: #f39b99;
+    --badge-plan-bg: #3a3019;
+    --badge-plan-fg: #e7c97e;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #141311;
+  --sheet: #1b1a17;
+  --card: #22211d;
+  --paper-deep: #24221e;
+  --ink: #ede8dd;
+  --ink-soft: #c9c2b4;
+  --mute: #9a9284;
+  --rule: #dcd4c5;
+  --hair: #38342d;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --desk: #193152;
+  --desk-deep: #11233b;
+  --desk-ink: #f1f5fb;
+  --desk-mute: #adc2dc;
+  --desk-hair: rgba(255, 255, 255, 0.16);
+  --cover-bg: #0c0b0a;
+  --cover-ink: #f4f0e6;
+  --cover-mute: #a9a192;
+  --cover-bar: #60a5fa;
+  --badge-ok-bg: #1b3624;
+  --badge-ok-fg: #8dd6a4;
+  --badge-prog-bg: #1b2d45;
+  --badge-prog-fg: #96bef2;
+  --badge-issue-bg: #3e1e1f;
+  --badge-issue-fg: #f39b99;
+  --badge-plan-bg: #3a3019;
+  --badge-plan-fg: #e7c97e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+button { font-family: var(--sans); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.ui { font-family: var(--sans); }
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* 1. Sticky Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hair);
+  box-shadow: var(--shadow);
+}
+.topbar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.topbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  margin-right: 4px;
+}
+.topbar-brand strong {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.topbar-brand span {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.topbar-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.zoom-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  overflow: hidden;
+  background: transparent;
+}
+.zoom-btn, .zoom-val {
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 8px;
+  line-height: 1;
+}
+.zoom-btn { font-size: 14px; padding: 0 9px; }
+.zoom-val {
+  min-width: 44px;
+  border-left: 1px solid var(--hair);
+  border-right: 1px solid var(--hair);
+  color: var(--ink-soft);
+}
+.zoom-btn:hover:not(:disabled), .zoom-val:hover { background: var(--paper-deep); color: var(--ink); }
+.zoom-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+  background: transparent;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 4px 11px 4px 6px;
+  white-space: nowrap;
+}
+.theme-switch:hover { border-color: var(--ink); }
+.switch-track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--hair);
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+.theme-switch[aria-checked="true"] .switch-track { background: var(--accent); }
+.theme-switch[aria-checked="true"] .switch-thumb { transform: translateX(16px); }
+.jump-nav {
+  border-top: 1px solid var(--hair);
+  background: var(--sheet);
+}
+.jump-nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.jump-nav .wrap::-webkit-scrollbar { display: none; }
+.jump-nav a {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 2px 0;
+}
+.jump-nav a:hover { color: var(--accent); }
+.jump-nav a.desk-link { color: var(--desk); font-weight: 700; }
+.jump-nav a.site-link { margin-left: auto; font-weight: 700; color: var(--ink); }
+.jump-nav a.site-link:hover { color: var(--accent); }
+:root[data-theme="dark"] .jump-nav a.desk-link { color: #8cb4e8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .jump-nav a.desk-link { color: #8cb4e8; }
+}
+
+/* Main Broadsheet Container */
+.sheet {
+  background: var(--sheet);
+  border-left: 1px solid var(--hair);
+  border-right: 1px solid var(--hair);
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 0 36px 48px;
+}
+
+/* 2. Masthead */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0 20px;
+}
+.mast-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px 0;
+}
+.mast-kicker {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--mute);
+  margin-bottom: 6px;
+}
+.mast-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(36px, 4.6vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.brand-accent { color: var(--accent); }
+.mast-desc {
+  margin: 10px auto 0;
+  max-width: 520px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.ed-promo {
+  --promo: #1d4ed8;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  max-width: 220px;
+  padding: 12px 15px 11px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-top: 3px solid var(--promo);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ed-promo--aec { --promo: #a3262a; }
+.ed-promo--hub { --promo: #23426b; justify-self: start; }
+.ed-promo--hub .ed-promo-title { font-size: 17px; line-height: 26.4px; letter-spacing: -0.02em; }
+:root[data-theme="dark"] .ed-promo--ai { --promo: #60a5fa; }
+:root[data-theme="dark"] .ed-promo--aec { --promo: #e0615c; }
+:root[data-theme="dark"] .ed-promo--hub { --promo: #8cb4e8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ed-promo--ai { --promo: #60a5fa; }
+  :root:not([data-theme="light"]) .ed-promo--aec { --promo: #e0615c; }
+  :root:not([data-theme="light"]) .ed-promo--hub { --promo: #8cb4e8; }
+}
+.ed-promo:hover {
+  color: var(--ink);
+  border-color: var(--promo);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+.ed-promo-kicker { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: var(--mute); }
+.ed-promo-title { font-family: var(--serif); font-weight: 900; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; }
+.ed-promo-mark { color: var(--promo); }
+.ed-promo-desc { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+
+/* 3. Edition Strip */
+.edition-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 3px double var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  padding: 8px 2px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.edition-bar strong { color: var(--ink); font-weight: 700; }
+
+/* 4. Cover Panel (Dark Typographic Hero, No Photos) */
+.cover-panel {
+  margin: 22px 0 26px;
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  border: 1px solid var(--rule);
+}
+.cover-kicker {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cover-bar);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cover-big {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  margin: 0 0 12px;
+}
+.cover-big small {
+  font-size: 0.42em;
+  font-weight: 700;
+  margin-left: 4px;
+  color: var(--cover-mute);
+}
+.cover-lead {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--cover-mute);
+}
+.cover-lead b { color: var(--cover-ink); font-weight: 600; }
+.cover-chart {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  padding-left: 28px;
+  font-family: var(--sans);
+}
+.cover-chart-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin: 0 0 14px;
+  color: var(--cover-ink);
+}
+.cbar-row { margin-bottom: 12px; }
+.cbar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  margin-bottom: 5px;
+  color: var(--cover-mute);
+}
+.cbar-head b { color: var(--cover-ink); }
+.cbar-track {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.cbar-fill {
+  height: 100%;
+  background: var(--cover-bar);
+}
+.cbar-fill.alt { background: #d4a657; }
+.cbar-fill.sub { background: #7f8c9a; }
+.chart-note {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--mute);
+}
+.cover-panel .chart-note { color: var(--cover-mute); opacity: 0.85; }
+
+/* Section Headers */
+.sec {
+  padding-top: 28px;
+  margin-top: 28px;
+  border-top: 2px solid var(--rule);
+}
+.sec-first {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--hair);
+}
+.sec-tag {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.sec-title {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+.sec-meta {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* 5. Front Page Lead Story */
+.lead-kicker {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.lead-title {
+  margin: 0 0 12px;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: clamp(26px, 3.1vw, 36px);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+}
+.lead-deck {
+  margin: 0 0 18px;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+}
+.lead-cols {
+  column-count: 2;
+  column-gap: 32px;
+  column-rule: 1px solid var(--hair);
+  font-size: 15px;
+  line-height: 1.82;
+}
+.lead-cols p { margin: 0 0 14px; }
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 0.9;
+  padding: 4px 10px 2px 0;
+  color: var(--accent);
+}
+.expand-box {
+  margin-top: 14px;
+  border-top: 1px dashed var(--hair);
+  padding-top: 14px;
+}
+.expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.expand-btn:hover { background: var(--ink); color: var(--paper); }
+.expand-btn.read-done::after {
+  content: ' · 읽음';
+  color: var(--accent);
+  font-weight: 700;
+}
+.expand-btn:hover.read-done::after { color: var(--paper); }
+.expand-body {
+  display: none;
+  margin-top: 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.expand-body.open { display: block; }
+.expand-body p { margin: 0 0 12px; }
+.expand-body p:last-child { margin-bottom: 0; }
+.source-line {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* 6. 3-Line Summary & Numbers */
+.brief-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hair);
+}
+.box-card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  padding: 18px 20px;
+}
+.box-title {
+  margin: 0 0 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.three-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.three-lines li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.three-lines li:last-child { border-bottom: none; padding-bottom: 0; }
+.three-lines .idx {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--accent);
+  line-height: 1.3;
+}
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.num-card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-top: 2.5px solid var(--accent);
+  padding: 14px 16px;
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.num-val {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.num-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 8px;
+}
+.num-sub {
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+/* 7. Major Stories 2x2 */
+.major-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.story-card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-top: 2.5px solid var(--rule);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.story-tag {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.story-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 18.5px;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+.story-summary {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.story-more {
+  display: none;
+  margin: 10px 0 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--hair);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.story-more.open { display: block; }
+.story-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: var(--mute);
+}
+.small-toggle {
+  border: 1px solid var(--hair);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.small-toggle:hover { border-color: var(--ink); }
+.small-toggle.read-done { border-color: var(--accent); color: var(--accent); }
+
+/* 8. AX Banner */
+.ax-banner {
+  margin-top: 26px;
+  background: var(--desk);
+  color: var(--desk-ink);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border: 1px solid var(--desk-deep);
+}
+.ax-banner-kicker {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--desk-mute);
+}
+.ax-banner-title {
+  margin: 3px 0 0;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.ax-banner a {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--desk-ink);
+  border: 1px solid var(--desk-ink);
+  padding: 8px 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ax-banner a:hover { background: var(--desk-ink); color: var(--desk-deep); }
+
+/* Two-Column Section Layout */
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.analysis h3 {
+  margin: 0 0 10px;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+.analysis p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+/* Horizontal Bar Charts */
+.chart-box {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  padding: 16px 18px;
+  font-family: var(--sans);
+}
+.chart-box h4 {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.bar-item { margin-bottom: 11px; }
+.bar-item:last-of-type { margin-bottom: 0; }
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+.bar-track {
+  height: 10px;
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+.bar-fill.navy { background: var(--desk); }
+.bar-fill.ink { background: var(--ink-soft); }
+
+/* Tables */
+.tbl-wrap {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+table.news-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+table.news-tbl th, table.news-tbl td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+  vertical-align: top;
+}
+table.news-tbl th {
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-ok { background: var(--badge-ok-bg); color: var(--badge-ok-fg); }
+.b-prog { background: var(--badge-prog-bg); color: var(--badge-prog-fg); }
+.b-issue { background: var(--badge-issue-bg); color: var(--badge-issue-fg); }
+.b-plan { background: var(--badge-plan-bg); color: var(--badge-plan-fg); }
+
+/* News Brief Lists & Timeline */
+.brief-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.brief-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.brief-list li:last-child { border-bottom: none; }
+.brief-list b { font-weight: 700; }
+.src-tag {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.timeline {
+  margin-top: 18px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--sans);
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tl-date {
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+/* 13. AX Special Desk (Navy + Graph Paper) */
+.ax-desk {
+  margin-top: 32px;
+  background-color: var(--desk);
+  background-image:
+    linear-gradient(var(--desk-hair) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-hair) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--desk-ink);
+  padding: 30px 28px;
+  border: 1px solid var(--desk-deep);
+}
+.ax-desk a { color: #d5e6ff; text-decoration-color: rgba(213, 230, 255, 0.45); }
+.ax-desk a:hover { color: #ffffff; }
+.ax-head {
+  border-bottom: 1px solid var(--desk-hair);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+.ax-kicker {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #9ec3f5;
+}
+.ax-head h2 {
+  margin: 6px 0 6px;
+  font-family: var(--head);
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+.ax-head p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--desk-mute);
+}
+.ax-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.ax-panel {
+  background: rgba(16, 33, 56, 0.72);
+  border: 1px solid var(--desk-hair);
+  padding: 18px 20px;
+}
+.ax-panel h3 {
+  margin: 0 0 10px;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 18.5px;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.ax-panel p {
+  margin: 0 0 11px;
+  font-size: 14px;
+  line-height: 1.78;
+  color: #e6eef8;
+}
+.ax-panel p:last-child { margin-bottom: 0; }
+.ax-check {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.ax-check li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--desk-hair);
+  line-height: 1.55;
+  color: #e6eef8;
+}
+.ax-check li:last-child { border-bottom: none; }
+.ax-check strong { color: #9ec3f5; }
+.ax-reports {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.ax-list {
+  margin: 18px 0 0;
+  padding: 16px 20px;
+  list-style: none;
+  background: rgba(16, 33, 56, 0.72);
+  border: 1px solid var(--desk-hair);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ax-list li {
+  padding-left: 12px;
+  border-left: 2px solid #9ec3f5;
+}
+
+/* 14. Opinion 6 Cards + Glossary */
+.op-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.op-card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.op-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.op-q { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--ink); font-weight: 500; }
+.op-cmt { margin: 0 0 12px; padding: 8px 10px; background: var(--sheet); border-left: 2.5px solid var(--desk); font-size: 12.5px; line-height: 1.58; color: var(--ink-soft); }
+.op-cmt b { color: var(--desk); font-weight: 700; }
+:root[data-theme="dark"] .op-cmt b { color: #9ec3f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .op-cmt b { color: #9ec3f5; } }
+.op-by {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mute);
+  border-top: 1px solid var(--hair);
+  padding-top: 8px;
+}
+.op-link { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.op-link:hover { text-decoration: underline; }
+.catalyst-box { margin-top: 16px; padding: 14px 16px; background: var(--card); border-left: 3.5px solid var(--desk); font-size: 13.5px; line-height: 1.68; color: var(--ink-soft); }
+.catalyst-box strong { color: var(--desk); font-weight: 700; margin-right: 6px; }
+:root[data-theme="dark"] .catalyst-box strong { color: #9ec3f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .catalyst-box strong { color: #9ec3f5; } }
+.colophon-legal { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hair); font-size: 11.5px; line-height: 1.65; color: var(--mute); }
+.glossary-box {
+  margin-top: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  padding: 16px 20px;
+}
+
+/* 15. Schedule & Cal Button */
+.cal-btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cal-btn:hover { background: var(--ink); color: var(--paper); }
+
+/* 16. Footer */
+.colophon {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 3px double var(--rule);
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--mute);
+  line-height: 1.7;
+}
+.colophon strong { color: var(--ink); }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .sheet { padding: 0 20px 36px; border-left: none; border-right: none; }
+  .masthead { grid-template-columns: 1fr; gap: 16px; text-align: center; }
+  .ed-promo { justify-self: center; max-width: 340px; }
+  .cover-panel { grid-template-columns: 1fr; padding: 22px 20px; }
+  .cover-chart { border-left: none; border-top: 1px solid rgba(255,255,255,0.14); padding-left: 0; padding-top: 18px; }
+  .lead-cols { column-count: 1; }
+  .brief-grid, .major-grid, .two-col, .ax-grid, .ax-reports, .ax-list, .op-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 14px; }
+  .num-grid { grid-template-columns: 1fr; }
+  .topbar-controls { margin-left: 0; }
+}
+</style>
+<script>
+  window.goatcounter = {
+    path: function(p) { return p.replace(/\.html$/, ''); }
+  };
+</script>
+<script data-goatcounter="https://yangkoon.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+<!-- 1. 상단 고정 바 -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-row">
+      <a class="topbar-brand" href="#top">
+        <strong><span class="brand-accent">AI+</span> Brief</strong>
+        <span>제16호</span>
+      </a>
+      <div class="topbar-controls">
+        <div class="zoom-ctrl" role="group" aria-label="화면 확대/축소">
+          <button class="zoom-btn" id="zoomOut" type="button" title="화면 축소">−</button>
+          <button class="zoom-val num" id="zoomReset" type="button" title="기본 크기(100%)로 복원">100%</button>
+          <button class="zoom-btn" id="zoomIn" type="button" title="화면 확대">+</button>
+        </div>
+        <button class="theme-switch" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="화면 테마 전환">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span id="themeLabel">White Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="jump-nav" aria-label="면별 바로가기">
+    <div class="wrap">
+      <a href="#front">1면 톱</a>
+      <a href="#policy">2면 AI·정책</a>
+      <a href="#security">3면 사이버 보안</a>
+      <a href="#industry">4면 산업·시장</a>
+      <a href="#telecom">5면 통신·미디어</a>
+      <a href="#ax" class="desk-link">AX 현장 특집</a>
+      <a href="#opinion">6면 오피니언</a>
+      <a href="#schedule">7면 일정</a>
+      <a href="https://brief.yangkoon.com" target="_blank" rel="noopener" class="site-link">brief.yangkoon.com</a>
+    </div>
+  </nav>
+</header>
+
+<main class="sheet" id="top">
+
+  <!-- 2. 제호 -->
+  <section class="masthead" aria-label="제호">
+    <a class="ed-promo ed-promo--hub" href="https://brief.yangkoon.com" target="_blank" rel="noopener" aria-label="Brief 아카이브 허브 (brief.yangkoon.com)">
+      <span class="ed-promo-kicker">ARCHIVE · HUB</span>
+      <span class="ed-promo-title"><span class="ed-promo-mark">brief</span>.yangkoon.com</span>
+      <span class="ed-promo-desc">지난호 보기</span>
+    </a>
+    <div class="mast-center">
+      <div class="mast-kicker">AI+ICT News · MWF Edition</div>
+      <h1 class="mast-title"><span class="brand-accent">AI+</span> Brief</h1>
+      <p class="mast-desc">최신 AI·ICT 동향을 신문 지면으로 엮습니다</p>
+    </div>
+    <a class="ed-promo ed-promo--aec" href="https://yangkoon.github.io/brief/AEC_Brief_16.html" target="_blank" rel="noopener" aria-label="다른 에디션 AEC Brief 읽기 (yangkoon.github.io/brief/AEC_Brief_16.html)">
+      <span class="ed-promo-kicker">함께 읽기</span>
+      <span class="ed-promo-title"><span class="ed-promo-mark">AEC</span> Brief</span>
+      <span class="ed-promo-desc">건축·스마트건설 동향</span>
+    </a>
+  </section>
+
+  <!-- 3. 판 정보 줄 -->
+  <div class="edition-bar">
+    <div><strong>제16호 · 2027.01.01(금)</strong></div>
+    <div><strong>Editor :</strong> AEC &amp; AX Tech Catalyst 양승규(<a href="https://yangkoon.com" target="_blank" rel="noopener">yangkoon.com</a>)</div>
+  </div>
+
+  <!-- 4. 표지 (좌측 상징 숫자 + 우측 인포그래픽) -->
+  <section class="cover-panel" aria-label="표지 지표" data-topic="policy">
+    <div>
+      <div class="cover-kicker">이번 호를 상징하는 숫자 · 2027년 정부 확보 GPU</div>
+      <div class="cover-big num">3.3<small>만 장</small></div>
+      <p class="cover-lead">
+        정부가 2027년 구매·임차로 확보하는 GPU는 B200 기준 <b>3.3만 장</b>입니다.
+        이 가운데 1.3만 장이 프론티어AI와 독자 AI 모델 개발에 먼저 배분됩니다.
+        <span class="src-tag" style="color:var(--cover-mute);"><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292359" target="_blank" rel="noopener">과기정통부 12.30 ↗</a></span>
+      </p>
+    </div>
+    <div class="cover-chart">
+      <div style="border:1px solid rgba(255,255,255,0.18);background:#f8f6f0;overflow:hidden;cursor:zoom-in;" onclick="document.getElementById('infographicLightbox').style.display='flex'" role="button" tabindex="0" aria-label="인포그래픽 크게 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('infographicLightbox').style.display='flex';}">
+        <img src="https://yangkoon.github.io/brief/thumbs/AI+_Brief_16_infographic.jpg" alt="AI+ Brief 제16호 30초 인포그래픽 요약" style="display:block;width:100%;height:auto;">
+      </div>
+    </div>
+  </section>
+  <div id="infographicLightbox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.88);align-items:center;justify-content:center;padding:64px;box-sizing:border-box;cursor:zoom-out;" onclick="this.style.display='none'" role="dialog" aria-modal="true" aria-label="인포그래픽 확대 보기">
+    <img src="https://yangkoon.github.io/brief/thumbs/AI+_Brief_16_infographic.jpg" alt="AI+ Brief 제16호 30초 인포그래픽 확대" style="max-width:calc(100vw - 128px);max-height:calc(100vh - 128px);width:auto;height:auto;object-fit:contain;box-shadow:0 12px 48px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.18);">
+  </div>
+  <script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.getElementById('infographicLightbox');if(lb)lb.style.display='none';}});</script>
+
+  <!-- 5. 1면 톱 -->
+  <section class="sec sec-first" id="front" data-topic="policy">
+    <div class="lead-kicker">1면 톱 · AI 인프라 정책</div>
+    <h2 class="lead-title">정부 GPU 3.3만 장, 프론티어AI에 '1.3만 장'</h2>
+    <p class="lead-deck">
+      과학기술관계장관회의가 2027년 정부 GPU 배분계획과 프론티어AI 사업 추진계획을 함께 의결했습니다. 4.645조 원을 출자하는 민관 법인과, 산·학·연이 나눠 쓸 GPU 1만 장의 조건이 새해 AI 인프라 정책의 출발점입니다.
+    </p>
+
+    <div class="lead-cols">
+      <p class="dropcap">
+        과학기술정보통신부는 12월 30일 열린 제17회 과학기술관계장관회의에서 7개 안건을 다뤘다고 밝혔습니다. 핵심은 「대한민국 프론티어AI 사업 추진계획(안)」과 「정부 GPU 배분계획(안)」입니다. 정부는 2027년 <strong>4.645조 원</strong>을 출자해 프론티어AI 사업을 본격화하고, 공모와 평가로 고른 민간 컨소시엄과 함께 민관 출자 기반의 프론티어AI 기업을 출범시킵니다. 지분 구조는 공공 30% 미만으로 설계했습니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292365" target="_blank" rel="noopener">과기정통부 ↗</a>, <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292358" target="_blank" rel="noopener">과기정통부 ↗</a>).
+      </p>
+      <p>
+        장비는 2027년 정부가 구매·임차로 확보하는 B200 기준 <strong>3.3만 장</strong>입니다. 프론티어AI와 독자 AI 모델 개발에 1.3만 장, 정부 AI 사업에 1만 장, 산·학·연에 1만 장 안팎을 나눕니다. 중소기업과 스타트업이 내는 월 자부담금은 약 38% 낮춥니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292359" target="_blank" rel="noopener">과기정통부 ↗</a>). 같은 회의에서 2030년까지 민원서비스 1,500종을 AI와 연계하는 계획도 나왔습니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292365" target="_blank" rel="noopener">과기정통부 ↗</a>).
+      </p>
+    </div>
+
+    <div class="catalyst-box">
+      <strong>Editor's Note · 돈과 장비의 크기부터 정해진 계획</strong>
+      이번 회의에서 확정된 것은 출자액과 GPU 물량입니다. 프론티어AI 사업에는 2027년 4.645조 원이 들어가지만, 민간 컨소시엄을 공모·평가로 고르고 민관 출자 법인을 세우는 절차가 끝나야 모델 학습이 시작됩니다. GPU 3.3만 장도 2027년에 구매·임차로 들여오는 물량이어서, 법인 출범과 장비 입고 일정이 어긋나면 먼저 배정한 1.3만 장이 한동안 쓰이지 못한 채 남을 수 있습니다.
+    </div>
+
+    <div class="chart-box" style="margin-top:18px;">
+      <h4>2027년 정부 GPU 3.3만 장 용도별 배분 (만 장, B200 기준)</h4>
+      <div class="bar-item">
+        <div class="bar-meta"><span>프론티어AI·독자 AI 모델</span><b class="num">1.3</b></div>
+        <div class="bar-track"><div class="bar-fill" style="width:39.4%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span>정부 AI 사업</span><b class="num">1.0</b></div>
+        <div class="bar-track"><div class="bar-fill ink" style="width:30.3%"></div></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-meta"><span>산·학·연 (안팎)</span><b class="num">1.0</b></div>
+        <div class="bar-track"><div class="bar-fill ink" style="width:30.3%"></div></div>
+      </div>
+      <div class="chart-note">0~3.3만 장 동일 눈금(전체 = 100%) · 출처: <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292359" target="_blank" rel="noopener">과기정통부 ↗</a></div>
+    </div>
+
+    <div class="expand-box">
+      <button class="expand-btn" type="button" data-read-id="lead-story" aria-expanded="false">지면 펼쳐 전문 읽기</button>
+      <span class="source-line"> · 원문: <a href="https://www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=307&amp;mPid=208&amp;bbsSeqNo=94&amp;nttSeqNo=3188171" target="_blank" rel="noopener">과기정통부 ↗</a></span>
+      <div class="expand-body" id="lead-story">
+        <p>
+          회의 안건에는 프론티어AI 사업 추진계획과 GPU 배분계획 외에 제3차 전자정부 기본계획, 중소기업 기술혁신 지원제도(KOSBIR) 개편방안, 국가연구시설·장비 관리체계 혁신방안, 「K 문샷 AI 과학자 미션 전략 로드맵」이 함께 올랐습니다(<a href="https://www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=307&amp;mPid=208&amp;bbsSeqNo=94&amp;nttSeqNo=3188171" target="_blank" rel="noopener">과기정통부 ↗</a>).
+        </p>
+        <p>
+          GPU 배분계획은 인공지능컴퓨팅인프라팀이, 프론티어AI 사업 추진계획은 인공지능기술기반정책과가 맡았습니다. 프론티어AI 기업은 공모·평가로 고른 민간 컨소시엄이 꾸리고 정부는 공공 지분 30% 미만으로 참여하며, GPU 1.3만 장은 이 기업과 독자 AI 모델 개발에 함께 배정됩니다(<a href="https://www.msit.go.kr/bbs/view.do?sCode=user&amp;mId=307&amp;mPid=208&amp;bbsSeqNo=94&amp;nttSeqNo=3188174" target="_blank" rel="noopener">과기정통부 ↗</a>).
+        </p>
+      </div>
+    </div>
+
+    <!-- 6. 3줄 요약 + 핵심 숫자 -->
+    <div class="brief-grid">
+      <div class="box-card">
+        <div class="box-title">
+          <span>이번 호 3줄 요약</span>
+          <span class="num" style="color:var(--mute);font-weight:500;">핵심 요약</span>
+        </div>
+        <ol class="three-lines" id="threeLines">
+          <li><span class="idx num">1</span><span>정부는 2027년 GPU 3.3만 장 가운데 1.3만 장을 프론티어AI와 독자 AI 모델에 배분합니다.</span></li>
+          <li><span class="idx num">2</span><span>구글은 성탄절 연휴에 직원 인증정보를 노린 침입으로 제미나이 4 모델 2종의 코드를 도난당했습니다.</span></li>
+          <li><span class="idx num">3</span><span>금융위는 2027년 1분기부터 본인계좌 간 이체처럼 위험이 낮은 서비스로 AI 에이전트를 실증합니다.</span></li>
+        </ol>
+      </div>
+
+      <div class="box-card">
+        <div class="box-title">
+          <span>이번 호 핵심 숫자</span>
+          <span class="num" style="color:var(--mute);font-weight:500;">KEY METRICS</span>
+        </div>
+        <div class="num-grid">
+          <div class="num-card">
+            <div class="num-val num">3.3만 장</div>
+            <div class="num-lbl">2027년 정부 확보 GPU (B200 기준)</div>
+            <div class="num-sub">중소·스타트업 월 자부담 약 38% 인하 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292359" target="_blank" rel="noopener">과기정통부 ↗</a>)</div>
+          </div>
+          <div class="num-card">
+            <div class="num-val num">4.645조 원</div>
+            <div class="num-lbl">2027년 프론티어AI 사업 출자</div>
+            <div class="num-sub">민관 출자 법인, 공공 지분 30% 미만 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292358" target="_blank" rel="noopener">과기정통부 ↗</a>)</div>
+          </div>
+          <div class="num-card">
+            <div class="num-val num">9조 3,135억 원</div>
+            <div class="num-lbl">SK하이닉스 ASML DUV 장비 계약</div>
+            <div class="num-sub">2028년 말까지 도입, 2026년 ASML 계약 약 21조 원 (<a href="https://www.yna.co.kr/view/AKR20261230154200003" target="_blank" rel="noopener">연합뉴스 ↗</a>)</div>
+          </div>
+          <div class="num-card">
+            <div class="num-val num">60.7%</div>
+            <div class="num-lbl">생성형 AI 쓰는 크리에이터 사업체</div>
+            <div class="num-sub">시범조사, 이 중 78.0%가 제작시간 단축 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292181" target="_blank" rel="noopener">방미통위 ↗</a>)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. 주요 기사 4건 (2x2) -->
+    <div class="major-grid">
+      <article class="story-card" data-topic="security">
+        <div>
+          <div class="story-tag">AI 보안 · 모델 유출</div>
+          <h3>성탄절 침입, 제미나이 4 코드 '사본 유출'</h3>
+          <p class="story-summary">
+            구글이 12월 29일 보안 블로그에서 12월 24~25일 독립된 클라우드 테스트 환경에 외부인이 침입해 제미나이 4 하이드로젠과 카본 모델의 코드 사본을 빼 갔다고 밝혔습니다.
+          </p>
+          <div class="story-more" id="story-1">
+            침입자는 직원 인증정보의 취약점을 이용했고, 구글은 접근을 차단한 뒤 사법당국과 함께 침입자를 추적하고 있습니다. 구글은 고객·이용자·학습 데이터 접근이나 미공개 모델 침해, 내부자 연루 정황은 없다고 했지만, 모델 가중치가 함께 유출됐는지는 밝히지 않았습니다(<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google ↗</a>, <a href="https://bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach" target="_blank" rel="noopener">BleepingComputer ↗</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google ↗</a></span>
+          <button class="small-toggle" type="button" data-read-id="story-1" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+      <article class="story-card" data-topic="industry">
+        <div>
+          <div class="story-tag">AI 경쟁 · 공정위</div>
+          <h3>AI 선탑재·자사 우대, 공정위의 '경쟁 우려'</h3>
+          <p class="story-summary">
+            공정거래위원회가 12월 29일 157쪽 분량의 「AI 서비스 시장과 경쟁」 정책보고서를 냈습니다. 국내외 AI 서비스 사업자 실태조사와 소비자 설문·선택 실험으로 국내 시장의 경쟁 상황을 분석했습니다.
+          </p>
+          <div class="story-more" id="story-2">
+            경쟁 우려로는 AI 서비스 선탑재와 운영체제 접근권한, 전환비용에 따른 고착, 자사·제휴 상품 우대, 알고리즘 담합을 꼽았습니다. 소비자 측면에서는 광고성 추천, 학습 데이터 수집 동의, 불리한 약관과 해지·환불 조건을 짚었습니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292211" target="_blank" rel="noopener">공정위 ↗</a>, <a href="https://www.etnews.com/20261229000273" target="_blank" rel="noopener">전자신문 ↗</a>). 실태조사 대상은 국내외 AI 사업자 36곳입니다(<a href="https://view.asiae.co.kr/article/2026122911205137404" target="_blank" rel="noopener">아시아경제 ↗</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://www.newsis.com/view/NISX20261229_0003927407" target="_blank" rel="noopener">뉴시스 ↗</a></span>
+          <button class="small-toggle" type="button" data-read-id="story-2" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+      <article class="story-card" data-topic="policy">
+        <div>
+          <div class="story-tag">금융 AX · 실증</div>
+          <h3>AI 에이전트 금융 실증, 첫 단계는 '내 계좌끼리'</h3>
+          <p class="story-summary">
+            금융위원회가 12월 30일 「민관합동 금융권 AX 추진단」 1차 회의를 열고, 2027년 1분기부터 기획형 규제 샌드박스로 AI 에이전트 금융서비스를 단계적으로 실증하기로 했습니다.
+          </p>
+          <div class="story-more" id="story-3">
+            본인계좌 간 이체, 일반 상거래 결제처럼 위험이 낮은 서비스부터 시작합니다. AI 에이전트의 신원확인, 권한 범위 검증, 이용자 최종 승인 확인 등 실행 단계마다 검증하는 체계를 함께 만듭니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292304" target="_blank" rel="noopener">금융위 ↗</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292304" target="_blank" rel="noopener">금융위 ↗</a></span>
+          <button class="small-toggle" type="button" data-read-id="story-3" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+      <article class="story-card" data-topic="policy">
+        <div>
+          <div class="story-tag">공공 AI · 상담</div>
+          <h3>공공 AI 상담 전화, 상담원에게 '종료 권한'</h3>
+          <p class="story-summary">
+            행정안전부가 공공기관 전화상담에 AI 에이전트를 쓸 때 지킬 「긴급 가이드라인」을 마련했습니다. 상담 상황과 유형에 따라 상담을 제한·종료할 수 있도록 상담 노동자의 판단을 존중하게 했습니다.
+          </p>
+          <div class="story-more" id="story-4">
+            본인확인이 필요한 사항은 AI가 답하지 않도록 했고, 생명·신체 위험이 있는 긴급 신고는 우선 접수해 관계 기관에 즉시 넘기게 했습니다. 기관마다 상담 노동자가 참여하는 운영 체계를 갖춰야 합니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292302" target="_blank" rel="noopener">행정안전부 ↗</a>).
+          </div>
+        </div>
+        <div class="story-foot">
+          <span><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292302" target="_blank" rel="noopener">행정안전부 ↗</a></span>
+          <button class="small-toggle" type="button" data-read-id="story-4" aria-expanded="false">펼쳐 읽기</button>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- 8. AX 현장 배너 -->
+    <div class="ax-banner">
+      <div>
+        <div class="ax-banner-kicker">SPECIAL DESK · 현장 AX 특집</div>
+        <div class="ax-banner-title">크리에이터 사업체 60.7%, '생성형 AI' 일상화</div>
+      </div>
+      <a href="#ax">AX 현장 특집 바로가기 ↓</a>
+    </div>
+  </section>
+
+  <!-- 9. 2면 · AI·정책 -->
+  <section class="sec" id="policy" data-topic="policy">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">2면 · AI·정책</div>
+        <h2 class="sec-title">AI 기본법 시행 1년, 고영향 AI '검·인증 안내서'</h2>
+      </div>
+      <div class="sec-meta">과기정통부 · 고용노동부 · 방송미디어통신위원회</div>
+    </div>
+
+    <div class="analysis">
+      <h3>개선안 4개 분야 9개 과제, 의무별 계도기간 조정론</h3>
+      <p>
+        과학기술정보통신부가 「고영향 인공지능 신뢰성 검·인증 활용안내서」를 냈습니다. 고영향 AI 사업자가 지는 위험관리방안, 이용자 보호방안 수립·운영 등 주요 책무를 중심으로 세부 검·인증 기준을 정하고, 검·인증 대상과 범위, 신청부터 심사·결과 확인까지의 절차를 단계별로 안내합니다. 기업이 스스로 신뢰성을 확보하도록 돕는 자율 안내서입니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292354" target="_blank" rel="noopener">과기정통부 ↗</a>).
+      </p>
+      <p>
+        제도 손질도 논의 중입니다. 과기정통부가 공개한 AI 기본법 개선안은 4개 분야 9개 과제로, 모델 개발사업자·운용자 개념 도입과 딥페이크 표시 체계 재설계 등을 담았습니다. 이성엽 고려대 교수는 칼럼에서 범용 AI, 설명요구권, 고영향 AI 등록제를 추가 검토 과제로 꼽고, 계도기간은 의무별로 달리 정하자고 주장했습니다(<a href="https://zdnet.co.kr/view/?no=20261228101214" target="_blank" rel="noopener">지디넷코리아 ↗</a>).
+      </p>
+      <p>
+        일터와 이용자 쪽 규범도 나왔습니다. 고용노동부는 「노동분야 인공지능 윤리원칙」을 세워 일터에 AI를 들일 때 사용자와 노동자가 함께 지킬 원칙을 제시했고, 방송미디어통신위원회는 'AI서비스 이용자보호 민관협의회' 3차 회의에서 이용자 선택권을 넓히는 제도 개선을 논의했습니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292283" target="_blank" rel="noopener">고용노동부 ↗</a>, <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292259" target="_blank" rel="noopener">방미통위 ↗</a>).
+      </p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="news-tbl">
+        <thead>
+          <tr><th>정책·제도</th><th>주체</th><th>단계</th><th>핵심 내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>고영향 AI 신뢰성 검·인증 활용안내서</strong></td><td>과기정통부</td><td><span class="badge b-ok">발간</span></td><td>사업자 책무별 검·인증 기준과 신청·심사 절차 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292354" target="_blank" rel="noopener">과기정통부 ↗</a>)</td></tr>
+          <tr><td><strong>AI 데이터 구축·활용 안내서</strong></td><td>과기정통부</td><td><span class="badge b-ok">발간</span></td><td>기획·구축·품질관리·개방 전 과정, 검색증강생성(RAG)용 데이터 포함 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292213" target="_blank" rel="noopener">과기정통부 ↗</a>)</td></tr>
+          <tr><td><strong>노동분야 AI 윤리원칙</strong></td><td>고용노동부</td><td><span class="badge b-ok">수립</span></td><td>인간중심 가치, 노동 존중 일터, 사회 공공선 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292283" target="_blank" rel="noopener">고용노동부 ↗</a>)</td></tr>
+          <tr><td><strong>AI서비스 이용자보호 민관협의회</strong></td><td>방미통위</td><td><span class="badge b-prog">3차 회의</span></td><td>이용자 선택권 강화, 기존 제도 공백 검토 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292259" target="_blank" rel="noopener">방미통위 ↗</a>)</td></tr>
+          <tr><td><strong>공공 AI 에이전트 전화상담 가이드라인</strong></td><td>행정안전부</td><td><span class="badge b-ok">시행</span></td><td>상담 노동자 종료 판단 존중, 본인확인 사항 답변 금지 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292302" target="_blank" rel="noopener">행정안전부 ↗</a>)</td></tr>
+          <tr><td><strong>금융 AI 에이전트 단계적 실증</strong></td><td>금융위원회</td><td><span class="badge b-plan">2027년 1분기</span></td><td>기획형 샌드박스, 본인계좌 간 이체·일반 결제부터 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292304" target="_blank" rel="noopener">금융위 ↗</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10. 3면 · 사이버 보안 -->
+  <section class="sec" id="security" data-topic="security">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">3면 · 사이버 보안</div>
+        <h2 class="sec-title">2026년 SW 취약점 10만 7천 건, 전년의 '2배'</h2>
+      </div>
+      <div class="sec-meta">TechCrunch · 구글 · 금융감독원 · 과기정통부</div>
+    </div>
+
+    <div class="analysis">
+      <h3>잇단 피습 속 금융권은 '위협정보 실시간 공유'</h3>
+      <p>
+        테크크런치가 정리한 2026년 주요 보안 사고 결산에 따르면 미국 국가취약점데이터베이스(NVD)에 1~11월 등록된 소프트웨어 취약점은 10만 7,000건을 넘어 2025년 한 해 전체의 2배를 웃돌았습니다(<a href="https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/" target="_blank" rel="noopener">TechCrunch ↗</a>). 연말에는 구글의 모델 테스트 환경이 뚫렸고, 프랑스에서는 유통·언론기관에 이어 29일 밤부터 30일 새벽 사이 하원 공식 사이트와 총선 정보 사이트까지 공격을 받아 접속이 끊겼습니다.
+      </p>
+      <p>
+        세바스티앵 르코르뉘 프랑스 총리는 AI를 이용한 공격이 전례 없는 규모로 이어진다고 경고하며, 새 디지털 서비스를 늘리기보다 기존 정보시스템 보안을 먼저 강화하고 취약점을 고치는 동안 일부 서비스를 미리 멈추겠다고 밝혔습니다(<a href="https://www.yna.co.kr/view/AKR20261231001500081" target="_blank" rel="noopener">연합뉴스 ↗</a>).
+      </p>
+      <p>
+        국내 금융권은 공유 속도를 높입니다. 금융감독원은 12월 30일부터 금융보안 통합관제시스템(FIRST)을 고도화한 '위협정보 공유 플랫폼'을 시범운영합니다. 금융회사가 자체 탐지한 침해 의심 정보를 실시간으로 나누는 구조로, 우선 대형 금융회사의 탐지 정보를 전 금융권에 공유하고 약 3개월 뒤 정보 제공 회사를 늘립니다. 시범운영에는 52개 금융사가 참여합니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292179" target="_blank" rel="noopener">금융위·금감원 ↗</a>, <a href="https://www.yna.co.kr/view/AKR20261229083500002" target="_blank" rel="noopener">연합뉴스 ↗</a>).
+      </p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="news-tbl">
+        <thead>
+          <tr><th>일자</th><th>보안 사고·대응 일지</th><th>핵심 내용</th><th>상태</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">12.24~25</td><td><strong>구글 테스트 환경 침입</strong></td><td>직원 인증정보 취약점 악용, 제미나이 4 모델 2종 코드 사본 유출 (<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google ↗</a>)</td><td><span class="badge b-prog">수사 중</span></td></tr>
+          <tr><td class="num">12.29</td><td><strong>과기정통부 CSP 보안 간담회</strong></td><td>주요 클라우드 기업에 보안점검 계획(안) 설명, 사고 기업 개별 면담 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292251" target="_blank" rel="noopener">과기정통부 ↗</a>)</td><td><span class="badge b-plan">점검 예정</span></td></tr>
+          <tr><td class="num">12.29</td><td><strong>공공 개인정보 전담인력</strong></td><td>402명 충원, 430명에서 832명으로 1.93배 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292208" target="_blank" rel="noopener">개인정보위 ↗</a>)</td><td><span class="badge b-ok">완료</span></td></tr>
+          <tr><td class="num">12.29~30</td><td><strong>프랑스 하원·총선 사이트 피습</strong></td><td>총리, 보안 강화 우선·서비스 예방 중단 예고 (<a href="https://www.yna.co.kr/view/AKR20261231001500081" target="_blank" rel="noopener">연합뉴스 ↗</a>)</td><td><span class="badge b-prog">대응 중</span></td></tr>
+          <tr><td class="num">12.30</td><td><strong>금융권 위협정보 공유 플랫폼</strong></td><td>FIRST 고도화, 약 3개월 시범운영 뒤 참여 확대 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292179" target="_blank" rel="noopener">금융위 ↗</a>)</td><td><span class="badge b-ok">시범 개시</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 11. 4면 · 산업·시장 -->
+  <section class="sec" id="industry" data-topic="industry">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">4면 · 산업·시장</div>
+        <h2 class="sec-title">ASML 장비 1년 21조 원, SK하이닉스의 '선주문'</h2>
+      </div>
+      <div class="sec-meta">SK하이닉스 · 산업통상부 · 금융위원회</div>
+    </div>
+
+    <div class="two-col">
+      <div class="analysis">
+        <h3>DUV 9조 3,135억 원, 2028년 말까지 순차 도입</h3>
+        <p>
+          SK하이닉스가 12월 30일 네덜란드 ASML에서 심자외선(DUV) 노광장비를 9조 3,135억 원(65억 3,000만 유로) 규모로 들여온다고 공시했습니다. 2025년 말 자산총액의 5.3%에 해당하며, 장비는 2028년 12월 31일까지 순차적으로 들어옵니다(<a href="https://www.yna.co.kr/view/AKR20261230154200003" target="_blank" rel="noopener">연합뉴스 ↗</a>).
+        </p>
+        <p>
+          2026년 3월에 맺은 극자외선(EUV) 장비 계약 11조 9,497억 원을 더하면 2026년 한 해 SK하이닉스가 공시한 ASML 노광장비 계약은 약 21조 원입니다. 차세대 D램 공정 전환과 메모리 증설에 대응하려는 투자로, 장비 인도까지 걸리는 시간을 미리 확보하는 성격이 큽니다(<a href="https://www.etnews.com/20261230000441" target="_blank" rel="noopener">전자신문 ↗</a>).
+        </p>
+      </div>
+
+      <div class="chart-box">
+        <h4>SK하이닉스 2026년 ASML 노광장비 계약 (조 원)</h4>
+        <div class="bar-item">
+          <div class="bar-meta"><span>3월 EUV</span><b class="num">11.9</b></div>
+          <div class="bar-track"><div class="bar-fill ink" style="width:99.6%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-meta"><span>12월 DUV</span><b class="num">9.3</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:77.6%"></div></div>
+        </div>
+        <div class="chart-note">0~12조 원 동일 눈금 · 공시 금액 · 출처: <a href="https://www.etnews.com/20261230000441" target="_blank" rel="noopener">전자신문 ↗</a></div>
+      </div>
+    </div>
+
+    <ul class="brief-list">
+      <li><b>한미반도체 성과 공유</b>: 3년 새 시가총액이 5조 6,943억 원에서 15조 5,454억 원으로 2.7배 늘자 임직원에게 자사주 733억 원어치를 12월 31일 지급. 7·8공장에 2,300억 원 투자 (<a href="https://www.mk.co.kr/news/business/12246348" target="_blank" rel="noopener">매일경제 ↗</a>)</li>
+      <li><b>중견기업 10대 초격차 기술</b>: 산업통상부, AI 초격차 4개·차세대 융합 3개·공급망 자립 3개 후보기술 확정. 1개 과제는 2028년 선도 프로젝트로 먼저 착수 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292200" target="_blank" rel="noopener">산업통상부 ↗</a>)</li>
+      <li><b>국민성장펀드 지원 확대</b>: 「한국산업은행법 시행령」 개정으로 지원 대상이 12대에서 14대 첨단전략산업으로 늘어 우주항공·양자산업 포함 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292230" target="_blank" rel="noopener">금융위 ↗</a>)</li>
+      <li><b>걸프 데이터센터</b>: 중동 걸프 6개국에서 174건 이상, 총 930억 달러 규모 데이터센터 사업 추진 (<a href="https://www.g-enews.com/article/World/2026/12/202612301835376557fbbec65dfb_1" target="_blank" rel="noopener">글로벌이코노믹 ↗</a>)</li>
+    </ul>
+
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-date num">12.24</span>구글 테스트 환경 침입 시작(~25일)</div>
+      <div class="tl-item"><span class="tl-date num">12.29</span>공정위, 「AI 서비스 시장과 경쟁」 보고서</div>
+      <div class="tl-item"><span class="tl-date num">12.30</span>과학기술관계장관회의, GPU 배분 의결</div>
+      <div class="tl-item"><span class="tl-date num">12.30</span>SK하이닉스, ASML DUV 계약 공시</div>
+      <div class="tl-item"><span class="tl-date num">12.30</span>금융위, 금융권 AX 추진단 1차 회의</div>
+      <div class="tl-item"><span class="tl-date num">1.01</span>알뜰폰 전파사용료 감면 확대 시행</div>
+    </div>
+  </section>
+
+  <!-- 12. 5면 · 통신·전파·미디어 -->
+  <section class="sec" id="telecom" data-topic="telecom">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">5면 · 통신·전파·미디어</div>
+        <h2 class="sec-title">알뜰폰 전파사용료 감면, 50%에서 '90%'</h2>
+      </div>
+      <div class="sec-meta">과기정통부 · 방송미디어통신위원회</div>
+    </div>
+
+    <div class="analysis">
+      <h3>법 위반 사업자는 감면 축소, 1월 1일 시행</h3>
+      <p>
+        「전파법 시행령」 개정으로 2027년 1월 1일부터 중소·중견 알뜰폰 사업자의 전파사용료 감면율이 50%에서 90%로 오르고, 감면 기한도 3년 늘어납니다. 이용자 보호나 정보보호 법령을 어겨 처분을 받은 사업자는 위반 정도에 따라 감면율이 줄어듭니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292226" target="_blank" rel="noopener">과기정통부 ↗</a>).
+      </p>
+      <p>
+        시청 환경도 달라지고 있습니다. 방송미디어통신위원회의 「2026 방송매체 이용행태 조사」에서 유료 OTT 이용률은 67.4%로 오름세를 이어 갔고, TV 이용률은 조금 내려갔지만 일상과 재난 상황에서 필수매체라는 인식은 높아졌습니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292352" target="_blank" rel="noopener">방미통위 ↗</a>).
+      </p>
+    </div>
+
+    <ul class="brief-list">
+      <li><b>유료방송 품질평가</b>: 셋톱박스 시작시간 평균 2.45초로 0.51초 빨라지고 유료 VOD 광고는 평균 0.35회·9.84초로 감소. 채널 전환시간은 1.74초로 0.47초 늘었고 종합 만족도 70.8점 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292205" target="_blank" rel="noopener">방미통위 ↗</a>)</li>
+      <li><b>2027년 공공용 주파수</b>: 국방부·국토부·해수부 등 18개 기관에 34건 공급. 국방 안보 16건, 국민 안전 15건, 미래 혁신 서비스 3건 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292355" target="_blank" rel="noopener">과기정통부 ↗</a>)</li>
+      <li><b>생활 전자파 측정</b>: 생활제품 12종 26개, 스마트 버스정류장·가로등 각 2곳, 생활환경 5,311곳 모두 인체보호기준 충족 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292353" target="_blank" rel="noopener">과기정통부 ↗</a>)</li>
+    </ul>
+  </section>
+
+  <!-- 13. AX 현장 특집 (남색 모눈 데스크) -->
+  <section class="ax-desk" id="ax" data-topic="ax">
+    <div class="ax-head">
+      <div class="ax-kicker">SPECIAL DESK · AX 현장 특집</div>
+      <h2 class="ax-title">크리에이터 사업체 60.7%, '생성형 AI' 일상화</h2>
+      <p class="ax-lead">
+        영상·음성 콘텐츠를 만드는 디지털크리에이터미디어산업의 매출이 처음 6조 원을 넘었습니다. 대부분이 5인 미만인 작은 사업체에서 생성형 AI가 이미 일상 도구가 됐습니다.
+      </p>
+    </div>
+
+    <div class="ax-grid">
+      <div class="ax-panel">
+        <h3>깊이 읽기 · 매출 6조 1,608억 원, 5인 미만이 85.1%</h3>
+        <p>
+          방송미디어통신위원회 실태조사에서 2025년 디지털크리에이터미디어산업 매출은 6조 1,608억 원으로 11.0% 늘었습니다. 사업체는 1만 1,576개, 종사자는 4만 6,585명으로 주요 지표가 모두 늘었고, 5인 미만 사업체가 <strong>85.1%</strong>입니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292181" target="_blank" rel="noopener">방미통위 ↗</a>).
+        </p>
+        <p>
+          시범조사에서는 사업체의 <strong>60.7%</strong>가 생성형 AI를 쓰고 있었습니다. 이 가운데 78.0%가 제작시간 단축을, 57.2%가 수익성 개선을 경험했다고 답했습니다. 시간을 줄인 사업체는 많지만 그만큼 돈을 더 번 곳은 그보다 적습니다(<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292181" target="_blank" rel="noopener">방미통위 ↗</a>).
+        </p>
+      </div>
+
+      <div class="ax-panel">
+        <h3>현장 AX 도입 점검표 5가지</h3>
+        <ul class="ax-check">
+          <li><strong>시간과 수익:</strong> AI로 줄어든 제작시간이 단가나 수익 개선으로 이어지는지 따로 재고 있는가?</li>
+          <li><strong>에이전트 승인:</strong> AI 에이전트가 돈을 보내거나 결제하기 전에 사람이 마지막으로 승인하는 단계가 있는가?</li>
+          <li><strong>사람에게 넘기기:</strong> AI 상담이 막히거나 긴급 상황일 때 사람 담당자에게 바로 넘기는 경로가 있는가?</li>
+          <li><strong>테스트 환경 보안:</strong> 모델과 코드를 시험하는 환경도 운영 환경과 같은 기준으로 접근 권한을 관리하는가?</li>
+          <li><strong>데이터 품질:</strong> 학습용과 검색증강생성(RAG)용 데이터를 구분해 품질 기준을 정해 두었는가?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ax-reports">
+      <div class="ax-panel">
+        <h3>보고서 요약 ① · 한국보건사회연구원 「AI 중심병원 지정·운영 방안 연구」</h3>
+        <p>
+          국내 AI 의료기기 허가는 누적 549건이지만 건강보험에 들어간 기술은 49건(8.9%)에 그친다고 짚었습니다. 허가 이후 병원 현장에서 쓰이기까지의 간극을 줄이기 위해 AI 중심병원의 지정·평가·보상·확산 체계를 제안했습니다. <span class="src-tag" style="color:var(--desk-mute);"><a href="https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000208698" target="_blank" rel="noopener">보사연 12.30 ↗</a></span>
+        </p>
+      </div>
+      <div class="ax-panel">
+        <h3>보고서 요약 ② · 자본시장연구원 「금융 AI 위험과 규율 체계의 국제 비교 및 보완 방안: 언어모형을 통한 분석」</h3>
+        <p>
+          금융 AI 위험에 대한 인식이 개별 기관의 모형 운용과 소비자 보호에서 외부 공급자 집중, 시장 상관성 문제로 넓어졌다고 봤습니다. 금융안정위원회(FSB) 등 국제 규율 동향과 비교해 국내 체계의 보완 방향을 분석했습니다. <span class="src-tag" style="color:var(--desk-mute);"><a href="https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000208708" target="_blank" rel="noopener">자본시장연구원 12.30 ↗</a></span>
+        </p>
+      </div>
+    </div>
+
+    <ul class="ax-list">
+      <li><b>차세대 지방행정공통시스템</b> — 행안부, 1,527억 원 규모 사업 공고. 민원실 창구 디지털화, 민원처리 자동알림, 무방문 온라인 민원 확대 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292313" target="_blank" rel="noopener">행정안전부 ↗</a>)</li>
+      <li><b>소방민원 정부24 연계</b> — 12월 30일부터 소방 민원 18종을 한곳에서 처리. 연간 13만여 건 대상, 'AI 국민비서'가 신고 기한·구비서류 안내 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292188" target="_blank" rel="noopener">행정안전부 ↗</a>)</li>
+      <li><b>AI 데이터 실무 안내서</b> — 과기정통부, 공공·민간 기관의 AI 데이터 기획·구축·품질관리·개방 전 과정을 정리. RAG용 데이터까지 포함 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292213" target="_blank" rel="noopener">과기정통부 ↗</a>)</li>
+      <li><b>우수 기업부설연구소</b> — 2026년 하반기 제조 21개·서비스 9개 지정. 종업원 대비 연구원 비율 17.2% (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292351" target="_blank" rel="noopener">과기정통부 ↗</a>)</li>
+      <li><b>개인정보 시정조치 이행</b> — 개인정보위, 상반기 기한 도래 108건 중 106건(약 98.1%) 이행 확인 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292275" target="_blank" rel="noopener">개인정보위 ↗</a>)</li>
+    </ul>
+  </section>
+
+  <!-- 14. 6면 오피니언 -->
+  <section class="sec" id="opinion" data-topic="policy security industry telecom">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">6면 · 오피니언</div>
+        <h2 class="sec-title">Editor's View &amp; 시사용어</h2>
+      </div>
+      <div class="sec-meta">핵심 화두 + 발행인 코멘트 + 원문 링크</div>
+    </div>
+
+    <div class="op-grid">
+      <article class="op-card">
+        <h3>'27년 정부가 확보한 GPU 3.3만장, 산·학·연, 정부 AI 사업에 지원 개시</h3>
+        <p class="op-q">산·학·연 1만 장은 누가 먼저 쓰게 되나?</p>
+        <p class="op-cmt"><b>Editor's View:</b> 산·학·연 1만 장은 학습 인력을 이미 갖춘 대학 연구실과 중견 AI 기업이 먼저 신청서를 채웁니다. 월 자부담을 38% 낮춰도 엔지니어가 없는 스타트업은 배정 경쟁에서 밀리기 쉽습니다.</p>
+        <div class="op-by">
+          <span>과학기술정보통신부 · 12.30</span>
+          <a class="op-link" href="https://eiec.kdi.re.kr/policy/materialView.do?num=292359" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <h3>Google Says Hacker Stole Code From Two Gemini 4 Models Over Christmas, With No Sign of Customer Data Access</h3>
+        <p class="op-q">시험용 서버는 왜 덜 지켜졌나?</p>
+        <p class="op-cmt"><b>Editor's View:</b> 구글은 고객 데이터 피해는 없다고 했지만 가중치 유출 여부는 밝히지 않았습니다. 시험 환경을 운영 환경보다 느슨하게 관리하면 직원 인증정보 하나로 핵심 자산이 빠져나갑니다.</p>
+        <div class="op-by">
+          <span>IBTimes UK</span>
+          <a class="op-link" href="https://www.ibtimes.co.uk/google-hacker-stole-gemini-4-model-code-christmas-cyberattack-1841723" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <h3>금융 분야 AI 에이전트의 안전한 도입을 위해 단계적으로 실증하겠습니다.</h3>
+        <p class="op-q">남의 계좌로 보내는 단계는 언제 열리나?</p>
+        <p class="op-cmt"><b>Editor's View:</b> 본인계좌 간 이체는 오류가 나도 돈이 내 계좌 밖으로 나가지 않습니다. 남의 계좌로 보내는 단계는 에이전트 오류를 금융사와 개발사 중 누가 배상하는지 약관이 정해진 뒤에야 열립니다.</p>
+        <div class="op-by">
+          <span>금융위원회 · 12.30</span>
+          <a class="op-link" href="https://eiec.kdi.re.kr/policy/materialView.do?num=292304" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <h3>공정위 “AI 선탑재·자사 상품 우대, 시장경쟁 저해 우려”…정책보고서 발간</h3>
+        <p class="op-q">미리 깔린 AI 비서를 바꾸는 이용자는 얼마나 될까?</p>
+        <p class="op-cmt"><b>Editor's View:</b> 운영체제와 기본 앱을 가진 회사는 AI 비서를 휴대전화에 미리 깔아 두는 것만으로 이용자를 모읍니다. 성능이 같은 국내 AI 서비스도 새로 내려받아야 하는 한 첫 화면에 오르기 어렵습니다.</p>
+        <div class="op-by">
+          <span>전자신문 · 12.29</span>
+          <a class="op-link" href="https://www.etnews.com/20261229000273" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <h3>공공분야 AI에이전트 전화상담 「긴급 가이드라인」 마련</h3>
+        <p class="op-q">AI 처리 건수가 기관 성과가 되면 어떻게 되나?</p>
+        <p class="op-cmt"><b>Editor's View:</b> 가이드라인은 상담 노동자가 통화를 끝낼 수 있게 했습니다. 기관이 AI 처리 건수를 성과 지표로 삼으면 상담원은 AI가 넘긴 통화를 받거나 상담을 끊는 판단을 내리기 부담스러워집니다.</p>
+        <div class="op-by">
+          <span>행정안전부 · 12.30</span>
+          <a class="op-link" href="https://eiec.kdi.re.kr/policy/materialView.do?num=292302" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+      <article class="op-card">
+        <h3>디지털크리에이터미디어산업 매출 첫 6조 원 돌파</h3>
+        <p class="op-q">줄어든 제작시간은 수익으로 돌아오나?</p>
+        <p class="op-cmt"><b>Editor's View:</b> 생성형 AI를 쓰는 사업체의 78.0%가 제작시간이 줄었다고 했지만 수익성 개선은 57.2%였습니다. 5인 미만이 85.1%인 시장에서 아낀 시간은 영상을 더 많이 내는 경쟁에 쓰이기 쉽습니다.</p>
+        <div class="op-by">
+          <span>방송미디어통신위원회 · 12.29</span>
+          <a class="op-link" href="https://eiec.kdi.re.kr/policy/materialView.do?num=292181" target="_blank" rel="noopener">원문 바로가기 ↗</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="glossary-box">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;">시사용어</div>
+      <div style="font-size:14px;line-height:1.7;">
+        <strong>기획형 규제 샌드박스</strong> — 기업이 개별로 신청하기를 기다리지 않고, 정부가 먼저 실증할 주제를 정해 참여 사업자를 모은 뒤 기존 규제를 일정 기간 면제하거나 유예해 시험하는 방식. 금융위원회는 2027년 1분기부터 이 방식으로 AI 에이전트의 본인계좌 간 이체, 일반 상거래 결제 등을 실증합니다 (<a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292304" target="_blank" rel="noopener">금융위 ↗</a>)
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. 7면 일정 -->
+  <section class="sec" id="schedule" data-topic="policy security industry telecom ax">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">7면 · 다가오는 일정</div>
+        <h2 class="sec-title">기관 발표 확인 행사 (1월~3월)</h2>
+      </div>
+      <div class="sec-meta">캘린더 버튼으로 일정 저장</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="news-tbl">
+        <thead>
+          <tr><th>일정</th><th>행사명</th><th>장소·주관</th><th>캘린더</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1.01</td><td><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292226" target="_blank" rel="noopener"><strong>중소·중견 알뜰폰 전파사용료 감면율 90% 시행</strong></a></td><td>과학기술정보통신부</td><td><a class="cal-btn" data-cal="20270101/20270102|알뜰폰 전파사용료 감면율 90% 시행|-|과학기술정보통신부 전파법 시행령 개정">구글 캘린더</a></td></tr>
+          <tr><td class="num">1.01</td><td><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292196" target="_blank" rel="noopener"><strong>디자인 물품분류 로카르노 제16판 적용</strong></a></td><td>지식재산처</td><td><a class="cal-btn" data-cal="20270101/20270102|디자인 물품분류 로카르노 제16판 적용|-|지식재산처, 197개 물품 명칭·분류 변경">구글 캘린더</a></td></tr>
+          <tr><td class="num">1.06~09</td><td><a href="https://www.itfind.or.kr/seminar/seminarDetail.do?id=14887" target="_blank" rel="noopener"><strong>CES 2027</strong></a></td><td>미국 라스베이거스 · CTA</td><td><a class="cal-btn" data-cal="20270106/20270110|CES 2027|미국 라스베이거스|CTA 주최">구글 캘린더</a></td></tr>
+          <tr><td class="num">1.14</td><td><a href="https://www.itfind.or.kr/seminar/seminarDetail.do?id=14908" target="_blank" rel="noopener"><strong>2027 Physical AI 지능형 디바이스와 로봇 기술 세미나</strong></a></td><td>서울 FKI타워 · 순컴</td><td><a class="cal-btn" data-cal="20270114/20270115|2027 Physical AI 지능형 디바이스와 로봇 기술 세미나|서울 FKI타워 컨퍼런스센터|순컴">구글 캘린더</a></td></tr>
+          <tr><td class="num">~1.18</td><td><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292177" target="_blank" rel="noopener"><strong>기후과학위원회 위원 공개 모집 마감</strong></a></td><td>국가기후위기대응위원회</td><td><a class="cal-btn" data-cal="20270118/20270119|기후과학위원회 위원 공개 모집 마감|-|2027년 3월 출범 예정">구글 캘린더</a></td></tr>
+          <tr><td class="num">1.26~29</td><td><a href="https://www.itfind.or.kr/seminar/seminarDetail.do?id=14903" target="_blank" rel="noopener"><strong>제34회 한국반도체학술대회(KCS 2027)</strong></a></td><td>강릉컨벤션센터 · 한국반도체학회 등</td><td><a class="cal-btn" data-cal="20270126/20270130|제34회 한국반도체학술대회(KCS 2027)|강릉컨벤션센터|사전등록 1월 15일 마감">구글 캘린더</a></td></tr>
+          <tr><td class="num">~3.01</td><td><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292361" target="_blank" rel="noopener"><strong>'양자세대' 기획전 (50큐비트 양자컴퓨터 모형 등)</strong></a></td><td>국립과천과학관 · 한국표준과학연구원</td><td><a class="cal-btn" data-cal="20270101/20270302|양자세대 기획전|국립과천과학관|3월 1일까지 전시">구글 캘린더</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 16. 꼬리말 -->
+  <footer class="colophon">
+    <div><strong>AI+ Brief 제16호</strong> | 2027.01.01(금)</div>
+    <div><strong>Editor :</strong> AEC &amp; AX Tech Catalyst 양승규(<a href="https://yangkoon.com" target="_blank" rel="noopener">yangkoon.com</a>)</div>
+    <div class="colophon-legal">
+      본 Brief는 비영리 정보 공유를 목적으로 공개된 자료의 핵심 사실을 재구성해 큐레이션했으며, 모든 원문의 저작권은 각 출처에 있습니다. 권리자의 수정·삭제 요청 시 즉시 반영합니다. (문의: <a href="mailto:me@yangkoon.com">me@yangkoon.com</a>)
+    </div>
+  </footer>
+
+</main>
+
+
+<script>
+(function () {
+  var STORAGE_READ = 'ai_brief_16_read';
+  var STORAGE_THEME = 'weekly_ai_ict_theme';
+  var STORAGE_ZOOM = 'weekly_ai_ict_zoom';
+
+  // 0. Zoom in/out (80% ~ 140%)
+  var sheetEl = document.querySelector('main.sheet');
+  var zoomOutBtn = document.getElementById('zoomOut');
+  var zoomInBtn = document.getElementById('zoomIn');
+  var zoomResetBtn = document.getElementById('zoomReset');
+  var zoomLevel = 100;
+  function applyZoom(z) {
+    zoomLevel = Math.max(80, Math.min(140, Math.round(z / 10) * 10));
+    if (sheetEl) sheetEl.style.zoom = (zoomLevel / 100);
+    if (zoomResetBtn) zoomResetBtn.textContent = zoomLevel + '%';
+    if (zoomOutBtn) zoomOutBtn.disabled = zoomLevel <= 80;
+    if (zoomInBtn) zoomInBtn.disabled = zoomLevel >= 140;
+  }
+  try {
+    var savedZoom = parseInt(localStorage.getItem(STORAGE_ZOOM), 10);
+    applyZoom(!isNaN(savedZoom) ? savedZoom : 100);
+  } catch (e) { applyZoom(100); }
+  function saveZoom(z) {
+    applyZoom(z);
+    try { localStorage.setItem(STORAGE_ZOOM, String(zoomLevel)); } catch (e) {}
+  }
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { saveZoom(zoomLevel - 10); });
+  if (zoomInBtn) zoomInBtn.addEventListener('click', function () { saveZoom(zoomLevel + 10); });
+  if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () { saveZoom(100); });
+
+  // 1. Dark Mode / White Mode switch
+  var themeBtn = document.getElementById('themeBtn');
+  var themeLabel = document.getElementById('themeLabel');
+  function applyTheme(t) {
+    if (t === 'dark' || t === 'light') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') &&
+       window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    themeLabel.textContent = isDark ? 'Dark Mode' : 'White Mode';
+  }
+  try {
+    var savedTheme = localStorage.getItem(STORAGE_THEME);
+    if (savedTheme) applyTheme(savedTheme);
+    else applyTheme('');
+  } catch (e) { applyTheme(''); }
+
+  themeBtn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = isDark ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+  });
+
+  // 2. Expandable articles
+  var readBtns = document.querySelectorAll('[data-read-id]');
+  var readSet = {};
+  try {
+    var savedRead = JSON.parse(localStorage.getItem(STORAGE_READ) || '[]');
+    if (Array.isArray(savedRead)) {
+      savedRead.forEach(function (id) { readSet[id] = true; });
+    }
+  } catch (e) {}
+
+  readBtns.forEach(function (btn) {
+    var id = btn.getAttribute('data-read-id');
+    if (readSet[id]) btn.classList.add('read-done');
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(id);
+      if (!target) return;
+      var open = target.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (id === 'lead-story') {
+        btn.textContent = open ? '전문 접기' : '지면 펼쳐 전문 읽기';
+      } else {
+        btn.textContent = open ? '접기' : '펼쳐 읽기';
+      }
+      if (open && !readSet[id]) {
+        readSet[id] = true;
+        btn.classList.add('read-done');
+        try { localStorage.setItem(STORAGE_READ, JSON.stringify(Object.keys(readSet))); } catch (e) {}
+      }
+    });
+  });
+
+  // 3. Google Calendar Links from data-cal
+  document.querySelectorAll('[data-cal]').forEach(function (a) {
+    var parts = (a.getAttribute('data-cal') || '').split('|');
+    if (parts.length < 2) return;
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&dates=' + encodeURIComponent(parts[0]) +
+      '&text=' + encodeURIComponent(parts[1]) +
+      (parts[2] ? '&location=' + encodeURIComponent(parts[2]) : '') +
+      (parts[3] ? '&details=' + encodeURIComponent(parts[3]) : '');
+    a.setAttribute('href', url);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
